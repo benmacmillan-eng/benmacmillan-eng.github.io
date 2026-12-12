@@ -1,0 +1,109 @@
+/* Match the submitted MATLAB App Designer console, with a touch layout at phone widths. */
+.p71-demo{
+  color:#202020;font-family:Arial,Helvetica,sans-serif;min-width:0;container-type:inline-size;
+  width:100%;max-width:940px;--p71-gray:#7d7d7d;--p71-action:#1f1f1f;--p71-white:#f0f0f0;
+}
+.p71-demo *, .p71-demo *::before, .p71-demo *::after{box-sizing:border-box}
+.p71-demo [hidden]{display:none!important}
+.p71-console{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--p71-gray);border:1px solid #606060}
+.p71-slot{
+  position:absolute;left:calc(var(--x)*100%/640);top:calc(var(--y)*100%/480);
+  width:calc(var(--w)*100%/640);height:calc(var(--h)*100%/480);
+  font-size:clamp(.713rem,2.06cqw,1.22rem);line-height:1.17;min-width:0;
+}
+.p71-slot p{margin:0;font-size:inherit;line-height:inherit;max-width:none}
+.p71-slot svg{display:block;width:100%;height:100%;overflow:visible}
+.p71-demo button{
+  font:inherit;min-width:0;margin:0;color:var(--p71-white);background:var(--p71-action);
+  border:1px solid #686868;border-radius:.27em;cursor:pointer;padding:.18em .34em;letter-spacing:0
+}
+.p71-demo button:hover{background:#303030;color:white}
+.p71-demo button:focus-visible,.p71-demo input:focus-visible,.p71-history:focus-visible{outline:2px solid #eaf3ff;outline-offset:2px}
+.p71-demo button[aria-pressed="true"]{background:#781414;border-color:#bd2020;color:white}
+.p71-engine button{width:100%;height:76%;color:#ff4040;font-size:1.32em;font-weight:bold}
+.p71-engine p{margin:.35em .6em}
+.p71-sound{text-align:center}
+.p71-sound label{display:flex;align-items:center;justify-content:center;gap:.45em}
+.p71-demo input[type="checkbox"]{appearance:none;-webkit-appearance:none;width:2.58em;height:1.3em;border-radius:2em;background:#626262;border:1px solid #aaa;position:relative;margin:0;cursor:pointer}
+.p71-demo input[type="checkbox"]::after{content:"";position:absolute;left:0;top:0;width:1.2em;height:1.2em;border-radius:50%;background:#181818}
+.p71-demo input[type="checkbox"]:checked::after{left:1.3em;background:#e6e6e6}
+.p71-under{display:block;margin-top:.3em;text-align:center}
+.p71-gauge-face{fill:#1f1f1f;stroke:#919191;stroke-width:1}
+.p71-scale,.p71-mark{fill:none;stroke:white;stroke-width:2.5}
+.p71-redline{fill:none;stroke:#f60b0b;stroke-width:8}
+.p71-mark-major{stroke-width:3.2}.p71-mark-medium{stroke-width:2}.p71-mark-minor{stroke-width:1.25}
+.p71-needle{fill:none;stroke:#f70909;stroke-width:5.4;stroke-linecap:round}
+.p71-hub{fill:#b6b6b6}
+.p71-slot svg text{fill:#fff;text-anchor:middle;dominant-baseline:middle;font-size:15px;letter-spacing:0}
+.p71-slot svg .p71-gauge-number{font-weight:bold;font-size:16px}
+.p71-slot svg .p71-km{fill:#b1b1b1;font-size:9px}
+.p71-slot svg .p71-tach-sub{font-size:10px}.p71-slot svg .p71-certified{font-size:7.4px}
+.p71-shift{display:flex;align-items:center;justify-content:center;gap:.76em}
+.p71-shift i{width:1.3em;height:1.3em;border-radius:50%;background:#333;border:1px solid #b5b5b5;box-shadow:inset 0 .28em .42em #555}
+.p71-shift i[data-lamp=yellow]{background:#fff029;box-shadow:0 0 .5em #ffdd47}
+.p71-shift i[data-lamp=red]{background:#ff2424;box-shadow:0 0 .5em #ff2424}
+.p71-table{background:#1d1d1d;color:white}
+.p71-history{height:100%;overflow:auto;scrollbar-width:thin}
+.p71-history table{width:100%;margin:0!important;table-layout:fixed;border-collapse:collapse;background:#1c1c1c;color:white;text-align:left;font:inherit!important;line-height:1.1!important}
+.p71-history th,.p71-history td{padding:.2em .35em;border:1px solid #626262;color:white!important}
+.p71-history th{position:sticky;top:0;background:#252525!important;font-weight:bold}
+.p71-history tr:nth-child(even) td{background:#202020}
+.p71-table canvas{width:100%;height:100%;display:block;object-fit:cover}
+.p71-throttle label{display:flex;flex-direction:column;align-items:center;height:100%}
+.p71-throttle-body{height:87%;width:100%;min-height:0;display:flex;justify-content:center;align-items:center;gap:.17em}
+.p71-demo input[type=range]{
+  writing-mode:vertical-lr;direction:rtl;display:block;width:1.45em;height:100%;margin:0;
+  touch-action:none;cursor:ns-resize;accent-color:#292929;
+}
+.p71-intervals{display:flex;flex-direction:column;justify-content:space-between;height:100%;font-variant-numeric:tabular-nums;padding:.1em 0;color:#242424}
+.p71-intervals span::before{content:"–";margin-right:.19em}
+.p71-knob{position:relative;height:82%;aspect-ratio:1;margin:0 auto}
+.p71-knob-face{
+  position:absolute;inset:13%;border-radius:50%;background:#515151;
+  border:1px solid #666;box-shadow:inset 0 .17em .34em #686868;pointer-events:none;
+}
+.p71-knob-face i{position:absolute;height:43%;bottom:50%;width:8%;left:46%;transform-origin:50% 100%;transform:rotate(var(--ga,-135deg))}
+.p71-knob-face i::before{content:"";width:.16em;height:55%;margin:auto;display:block;background:#ff3f3f;border-radius:.125em}
+.p71-knob button{
+  position:absolute;left:var(--gx);top:var(--gy);transform:translate(-50%,-50%);
+  width:32%;height:32%;border-radius:50%;color:#1b1b1b;background:#9b9b9b;border:1px solid #676767;
+  display:grid;place-items:center;font:bold .94em/1 Arial,sans-serif;padding:0;
+}
+.p71-knob button:hover{color:white;background:#424242}
+.p71-knob button[aria-pressed=true]{color:white;background:#292929;border-color:#ef7c7c}
+.p71-slot.p71-reset button,.p71-slot.p71-road-toggle button,.p71-slot.p71-brake button{width:100%;height:100%}
+.p71-help{padding:.72rem .8rem;background:#ececec;border:1px solid #bbb;border-top:0;font-size:.92rem;line-height:1.45;color:#222}
+.p71-help p{margin:0}
+.p71-help p[role=status]:not(:empty){margin-top:.45rem;color:#861e1e;font-weight:bold}
+@container (max-width:560px){
+  .p71-console{
+    aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-areas:"tach mph" "engine sound" "speed trip" "gear speedshift" "selector brake" "throttle throttle" "time shifts" "reset toggle" "history history";
+    gap:.7rem .65rem;padding:.65rem;overflow:visible
+  }
+  .p71-slot{position:static;width:auto;height:auto;font-size:.94rem;align-self:center}
+  .p71-slot.p71-tach{grid-area:tach}.p71-slot.p71-mph{grid-area:mph}
+  .p71-slot.p71-tach svg,.p71-slot.p71-mph svg{height:auto}
+  .p71-slot.p71-engine{grid-area:engine}.p71-engine button{font-size:1.02rem;height:auto;min-height:45px}
+  .p71-engine p{margin:.15em 0 0;text-align:center;font-size:.88rem}
+  .p71-slot.p71-sound{grid-area:sound}
+  .p71-sound label{min-height:42px}.p71-sound input[type=checkbox]{font-size:1.14rem}
+  .p71-slot.p71-speed-readout{grid-area:speed}.p71-slot.p71-trip{grid-area:trip}
+  .p71-slot.p71-current-gear{grid-area:gear}.p71-slot.p71-shift{grid-area:speedshift}
+  .p71-slot.p71-gear{grid-area:selector;height:148px;align-self:start}
+  .p71-knob button{width:38%;height:38%;min-width:38px;min-height:38px}
+  .p71-slot.p71-brake{grid-area:brake}
+  .p71-slot.p71-throttle{grid-area:throttle}
+  .p71-throttle label{align-items:stretch}
+  .p71-throttle-body{height:auto;display:block}
+  .p71-demo input[type=range]{writing-mode:horizontal-tb;direction:ltr;width:100%;height:42px;cursor:ew-resize}
+  .p71-intervals{flex-direction:row;height:auto;margin-top:-.52em}
+  .p71-intervals span::before{display:none}
+  .p71-intervals span{order:5}
+  .p71-intervals span:nth-child(2){order:4}.p71-intervals span:nth-child(3){order:3}
+  .p71-intervals span:nth-child(4){order:2}.p71-intervals span:nth-child(5){order:1}
+  .p71-slot.p71-time{grid-area:time}.p71-slot.p71-shifts{grid-area:shifts}
+  .p71-slot.p71-reset{grid-area:reset}.p71-slot.p71-road-toggle{grid-area:toggle}
+  .p71-slot.p71-table{grid-area:history;height:140px}
+  .p71-slot.p71-reset button,.p71-slot.p71-road-toggle button,.p71-slot.p71-brake button{min-height:44px}
+}

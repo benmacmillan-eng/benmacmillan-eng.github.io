@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A MATLAB simulation of a 2011 Ford Crown Victoria Police Interceptor. Drive it with a throttle, brake, and gear selector and watch the gauges respond."><meta name="theme-color" content="#f4f1e9"><title>Crown Vic dashboard | Benjamin MacMillan</title><link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/dashboard-demo.css"><script defer src="../assets/dashboard-demo.js"></script><link rel="stylesheet" href="../assets/revision.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="nav wrap"><a class="brand" href="../index.html"><span class="monogram" aria-hidden="true">BM.</span><span>Benjamin MacMillan</span></a><nav aria-label="Main"><a href="../index.html#projects">Work</a><a href="../index.html#experience">Teaching</a><a href="../index.html#contact">Contact</a></nav></header>
+<main class="wrap" id="main"><section class="case-head"><div class="case-top"><a class="back" href="../index.html#projects">← All work</a><span class="badge">05 / MATLAB · App Designer</span></div><h1>Crown Vic dashboard</h1><p class="lede">A MATLAB simulation of a 2011 Ford Crown Victoria Police Interceptor. Drive it with a throttle, brake, and gear selector and watch the gauges respond.</p><a class="text-link file-jump" href="#project-files">Browse project files ↓</a></section><section class="section" id="try-it"><div class="section-head"><div><p class="label">Original simulation, ported to the web</p><h2>Start the Crown Vic.</h2></div><p>Start the engine, select a gear, and use the throttle. No download or MATLAB install needed.</p></div><div data-dashboard-demo></div><noscript><p>Enable JavaScript to run the browser demo.</p></noscript><p class="muted demo-note">Ported from my submitted MATLAB App Designer code and vehicle data. The original App Designer interface is shown below.</p></section><section class="section split"><div><p class="label">Simulation</p><h2>A dashboard that reacts.</h2></div><div class="story"><div><p>I built a timer-driven simulation that updates speed, engine RPM, and trip distance from driver inputs. The dashboard tracks 0–60 runs, signals when to upshift, and blocks a downshift if it would put the engine above redline.</p><p>I used Excel files for vehicle inputs and stored run times. The 0–60 figures are simulation outputs, not measured road-test results.</p></div></div></section><section class="section split"><div><p class="label">Interface</p><h2>Motion without a game engine.</h2></div><div class="story"><div><p>I added a road-view toggle in place of the 0–60 table. It blends a sequence of still images and varies the blur with simulated speed and acceleration. I also generated RPM-dependent audio in MATLAB for the app.</p></div></div></section><section class="section dashboard-reference" aria-labelledby="dashboard-original"><div class="section-head"><div><p class="label">Original project</p><h2 id="dashboard-original">MATLAB App Designer interface.</h2></div></div><figure class="figure dashboard-reference-figure"><img width="960" height="720" src="../assets/media/dashboard-ui.webp" alt="Dashboard layout exported from the submitted MATLAB App Designer project" loading="lazy" decoding="async"><figcaption>App Designer interface from the submitted project.</figcaption></figure></section><section class="section" id="project-files"><div class="section-head"><div><p class="label">Project archive</p><h2>Browse the MATLAB project.</h2></div><p>See the original code, App Designer file, vehicle inputs, and run history.</p></div><div class="files-box"><div class="files-top"><span class="label">crown-vic /</span><span>8 files</span></div><p class="files-what">The .mlapp file runs in MATLAB App Designer. Keep the workbooks and Road View images alongside it. The interactive browser demo above runs on its own.</p><p class="standalone-source-note" hidden>This single-file preview lists the full folder. Open the site ZIP and keep the folders together to open the native and larger files. The text previews below work here.</p><details class="file-folder source-code"><summary>Read the original MATLAB source</summary><pre>classdef finalforprogramming &lt; matlab.apps.AppBase
+
+    % Properties that correspond to app components
+    properties (Access = public)
+        UIFigure                   matlab.ui.Figure
+        RoadViewButton             matlab.ui.control.StateButton
+        UITable                    matlab.ui.control.Table
+        CurrentofshiftsLabel       matlab.ui.control.Label
+        Currentlatest060timeLabel  matlab.ui.control.Label
+        SoundSwitch                matlab.ui.control.Switch
+        SoundSwitchLabel           matlab.ui.control.Label
+        EngineoffrunningLabel      matlab.ui.control.Label
+        ThrottleLabel              matlab.ui.control.Label
+        BRAKEButton                matlab.ui.control.StateButton
+        TripdistanceLabel          matlab.ui.control.Label
+        SpeedkmhSpeedmphLabel      matlab.ui.control.Label
+        SHIFTLamp                  matlab.ui.control.Lamp
+        SHIFTLampLabel             matlab.ui.control.Label
+        CurrentGearLabel           matlab.ui.control.Label
+        engineonoffButton          matlab.ui.control.Button
+        gearselectKnob             matlab.ui.control.DiscreteKnob
+        gearselectLabel            matlab.ui.control.Label
+        throttleSlider             matlab.ui.control.Slider
+        RoadAxes                   matlab.ui.control.UIAxes
+        SPEEDOMETER                matlab.ui.control.UIAxes
+        RPM                        matlab.ui.control.UIAxes
+    end
+
+
+properties (Access = private)
+    folder
+    cardata
+    ratios
+    tireRadius
+    frontalArea
+    engineOn=false
+    gear=0
+    throttle=0
+    speed=0
+    rpm=0
+    tripMeters=0
+    dt=0.05
+    carTimer
+    needleRPM=0
+    rpmNeedle
+    speedNeedle
+    runs=zeros(0,2)
+    saveRuns=false
+    timingRun=false
+    runTime=0
+    shifts=0
+    lastGear=0
+    roadFrames={}
+    blurredFrames={}
+    roadPicture
+    roadPosition=0
+    soundRPM
+    engineClips={}
+    engineStream=[]
+    targetSoundLevel=1
+    audioPos=0
+    soundLevel=0
+    beepPlayer
+    atLimiter=false
+end
+
+
+methods (Access = private)
+
+function loadCar(app)
+    %find car spreadsheet
+    names={&#x27;car.xlsx&#x27;,&#x27;cardata.xlsx&#x27;,&#x27;cardata(1).xlsx&#x27;};
+    carFile=&#x27;&#x27;;
+
+    for k=1:length(names)
+        file=fullfile(app.folder,names{k});
+        if isfile(file)
+            carFile=file;
+            break
+        end
+    end
+
+    if isempty(carFile)
+        error(&#x27;Place the car spreadsheet beside the app&#x27;)
+    end
+
+    app.cardata=readtable(carFile);
+    car=app.cardata;
+
+    if height(car)==0
+        error(&#x27;The car spreadsheet has no data&#x27;)
+    end
+
+    fields={&#x27;Mass_kg&#x27;,&#x27;Torque_nm&#x27;,&#x27;Redline_rpm&#x27;,&#x27;Idle_rpm&#x27;, ...
+        &#x27;Gear1&#x27;,&#x27;Gear2&#x27;,&#x27;Gear3&#x27;,&#x27;Gear4&#x27;,&#x27;FinalDrive&#x27;,&#x27;Width_m&#x27;, ...
+        &#x27;Height_m&#x27;,&#x27;Drag&#x27;,&#x27;Cylinders&#x27;};
+
+    for k=1:length(fields)
+        field=fields{k};
+
+        if ~ismember(field,car.Properties.VariableNames)
+            error(&#x27;Missing column: %s&#x27;,field)
+        end
+
+        value=car.(field)(1);
+        if ~isnumeric(value) || ~isfinite(value) || value&lt;=0
+            error(&#x27;Check the value for %s&#x27;,field)
+        end
+    end
+
+    if ~ismember(&#x27;Name&#x27;,car.Properties.VariableNames)
+        error(&#x27;Missing column: Name&#x27;)
+    end
+
+    name=strtrim(string(car.Name(1)));
+    if ismissing(name) || strlength(name)==0
+        error(&#x27;Enter the year make and model under Name&#x27;)
+    end
+
+    if ~ismember(&#x27;TireSize&#x27;,car.Properties.VariableNames)
+        error(&#x27;Missing column: TireSize&#x27;)
+    end
+
+    %split tire size into width sidewall percent and rim size
+    tire=char(upper(strtrim(string(car.TireSize(1)))));
+    slash=strfind(tire,&#x27;/&#x27;);
+    rim=strfind(tire,&#x27;R&#x27;);
+
+    if length(slash)~=1 || length(rim)~=1 || slash&gt;=rim
+        error(&#x27;Use a tire size such as 235/55R17&#x27;)
+    end
+
+    width=str2double(tire(1:slash-1));
+    percent=str2double(tire(slash+1:rim-1));
+    rimInches=str2double(tire(rim+1:end));
+    sizes=[width percent rimInches];
+
+    if any(~isfinite(sizes)) || any(sizes&lt;=0)
+        error(&#x27;Use a tire size such as 235/55R17&#x27;)
+    end
+
+    sidewall=width/1000*percent/100;
+    app.tireRadius=rimInches*0.0254/2 + sidewall;
+    app.frontalArea=0.85*car.Width_m(1)*car.Height_m(1);
+    app.ratios=[car.Gear1(1) car.Gear2(1) car.Gear3(1) car.Gear4(1)];
+end
+
+function rpm=getRPM(app,gear)
+    %find engine rpm at the current road speed
+    idle=app.cardata.Idle_rpm(1);
+
+    if gear==0
+        redline=app.cardata.Redline_rpm(1);
+        rpm=idle+app.throttle*(redline-idle);
+    else
+        wheelRPM=app.speed/app.tireRadius*60/(2*pi);
+        rpm=wheelRPM*app.ratios(gear)*app.cardata.FinalDrive(1);
+        rpm=max(idle,rpm);
+    end
+end
+
+function updateCar(app)
+    %move the car forward by one timer step
+    if ~app.engineOn
+        return
+    end
+    oldSpeed=app.speed;
+    dt=app.dt;
+    car=app.cardata;
+    mass=car.Mass_kg(1);
+    redline=car.Redline_rpm(1);
+
+    if oldSpeed==0 &amp;&amp; app.throttle&gt;0 &amp;&amp; ~app.timingRun
+        app.timingRun=true;
+        app.runTime=0;
+        app.shifts=0;
+        app.lastGear=app.gear;
+    end
+
+    %the engine only pulls when in gear and below redline
+    app.rpm=getRPM(app,app.gear);
+    drive=0;
+    if app.gear&gt;0 &amp;&amp; app.rpm&lt;redline
+        wheelTorque=car.Torque_nm(1)*app.ratios(app.gear)*car.FinalDrive(1);
+        drive=app.throttle*wheelTorque/app.tireRadius;
+    end
+
+    drag=0.5*1.2*car.Drag(1)*app.frontalArea*oldSpeed^2;
+    rolling=0.012*mass*9.81;
+    brake=0;
+
+    if app.BRAKEButton.Value
+        brake=0.8*mass*9.81;
+    end
+
+    acceleration=(drive-drag-rolling-brake)/mass;
+    app.speed=max(0,oldSpeed+acceleration*dt);
+    app.tripMeters=app.tripMeters+app.speed*dt;
+
+    %use new speed for the gauges and sound
+    app.rpm=getRPM(app,app.gear);
+    updateDashboard(app)
+    updateRun(app,oldSpeed)
+    updateRoad(app,oldSpeed)
+    updateSound(app)
+end
+
+function changeGear(app)
+    %check new gear before accepting shift
+    choice=app.gearselectKnob.Value;
+
+    if strcmp(choice,&#x27;N&#x27;)
+        newGear=0;
+    else
+        newGear=str2double(choice);
+    end
+
+    if newGear&gt;0 &amp;&amp; getRPM(app,newGear)&gt;app.cardata.Redline_rpm(1)
+        app.gearselectKnob.Value=app.gearselectKnob.Items{app.gear+1};
+        uialert(app.UIFigure,&#x27;That shift would exceed redline&#x27;,&#x27;Shift refused&#x27;)
+        return
+    end
+
+    %selecting first from neutral does not count as a shift
+    if app.timingRun &amp;&amp; newGear&gt;0 &amp;&amp; newGear~=app.lastGear
+        if app.lastGear&gt;0
+            app.shifts=app.shifts+1;
+        end
+        app.lastGear=newGear;
+    end
+
+    app.gear=newGear;
+    app.CurrentGearLabel.Text=[&#x27;Current gear: &#x27; char(choice)];
+end
+
+function updateRun(app,oldSpeed)
+    %time the run until the car reaches 60
+    if ~app.timingRun
+        return
+    end
+
+    if app.speed&gt;=26.82
+        %count only the part of last step needed to reach 60
+        fraction=(26.82-oldSpeed)/(app.speed-oldSpeed);
+        app.runTime=app.runTime+fraction*app.dt;
+
+        %find where the new time belongs in the table
+        row=1;
+        while row&lt;=size(app.runs,1) &amp;&amp; app.runs(row,1)&lt;=app.runTime
+            row=row+1;
+        end
+
+        result=[app.runTime app.shifts];
+        app.runs=[app.runs(1:row-1,:); result; app.runs(row:end,:)];
+        showRuns(app)
+        app.timingRun=false;
+
+    elseif app.speed==0 &amp;&amp; app.throttle==0
+        app.timingRun=false;
+        app.runTime=0;
+        app.shifts=0;
+        app.Currentlatest060timeLabel.Text=&#x27;0-60: ready&#x27;;
+        app.CurrentofshiftsLabel.Text=&#x27;Run shifts: 0&#x27;;
+        return
+    else
+        app.runTime=app.runTime+app.dt;
+    end
+
+    app.Currentlatest060timeLabel.Text=sprintf(&#x27;0-60: %.2f s&#x27;,app.runTime);
+    app.CurrentofshiftsLabel.Text=sprintf(&#x27;Run shifts: %d&#x27;,app.shifts);
+end
+
+function loadRuns(app)
+    %read times saved the last time the app closed
+    file=fullfile(app.folder,&#x27;runs.xlsx&#x27;);
+    app.saveRuns=true;
+
+    if isfile(file)
+        try
+            saved=readtable(file);
+            rows=saved{:,{&#x27;Time_s&#x27;,&#x27;Shifts&#x27;}};
+
+            if ~isnumeric(rows) || any(~isfinite(rows(:))) || any(rows(:)&lt;0)
+                error(&#x27;Check the saved times and shifts in runs.xlsx&#x27;)
+            end
+
+            app.runs=rows;
+        catch problem
+            app.saveRuns=false;
+            uialert(app.UIFigure,problem.message,&#x27;Could not load runs&#x27;)
+        end
+    end
+
+    showRuns(app)
+end
+function showRuns(app)
+    %show two decimals but keep full times for ranking
+    displayRows=cell(size(app.runs));
+
+    for k=1:size(app.runs,1)
+        displayRows{k,1}=sprintf(&#x27;%.2f&#x27;,app.runs(k,1));
+        displayRows{k,2}=app.runs(k,2);
+    end
+
+    app.UITable.Data=displayRows;
+end
+
+
+function updateDashboard(app)
+    %move needles and update the driving readouts
+    mph=app.speed*2.236936;
+    kmh=app.speed*3.6;
+    redline=app.cardata.Redline_rpm(1);
+
+    %limit how far the tach needle moves in one step
+    step=3800*app.dt;
+    if app.needleRPM&lt;app.rpm
+        app.needleRPM=min(app.needleRPM+step,app.rpm);
+    else
+        app.needleRPM=max(app.needleRPM-step,app.rpm);
+    end
+
+    rpmAngle=225-270*min(app.needleRPM/6000,1);
+    speedAngle=225-270*min(mph/140,1);
+
+    app.rpmNeedle.XData=[0 0.8*cosd(rpmAngle)];
+    app.rpmNeedle.YData=[0 0.8*sind(rpmAngle)];
+    app.speedNeedle.XData=[0 0.8*cosd(speedAngle)];
+    app.speedNeedle.YData=[0 0.8*sind(speedAngle)];
+
+    app.SpeedkmhSpeedmphLabel.Text=sprintf(&#x27;Speed km/h: %.1f\nSpeed mph: %.1f&#x27;,kmh,mph);
+    app.TripdistanceLabel.Text=sprintf(&#x27;Trip distance: %.2f km&#x27;,app.tripMeters/1000);
+
+    if app.rpm&gt;=redline
+        app.SHIFTLamp.Color=[1 0 0];
+    elseif app.rpm&gt;0.85*redline
+        app.SHIFTLamp.Color=[1 1 0];
+    else
+        app.SHIFTLamp.Color=[0.2 0.2 0.2];
+    end
+end
+
+function drawGauge(app,ax,isTach)
+    %draw the gauge face and its scale
+    cla(ax)
+    hold(ax,&#x27;on&#x27;)
+    axis(ax,&#x27;equal&#x27;)
+    xlim(ax,[-1.3 1.3])
+    ylim(ax,[-1.3 1.3])
+    axis(ax,&#x27;off&#x27;)
+    ax.Toolbar.Visible=&#x27;off&#x27;;
+
+    circle=linspace(0,360,200);
+    fill(ax,1.15*cosd(circle),1.15*sind(circle),[0.12 0.12 0.12], ...
+        &#x27;EdgeColor&#x27;,[0.5 0.5 0.5],&#x27;LineWidth&#x27;,2)
+
+    arc=linspace(225,-45,200);
+    plot(ax,cosd(arc),sind(arc),&#x27;w&#x27;,&#x27;LineWidth&#x27;,2)
+
+    if isTach
+        top=6000;
+        tickStep=250;
+        numberStep=1000;
+
+        redStart=225-270*app.cardata.Redline_rpm(1)/top;
+        redArc=linspace(redStart,-45,50);
+        plot(ax,cosd(redArc),sind(redArc),&#x27;r&#x27;,&#x27;LineWidth&#x27;,7)
+    else
+        top=140;
+        tickStep=5;
+        numberStep=20;
+    end
+
+    for value=0:tickStep:top
+        angle=225-270*value/top;
+
+        if mod(value,numberStep)==0
+            radius=0.82;
+            thickness=3;
+        elseif ~isTach &amp;&amp; mod(value,10)==0
+            radius=0.87;
+            thickness=2;
+        elseif isTach
+            radius=0.91;
+            thickness=1;
+        else
+            radius=0.93;
+            thickness=1;
+        end
+
+        plot(ax,[radius 1]*cosd(angle),[radius 1]*sind(angle), ...
+            &#x27;w&#x27;,&#x27;LineWidth&#x27;,thickness)
+    end
+
+    for value=0:numberStep:top
+        angle=225-270*value/top;
+        label=value;
+
+        if isTach
+            label=value/1000;
+        end
+
+        text(ax,0.68*cosd(angle),0.68*sind(angle),num2str(label), ...
+            &#x27;Color&#x27;,&#x27;white&#x27;,&#x27;FontSize&#x27;,16,&#x27;FontWeight&#x27;,&#x27;bold&#x27;, ...
+            &#x27;HorizontalAlignment&#x27;,&#x27;center&#x27;,&#x27;VerticalAlignment&#x27;,&#x27;middle&#x27;)
+    end
+
+    if isTach
+        text(ax,0,-0.30,&#x27;RPM&#x27;,&#x27;Color&#x27;,&#x27;white&#x27;,&#x27;FontSize&#x27;,14, ...
+            &#x27;HorizontalAlignment&#x27;,&#x27;center&#x27;)
+        text(ax,0,-0.48,&#x27;x1000&#x27;,&#x27;Color&#x27;,&#x27;white&#x27;,&#x27;FontSize&#x27;,10, ...
+            &#x27;HorizontalAlignment&#x27;,&#x27;center&#x27;)
+    else
+        % put the smaller kilometer scale inside the mph scale
+        for kmh=40:40:200
+            mph=kmh/1.609344;
+            angle=225-270*mph/top;
+            text(ax,0.48*cosd(angle),0.48*sind(angle),num2str(kmh), ...
+                &#x27;Color&#x27;,[0.65 0.65 0.65],&#x27;FontSize&#x27;,9, ...
+                &#x27;HorizontalAlignment&#x27;,&#x27;center&#x27;,&#x27;VerticalAlignment&#x27;,&#x27;middle&#x27;)
+        end
+
+        text(ax,0,-0.30,&#x27;MPH&#x27;,&#x27;Color&#x27;,&#x27;white&#x27;,&#x27;FontSize&#x27;,14, ...
+            &#x27;HorizontalAlignment&#x27;,&#x27;center&#x27;)
+        text(ax,0,-0.47,&#x27;km/h&#x27;,&#x27;Color&#x27;,[0.65 0.65 0.65],&#x27;FontSize&#x27;,9, ...
+            &#x27;HorizontalAlignment&#x27;,&#x27;center&#x27;)
+        text(ax,0,-0.67,&#x27;CERTIFIED CALIBRATION&#x27;,&#x27;Color&#x27;,&#x27;white&#x27;, ...
+            &#x27;FontSize&#x27;,7,&#x27;HorizontalAlignment&#x27;,&#x27;center&#x27;)
+    end
+
+    % draw the needle before the center cap
+    needle=plot(ax,[0 0.8*cosd(225)],[0 0.8*sind(225)],&#x27;r&#x27;,&#x27;LineWidth&#x27;,4);
+    fill(ax,0.07*cosd(circle),0.07*sind(circle),[0.7 0.7 0.7],&#x27;EdgeColor&#x27;,&#x27;none&#x27;)
+
+    if isTach
+        app.rpmNeedle=needle;
+    else
+        app.speedNeedle=needle;
+    end
+end
+
+function setThrottle(app,value)
+    % turn the slider percent into a throttle value
+    app.throttle=value/100;
+    app.ThrottleLabel.Text=sprintf(&#x27;Throttle: %.0f%%&#x27;,value);
+end
+
+function setBrake(app)
+    % show when the brake is on
+    if app.BRAKEButton.Value
+        app.BRAKEButton.Text=&#x27;Brake on&#x27;;
+    else
+        app.BRAKEButton.Text=&#x27;BRAKE&#x27;;
+    end
+end
+
+function resetTrip(app)
+    % start the trip meter over
+    app.tripMeters=0;
+    app.TripdistanceLabel.Text=&#x27;Trip distance: 0.00 km&#x27;;
+end
+
+
+
+
+
+
+function loadRoad(app)
+    %load road pictures and make a blurred copy of each
+    files=dir(fullfile(app.folder,&#x27;road*.png&#x27;));
+
+    if length(files)&lt;2
+        app.RoadViewButton.Text=&#x27;Add road pictures&#x27;;
+        return
+    end
+
+    for k=1:length(files)
+        frame=single(imread(fullfile(app.folder,files(k).name)));
+        app.roadFrames{k}=frame;
+        [h,w,~]=size(frame);
+
+        %center of the blur
+        centerX=0.54*w;
+        centerY=0.33*h;
+        blurred=zeros(size(frame),&#x27;single&#x27;);
+        zooms=linspace(1,1.9,16);
+
+        for zoom=zooms
+            rows=round(centerY+((1:h)-centerY)/zoom);
+            cols=round(centerX+((1:w)-centerX)/zoom);
+            blurred=blurred+frame(rows,cols,:);
+        end
+
+        app.blurredFrames{k}=blurred/length(zooms);
+    end
+
+    first=app.roadFrames{1};
+    app.roadPicture=image(app.RoadAxes,uint8(first));
+    [h,w,~]=size(first);
+
+    %crop pic to the wide dashboard view
+    box=app.UITable.Position;
+    viewHeight=min(h,w*box(4)/box(3));
+    top=max(0,min(h-viewHeight,0.42*h-viewHeight/2));
+
+    axis(app.RoadAxes,&#x27;normal&#x27;)
+    app.RoadAxes.XLim=[0.5 w+0.5];
+    app.RoadAxes.YLim=top+[0.5 viewHeight+0.5];
+    axis(app.RoadAxes,&#x27;off&#x27;)
+    app.RoadAxes.Toolbar.Visible=&#x27;off&#x27;;
+    app.roadPicture.Visible=&#x27;off&#x27;;
+    app.RoadViewButton.Enable=&#x27;on&#x27;;
+end
+
+function updateRoad(app,oldSpeed)
+    %move through the pics faster as the car speeds up
+    if ~app.RoadViewButton.Value || app.speed==0
+        return
+    end
+
+    count=length(app.roadFrames);
+    app.roadPosition=mod(app.roadPosition+app.speed*app.dt/12,count);
+    first=floor(app.roadPosition)+1;
+    next=mod(first,count)+1;
+    blend=app.roadPosition-floor(app.roadPosition);
+
+    sharp=(1-blend)*app.roadFrames{first}+blend*app.roadFrames{next};
+    blurred=(1-blend)*app.blurredFrames{first}+blend*app.blurredFrames{next};
+
+    acceleration=(app.speed-oldSpeed)/app.dt;
+    blurAmount=min(1,app.speed/30 + max(0,acceleration)/8);
+    app.roadPicture.CData=uint8((1-blurAmount)*sharp+blurAmount*blurred);
+end
+
+
+function makeSounds(app)
+    %make one second of sound for each rpm level
+    fs=8000;
+    t=(0:fs-1)&#x27;/fs;
+    idle=app.cardata.Idle_rpm(1);
+    redline=app.cardata.Redline_rpm(1);
+    cylinders=app.cardata.Cylinders(1);
+
+    app.soundRPM=linspace(idle,redline,16);
+    sounds=zeros(fs,numel(app.soundRPM));
+
+    for k=1:numel(app.soundRPM)
+        rpm=app.soundRPM(k);
+        f=rpm*cylinders/120;
+        A=0.2+0.8*rpm/redline;
+
+        tone=sin(2*pi*f*t)+0.5*sin(4*pi*f*t)+0.3*sin(6*pi*f*t);
+        sounds(:,k)=A*tone+0.05*A*randn(size(t));
+    end
+
+    %use same volume adjustment for all the clips
+    peak=max(1,max(abs(sounds(:))));
+    n=80;
+    fade=linspace(0,1,n)&#x27;;
+
+    for k=1:numel(app.soundRPM)
+        clip=sounds(:,k)/peak;
+
+        %blend end of each clip into its start
+        join=clip(end-n+1:end).*(1-fade)+clip(1:n).*fade;
+        loop=[clip(n+1:end-n); join];
+        app.engineClips{k}=repelem(loop,6);
+    end
+
+    %make a short beep for the limiter
+    t=(0:799)&#x27;/fs;
+    beep=0.16*sin(2*pi*900*t).*sin(pi*(0:799)&#x27;/799).^2;
+    beep=repelem(beep,6);
+
+    try
+        app.beepPlayer=audioplayer([beep beep],48000,16);
+    catch problem
+        app.SoundSwitch.Value=&#x27;Off&#x27;;
+        app.SoundSwitch.Enable=&#x27;off&#x27;;
+        uialert(app.UIFigure,problem.message,&#x27;Engine audio&#x27;);
+    end
+end
+
+function updateSound(app)
+    %stop sound if the engine is off or muted
+    if ~app.engineOn || strcmp(app.SoundSwitch.Value,&#x27;Off&#x27;)
+        stopEngineSound(app);
+        return
+    end
+
+    %find the closest rpm clip
+    closest=1;
+    for k=2:numel(app.soundRPM)
+        if abs(app.rpm-app.soundRPM(k)) &lt; abs(app.rpm-app.soundRPM(closest))
+            closest=k;
+        end
+    end
+    app.targetSoundLevel=closest;
+
+    try
+        %start one stream when sound turns on
+        if isempty(app.engineStream)
+            app.soundLevel=closest;
+            app.engineStream=audiostreamer(&quot;player&quot;,48000, ...
+                PlayerMinSamples=2400, ...
+                PlayerFcn=@(stream,~)feedEngineSound(app,stream));
+            play(app.engineStream);
+        end
+
+        %beep at redline and reset when rpm drops
+        redline=app.cardata.Redline_rpm(1);
+        if app.rpm&gt;=redline &amp;&amp; ~app.atLimiter
+            play(app.beepPlayer);
+            app.atLimiter=true;
+        elseif app.rpm&lt;0.95*redline
+            app.atLimiter=false;
+        end
+    catch problem
+        app.SoundSwitch.Value=&#x27;Off&#x27;;
+        stopEngineSound(app);
+        uialert(app.UIFigure,problem.message,&#x27;Engine audio&#x27;);
+    end
+end
+
+function feedEngineSound(app,stream)
+    %take the next 50 milliseconds from the clip
+    if isempty(app.engineStream)
+        return
+    end
+
+    level=app.targetSoundLevel;
+    clip=app.engineClips{level};
+    count=2400;
+    index=mod(app.audioPos+(0:count-1)&#x27;,numel(clip))+1;
+    block=clip(index);
+
+    %blend for 10 milliseconds when the rpm changes
+    if level~=app.soundLevel
+        oldClip=app.engineClips{app.soundLevel};
+        fade=linspace(0,1,480)&#x27;;
+        block(1:480)=(1-fade).*oldClip(index(1:480))+fade.*block(1:480);
+    end
+
+    play(stream,block,&quot;non-blocking&quot;);
+    app.audioPos=mod(app.audioPos+count,numel(clip));
+    app.soundLevel=level;
+end
+
+function stopEngineSound(app)
+    %stop stream and limiter beep
+    if ~isempty(app.engineStream)
+        stream=app.engineStream;
+        app.engineStream=[];
+        stop(stream);
+    end
+
+    if ~isempty(app.beepPlayer) &amp;&amp; isplaying(app.beepPlayer)
+        stop(app.beepPlayer);
+    end
+
+    app.audioPos=0;
+    app.atLimiter=false;
+end
+
+end
+
+
+
+    % Callbacks that handle component events
+    methods (Access = private)
+
+        % Code that executes after component creation
+        function startupFcn(app)
+
+            %load the car and get dashboard ready
+            app.folder=fileparts(mfilename(&#x27;fullpath&#x27;));
+            app.RoadViewButton.Enable=&#x27;off&#x27;;
+
+            try
+                loadCar(app)
+            catch problem
+                app.engineonoffButton.Enable=&#x27;off&#x27;;
+                uialert(app.UIFigure,problem.message,&#x27;Check car spreadsheet&#x27;)
+                return
+            end
+
+            drawGauge(app,app.RPM,true)
+            drawGauge(app,app.SPEEDOMETER,false)
+
+            app.engineonoffButton.BackgroundColor=[0.12 0.12 0.12];
+            app.engineonoffButton.FontColor=[1 0.2 0.2];
+            app.engineonoffButton.FontSize=16;
+            app.engineonoffButton.FontWeight=&#x27;bold&#x27;;
+            app.engineonoffButton.Text=&#x27;Start Engine&#x27;;
+            app.EngineoffrunningLabel.Text=&#x27;Engine off&#x27;;
+
+            %connect controls to functions they use
+            app.throttleSlider.ValueChangingFcn=@(~,event)setThrottle(app,event.Value);
+            app.throttleSlider.ValueChangedFcn=@(slider,~)setThrottle(app,slider.Value);
+            app.gearselectKnob.ValueChangedFcn=@(~,~)changeGear(app);
+            app.BRAKEButton.ValueChangedFcn=@(~,~)setBrake(app);
+            app.SoundSwitch.ValueChangedFcn=@(~,~)updateSound(app);
+
+            uibutton(app.UIFigure,&#x27;Text&#x27;,&#x27;Reset trip&#x27;,&#x27;Position&#x27;,[30 113 90 24], ...
+                &#x27;ButtonPushedFcn&#x27;,@(~,~)resetTrip(app));
+
+            setThrottle(app,app.throttleSlider.Value)
+            app.CurrentGearLabel.Text=&#x27;Current gear: N&#x27;;
+            app.Currentlatest060timeLabel.Text=&#x27;0-60: ready&#x27;;
+            app.CurrentofshiftsLabel.Text=&#x27;Run shifts: 0&#x27;;
+            app.UITable.ColumnName={&#x27;Time (s)&#x27;,&#x27;Shifts&#x27;};
+
+            loadRuns(app)
+            loadRoad(app)
+            makeSounds(app)
+
+            app.carTimer=timer(&#x27;ExecutionMode&#x27;,&#x27;fixedRate&#x27;,&#x27;BusyMode&#x27;,&#x27;drop&#x27;, ...
+                &#x27;Period&#x27;,app.dt,&#x27;TimerFcn&#x27;,@(~,~)updateCar(app));
+
+            updateDashboard(app)
+
+        end
+
+        % Button pushed function: engineonoffButton
+        function engineonoffButtonPushed(app, event)
+
+            %start or stop the engine
+            if app.engineOn
+                stop(app.carTimer)
+                app.engineOn=false;
+                app.timingRun=false;
+                app.speed=0;
+                app.rpm=0;
+                app.needleRPM=0;
+
+                stopEngineSound(app)
+                app.engineonoffButton.Text=&#x27;Start Engine&#x27;;
+                app.EngineoffrunningLabel.Text=&#x27;Engine off&#x27;;
+            else
+                app.engineOn=true;
+                app.rpm=app.cardata.Idle_rpm(1);
+                app.needleRPM=app.rpm;
+
+                app.engineonoffButton.Text=&#x27;Stop Engine&#x27;;
+                app.EngineoffrunningLabel.Text=&#x27;Engine running&#x27;;
+            end
+
+            updateDashboard(app)
+
+            if app.engineOn
+                start(app.carTimer)
+            end
+
+        end
+
+        % Close request function: UIFigure
+        function UIFigureCloseRequest(app, event)
+
+            %stop the timer, save the runs before closing
+            if ~isempty(app.carTimer) &amp;&amp; isvalid(app.carTimer)
+                stop(app.carTimer)
+                delete(app.carTimer)
+            end
+            stopEngineSound(app)
+
+            if app.saveRuns
+                try
+                    results=array2table(app.runs,&#x27;VariableNames&#x27;,{&#x27;Time_s&#x27;,&#x27;Shifts&#x27;});
+                    writetable(results,fullfile(app.folder,&#x27;runs.xlsx&#x27;))
+                catch problem
+                    warning(&#x27;Could not save runs: %s&#x27;,problem.message)
+                end
+            end
+
+            delete(app)
+
+        end
+
+        % Value changed function: RoadViewButton
+        function RoadViewButtonValueChanged(app, event)
+
+             %switch between the road and saved times
+            if app.RoadViewButton.Value
+                app.UITable.Visible=&#x27;off&#x27;;
+                app.roadPicture.Visible=&#x27;on&#x27;;
+            else
+                app.roadPicture.Visible=&#x27;off&#x27;;
+                app.UITable.Visible=&#x27;on&#x27;;
+            end
+
+        end
+    end
+
+    % Component initialization
+    methods (Access = private)
+
+        % Create UIFigure and components
+        function createComponents(app)
+
+            % Create UIFigure and hide until all components are created
+            app.UIFigure = uifigure(&#x27;Visible&#x27;, &#x27;off&#x27;);
+            app.UIFigure.Color = [0.4902 0.4902 0.4902];
+            app.UIFigure.Position = [100 100 640 480];
+            app.UIFigure.Name = &#x27;MATLAB App&#x27;;
+            app.UIFigure.CloseRequestFcn = createCallbackFcn(app, @UIFigureCloseRequest, true);
+
+            % Create RPM
+            app.RPM = uiaxes(app.UIFigure);
+            app.RPM.Position = [1 229 274 252];
+
+            % Create SPEEDOMETER
+            app.SPEEDOMETER = uiaxes(app.UIFigure);
+            xlabel(app.SPEEDOMETER, &#x27;X&#x27;)
+            ylabel(app.SPEEDOMETER, &#x27;Y&#x27;)
+            zlabel(app.SPEEDOMETER, &#x27;Z&#x27;)
+            app.SPEEDOMETER.Position = [239 229 278 252];
+
+            % Create RoadAxes
+            app.RoadAxes = uiaxes(app.UIFigure);
+            app.RoadAxes.XLimMode = &#x27;manual&#x27;;
+            app.RoadAxes.YLimMode = &#x27;manual&#x27;;
+            app.RoadAxes.XTick = [];
+            app.RoadAxes.YTick = [];
+            app.RoadAxes.Position = [1 1 417 168];
+
+            % Create throttleSlider
+            app.throttleSlider = uislider(app.UIFigure);
+            app.throttleSlider.Orientation = &#x27;vertical&#x27;;
+            app.throttleSlider.Position = [440 62 3 150];
+
+            % Create gearselectLabel
+            app.gearselectLabel = uilabel(app.UIFigure);
+            app.gearselectLabel.HorizontalAlignment = &#x27;center&#x27;;
+            app.gearselectLabel.Position = [528 94 67 22];
+            app.gearselectLabel.Text = &#x27;gear select:&#x27;;
+
+            % Create gearselectKnob
+            app.gearselectKnob = uiknob(app.UIFigure, &#x27;discrete&#x27;);
+            app.gearselectKnob.Items = {&#x27;N&#x27;, &#x27;1&#x27;, &#x27;2&#x27;, &#x27;3&#x27;, &#x27;4&#x27;};
+            app.gearselectKnob.Position = [535 131 60 60];
+            app.gearselectKnob.Value = &#x27;N&#x27;;
+
+            % Create engineonoffButton
+            app.engineonoffButton = uibutton(app.UIFigure, &#x27;push&#x27;);
+            app.engineonoffButton.ButtonPushedFcn = createCallbackFcn(app, @engineonoffButtonPushed, true);
+            app.engineonoffButton.Position = [504 325 121 73];
+            app.engineonoffButton.Text = {&#x27;engine on&#x27;; &#x27;off&#x27;};
+
+            % Create CurrentGearLabel
+            app.CurrentGearLabel = uilabel(app.UIFigure);
+            app.CurrentGearLabel.Position = [269 197 129 30];
+            app.CurrentGearLabel.Text = {&#x27;Current&#x27;; &#x27;Gear:&#x27;};
+
+            % Create SHIFTLampLabel
+            app.SHIFTLampLabel = uilabel(app.UIFigure);
+            app.SHIFTLampLabel.HorizontalAlignment = &#x27;right&#x27;;
+            app.SHIFTLampLabel.Position = [530 229 38 22];
+            app.SHIFTLampLabel.Text = &#x27;SHIFT&#x27;;
+
+            % Create SHIFTLamp
+            app.SHIFTLamp = uilamp(app.UIFigure);
+            app.SHIFTLamp.Position = [583 229 20 20];
+
+            % Create SpeedkmhSpeedmphLabel
+            app.SpeedkmhSpeedmphLabel = uilabel(app.UIFigure);
+            app.SpeedkmhSpeedmphLabel.Position = [24 201 117 30];
+            app.SpeedkmhSpeedmphLabel.Text = {&#x27;Speed km/h:&#x27;; &#x27;Speed mph:&#x27;};
+
+            % Create TripdistanceLabel
+            app.TripdistanceLabel = uilabel(app.UIFigure);
+            app.TripdistanceLabel.Position = [140 205 130 22];
+            app.TripdistanceLabel.Text = &#x27;Trip distance:&#x27;;
+
+            % Create BRAKEButton
+            app.BRAKEButton = uibutton(app.UIFigure, &#x27;state&#x27;);
+            app.BRAKEButton.Text = &#x27;BRAKE&#x27;;
+            app.BRAKEButton.Position = [502 53 100 23];
+
+            % Create ThrottleLabel
+            app.ThrottleLabel = uilabel(app.UIFigure);
+            app.ThrottleLabel.Position = [412 32 80 22];
+            app.ThrottleLabel.Text = &#x27;Throttle %: &#x27;;
+
+            % Create EngineoffrunningLabel
+            app.EngineoffrunningLabel = uilabel(app.UIFigure);
+            app.EngineoffrunningLabel.Position = [516 304 103 22];
+            app.EngineoffrunningLabel.Text = &#x27;Engine off/running&#x27;;
+
+            % Create SoundSwitchLabel
+            app.SoundSwitchLabel = uilabel(app.UIFigure);
+            app.SoundSwitchLabel.HorizontalAlignment = &#x27;center&#x27;;
+            app.SoundSwitchLabel.Position = [562 397 40 22];
+            app.SoundSwitchLabel.Text = &#x27;Sound&#x27;;
+
+            % Create SoundSwitch
+            app.SoundSwitch = uiswitch(app.UIFigure, &#x27;slider&#x27;);
+            app.SoundSwitch.Position = [558 434 45 20];
+
+            % Create Currentlatest060timeLabel
+            app.Currentlatest060timeLabel = uilabel(app.UIFigure);
+            app.Currentlatest060timeLabel.Position = [24 168 156 22];
+            app.Currentlatest060timeLabel.Text = &#x27;Current/latest 0-60 time:&#x27;;
+
+            % Create CurrentofshiftsLabel
+            app.CurrentofshiftsLabel = uilabel(app.UIFigure);
+            app.CurrentofshiftsLabel.Position = [179 160 121 22];
+            app.CurrentofshiftsLabel.Text = &#x27;Current # of shifts:&#x27;;
+
+            % Create UITable
+            app.UITable = uitable(app.UIFigure);
+            app.UITable.ColumnName = {&#x27;Column 1&#x27;; &#x27;Column 2&#x27;; &#x27;Column 3&#x27;; &#x27;Column 4&#x27;};
+            app.UITable.RowName = {};
+            app.UITable.Position = [1 1 355 107];
+
+            % Create RoadViewButton
+            app.RoadViewButton = uibutton(app.UIFigure, &#x27;state&#x27;);
+            app.RoadViewButton.ValueChangedFcn = createCallbackFcn(app, @RoadViewButtonValueChanged, true);
+            app.RoadViewButton.Text = &#x27;Road View&#x27;;
+            app.RoadViewButton.Position = [313 160 100 23];
+
+            % Show the figure after all components are created
+            app.UIFigure.Visible = &#x27;on&#x27;;
+        end
+    end
+
+    % App creation and deletion
+    methods (Access = public)
+
+        % Construct app
+        function app = finalforprogramming
+
+            % Create UIFigure and components
+            createComponents(app)
+
+            % Register the app with App Designer
+            registerApp(app, app.UIFigure)
+
+            % Execute the startup function
+            runStartupFcn(app, @startupFcn)
+
+            if nargout == 0
+                clear app
+            end
+        end
+
+        % Code that executes before app deletion
+        function delete(app)
+
+            % Delete UIFigure when app is deleted
+            delete(app.UIFigure)
+        end
+    end
+end</pre></details><details class="file-folder source-code"><summary>Read the original setup notes</summary><pre>README:
+
+This code simulates the dashboard of a 2011 Crown Vic p71. The throttle, brakes, gears are all user adjustable and it simulates those inputs on a speedometer and tachometer. The code also shows trip distance and 0-60 times.
+
+How to run —&gt; unzip MacMillan_Option_C_Final and open “finalforprogramming.mlapp” in MATLAB. Click Run, this will open the app. Click “Start Engine” and select desired gear on gear knob and raise throttle to desired percentage. Braking is available at any time. The shift light will indicate yellow when close to redline and red at redline: upshift here. The program will prevent downshifts that exceed redline. Note: sound uses audiostreamer, so MATLAB&#x27;s Audio Toolbox may be neccessary to instal.
+
+Custom feature: If the “road view” button is pressed it will swap the 0-60 table for a cartoony representation of acceleration and speed. There are a couple different chronological stillframes that the program has access to; they heavily blur together depending on speed and acceleration to represent the act of moving. Think StarWars hyper-space.
+
+Built in MATLAB functions: Many MATLAB functions were used in this app. readtable loads the car specs and 0-60 times. writetable saves the 0-60 times when app closes. timer updates the simulation every 0.05 seconds. plot and fill draws the gauges, and cosd and sind position the needles. The road view feature uses imread and image to load and display the screenshots. For sound, sin and randn generates engine tones and audioplayer was used for the limiter beep. uialert drives the downshift protection alert.
+
+Sources:
+
+Vehicle specifications:
+Cylinders, torque, horsepower, number of gears
+https://www.jdpower.com/cars/2011/ford/police-interceptor/sedan-4d-police-interceptor/specs
+
+Gear ratios, mass, size, tires:
+https://www.ifixit.com/Document/bvSj3BveQBFFW1jK/2011-Police-Brochure.pdf?referrer=wiki%3A652205
+
+Idle and drag:
+“Option C: Drivetrain Dashboard” handout
+
+Road View images:
+I captured the road frames from Assetto Corsa.
+
+Physics and audio
+The drivetrain equations and engine firing-frequency formula came from the “Option C: Drivetrain Dashboard” handout. App generated engine sound and limiter beep in MATLAB.</pre></details><ul class="file-list"><li class="file-row"><a href="../project-files/crown-vic/cardata.xlsx">cardata.xlsx</a><span class="file-kind">Workbook</span><span class="file-size">6 KB</span></li><li class="file-row"><a href="../project-files/crown-vic/finalforprogramming.mlapp">finalforprogramming.mlapp</a><span class="file-kind">MATLAB app</span><span class="file-size">170 KB</span></li><li class="file-row"><a target="_blank" rel="noopener" href="../project-files/crown-vic/MATLAB-source.txt">MATLAB-source.txt</a><span class="file-kind">Text</span><span class="file-size">29 KB</span></li><li class="file-row"><a target="_blank" rel="noopener" href="../project-files/crown-vic/README.txt">README.txt</a><span class="file-kind">Text</span><span class="file-size">2 KB</span></li><li class="file-row"><a target="_blank" rel="noopener" href="../project-files/crown-vic/road1.png">road1.png</a><span class="file-kind">Image</span><span class="file-size">797 KB</span></li><li class="file-row"><a target="_blank" rel="noopener" href="../project-files/crown-vic/road2.png">road2.png</a><span class="file-kind">Image</span><span class="file-size">916 KB</span></li><li class="file-row"><a target="_blank" rel="noopener" href="../project-files/crown-vic/road3.png">road3.png</a><span class="file-kind">Image</span><span class="file-size">861 KB</span></li><li class="file-row"><a href="../project-files/crown-vic/runs.xlsx">runs.xlsx</a><span class="file-kind">Workbook</span><span class="file-size">3 KB</span></li></ul></div></section></main>
+<footer class="footer wrap" id="contact"><div><strong>Benjamin MacMillan</strong><p>Mechanical engineering · Tampa, FL</p></div><div class="footer-links"><a href="mailto:bmacmill06@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/ben--macmillan">LinkedIn ↗</a><a href="https://github.com/benmacmillan-eng">GitHub ↗</a></div></footer></body></html>
