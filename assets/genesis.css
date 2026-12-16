@@ -44,6 +44,7 @@ time { white-space:nowrap; }
 }
 .opening figure img { aspect-ratio:4/3; object-fit:cover; }
 .intro { font-size:clamp(1.1rem,1.53vw,1.35rem); line-height:1.43; max-width:34ch; }
+.opening .system { margin-top:1rem; max-width:53ch; font-size:clamp(1rem,1.18vw,1.08rem); color:var(--muted); }
 .film {
   display:inline-flex;
   align-items:center;
