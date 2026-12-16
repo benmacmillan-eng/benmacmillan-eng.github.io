@@ -3,7 +3,7 @@ const reader = document.querySelector('.reader figure');
 const screens = [
   [reader.querySelector('img').alt, reader.querySelector('figcaption').textContent],
   ['Temperature chart on the touchscreen at 4:01 p.m.', 'At 4:01 p.m. the probe read 64.2°F. The six-hour view shows a gap near the four-hour mark, which I need to account for when comparing runs.'],
-  ['Relative humidity chart for the same six-hour window', 'Relative humidity fell over the afternoon, then rose to 59.5% by 4:01 p.m. I’ll need repeat runs to isolate the effect of the fans.'],
+  ['Pea-shoot grow cycle showing Day 1, sown December 16', 'The sowing date starts the clock. On day one, I check the coir, look for leaks and keep the tray covered.'],
   ['Daily tray check, germination reminder and sensor calibration notice', 'I put the tray checks and calibration reminders together. The bottom note flags both the tank and soil percentages as estimates.']
 ];
 const choices = document.querySelectorAll('.switches a');
@@ -21,8 +21,8 @@ choices.forEach((link, index) => {
   });
 });
 
-// Locations in the uncropped, open-door photograph.
-const locations = [[73,45],[55,28],[68,63],[37,57]];
+// Locations in the closed-door photograph.
+const locations = [[74,27],[49,17],[59,49],[33,43]];
 const parts = [...document.querySelectorAll('.parts details')];
 const pins = document.querySelector('.pins');
 function selectPart(index) {
@@ -55,7 +55,7 @@ document.querySelector('#hint').hidden = false;
 const viewer = document.querySelector('dialog');
 const stage = viewer.querySelector('div');
 const pump = document.querySelector('.experiment video');
-document.querySelectorAll('.photo, .read, [data-film]').forEach(link => {
+document.querySelectorAll('.photo, .notebook .read, [data-film]').forEach(link => {
   link.addEventListener('click', event => {
     if (!viewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -68,7 +68,8 @@ document.querySelectorAll('.photo, .read, [data-film]').forEach(link => {
       media.poster = link.dataset.poster;
       media.setAttribute('aria-label', link.dataset.film);
     } else {
-      media.alt = link.querySelector('img')?.alt || 'Handwritten measurements from the pump trials';
+      if (link.closest('#schematic')) media.className = 'diagram';
+      media.alt = link.dataset.alt || link.querySelector('img')?.alt || 'Handwritten measurements from the pump trials';
     }
     media.src = link.href;
     stage.replaceChildren(media);
@@ -83,3 +84,22 @@ viewer.addEventListener('close', () => {
   stage.querySelector('video')?.pause();
   stage.replaceChildren();
 });
+
+// The two overlays distinguish the intended air path from a proposed probe test.
+const views = document.querySelector('.air-views');
+const viewButtons = views.querySelectorAll('button');
+const airCaption = document.getElementById('air-caption');
+const captions = {
+  route: airCaption.textContent,
+  sample: 'Proposed test. A, B and C are reference positions at canopy height. The white circle marks the installed DHT22.'
+};
+function showView(view) {
+  viewButtons.forEach(button => {
+    const visible = button.dataset.view === view;
+    button.setAttribute('aria-pressed', String(visible));
+    document.getElementById(button.dataset.view).toggleAttribute('hidden', !visible);
+  });
+  airCaption.textContent = captions[view];
+}
+views.hidden = false;
+viewButtons.forEach(button => button.addEventListener('click', () => showView(button.dataset.view)));

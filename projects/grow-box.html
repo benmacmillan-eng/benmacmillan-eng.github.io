@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Genesis Grow Box | Benjamin MacMillan</title>
-  <meta name="description" content="I built a pea-shoot cabinet with an Arduino Mega, a Raspberry Pi and a seven-inch touchscreen. See the first grow, two generations of controls and my pump tests.">
+  <title>Genesis Grow Box · HVAC &amp; Controls | Benjamin MacMillan</title>
+  <meta name="description" content="Benjamin MacMillan’s ventilated grow cabinet. Explore fan placement, temperature and humidity readings, power distribution and the Arduino control sequence.">
   <meta name="theme-color" content="#f4f1e9">
   <meta property="og:image" content="https://benmacmillan.net/assets/media/genesis/genesis.webp">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="../assets/genesis.css">
-  <script defer src="../assets/genesis.js"></script>
+  <link rel="stylesheet" href="../assets/genesis.css?v=2">
+  <script defer src="../assets/genesis.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,27 +23,115 @@
     <section class="opening">
       <div>
         <a class="return" href="../index.html#projects">← All projects</a>
-        <p class="label">01 / Personal project · Fall 2026</p>
+        <p class="label">HVAC &amp; controls · Personal project</p>
         <h1>Genesis<br><em>Grow Box</em></h1>
-        <p class="intro">I built a cabinet to study how light, airflow and water affect a tray of pea shoots. I wired the sensors and controls to an Arduino Mega and built a touchscreen interface on a Raspberry Pi.</p>
-        <a class="film" href="../assets/media/genesis/cabinet.mp4" data-film="I open the clear door and show the tray, fans and overhead light." data-poster="../assets/media/genesis/cabinet.webp"><span aria-hidden="true">▶</span> Open the cabinet <small>0:13</small></a>
+        <p class="intro">I built and wired a ventilated cabinet for pea shoots. I programmed the Arduino to shut off the lamp and run both fans at 85°F. That cutoff depends on a single sensor mounted near the exhaust.</p>
+        <a class="film" href="../assets/media/genesis/cabinet.mp4" data-film="I open the clear door and show the tray, fans and overhead light." data-poster="../assets/media/genesis/cabinet.webp"><span aria-hidden="true">▶</span> Watch the walkthrough <small>0:13</small></a>
       </div>
       <figure>
         <img src="../assets/media/genesis/genesis.webp" alt="The finished plywood cabinet with a clear hinged door, a tray of peas and a touchscreen built into the base" width="1500" height="1125" fetchpriority="high">
-        <figcaption><span>First tray of pea shoots, freshly sown</span><time datetime="2026-12-16">Dec 16, 2026</time></figcaption>
+        <figcaption><span>Cabinet assembled and first tray sown</span><time datetime="2026-12-16">Dec 16, 2026</time></figcaption>
       </figure>
     </section>
     <nav class="contents" aria-label="Project sections">
-      <a href="#controls">Touchscreen</a><a href="#cabinet">Cabinet</a><a href="#tests">Bench tests</a><a href="#results">First grow</a>
+      <a href="#airflow">Airflow</a><a href="#wiring">Wiring</a><a href="#controls">Controls</a><a href="#cabinet">Fabrication</a><a href="#tests">Testing</a><a href="#results">First grow</a>
     </nav>
   </div>
 
+  <section class="air chapter" id="airflow">
+    <div class="wrap">
+      <p class="label">01 / Ventilation &amp; instrumentation</p>
+      <div class="spread">
+        <h2>Where should<br><em>the sensor go?</em></h2>
+        <p>The lamp heats the air above the tray. Water evaporates from the coconut coir below it. If the air at the exhaust is cooler than the air between the shoots, the lamp could stay on too long.</p>
+      </div>
+      <div class="anatomy" id="components">
+        <figure>
+          <div class="cutaway">
+            <img src="../assets/media/genesis/inside.webp" width="1400" height="1050" alt="Inside the cabinet, the intake is low on the left, the exhaust high on the right and the white DHT22 just below it.">
+            <svg class="flow-layer" viewBox="0 0 800 600" fill="none" aria-hidden="true">
+              <g id="route">
+                <path d="M147 339 C265 320 419 330 545 257" stroke="white" stroke-width="4" stroke-dasharray="12 9"/>
+                <path d="M523 255 L548 255 536 277" stroke="white" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M146 332 V235 H97 M588 221 V150 H687" stroke="white" stroke-width="2"/>
+                <g fill="#14261f"><rect x="53" y="194" width="142" height="42"/><rect x="567" y="110" width="165" height="42"/></g>
+                <g fill="white" font-size="22" font-weight="700" text-anchor="middle"><text x="124" y="222">Intake</text><text x="649" y="139">Exhaust</text></g>
+              </g>
+              <g id="sample" hidden>
+                <path d="M576 350 V273 H447" stroke="white" stroke-width="2"/>
+                <circle cx="576" cy="350" r="16" stroke="white" stroke-width="4"/>
+                <rect x="371" y="230" width="163" height="44" fill="#14261f"/>
+                <text x="453" y="259" fill="white" font-weight="700" font-size="22" text-anchor="middle">Wall probe</text>
+                <path d="M256 382 H533" stroke="white" stroke-width="3" stroke-dasharray="7 8"/>
+                <g fill="#193025" stroke="white" stroke-width="3"><circle cx="256" cy="382" r="22"/><circle cx="395" cy="382" r="22"/><circle cx="533" cy="382" r="22"/></g>
+                <g text-anchor="middle" font-weight="bold" font-size="22" fill="white"><text x="256" y="390">A</text><text x="395" y="390">B</text><text x="533" y="390">C</text></g>
+              </g>
+            </svg>
+          </div>
+          <figcaption id="air-caption" aria-live="polite">The dashed line shows the intended air path. I haven’t measured installed airflow.</figcaption>
+        </figure>
+        <div class="air-notes">
+          <div class="air-views" role="group" aria-label="Cabinet photo overlays" hidden>
+            <button type="button" aria-pressed="true" data-view="route">Air path</button>
+            <button type="button" aria-pressed="false" data-view="sample">Probe locations</button>
+          </div>
+          <div><h3>Across the tray</h3>
+          <p>I set two 140 mm fans at opposite heights to draw room air across the tray and exhaust warm air near the lamp. The controller switches both fans together.</p></div>
+          <div><h3>My next measurement</h3>
+          <p>I’ll compare the wall sensor (DHT22) with a second temperature and humidity probe at three points across the canopy. I’ll hold the fan setting and tray load constant, log room conditions and repeat with the light on and off.</p>
+          <p>If the wall consistently reads cooler than the canopy, I’ll move the sensor and repeat the test.</p></div>
+        </div>
+      </div>
+      <div class="snapshot">
+        <div><p class="label">Dec 16 · 4:00 pm</p><h3>At the wall</h3></div>
+        <dl>
+          <div><dt>Air temperature</dt><dd>64.0°F</dd></div>
+          <div><dt>Relative humidity</dt><dd>59.2%</dd></div>
+        </dl>
+        <p>The display showed both fans on and the light off. This is one reading during germination. <a href="../assets/media/genesis/panel.webp" class="photo inline-photo" data-alt="Touchscreen showing 64.0 degrees Fahrenheit and 59.2 percent relative humidity at 4 p.m.">View the readout ↗</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="wiring" class="wrap chapter">
+    <p class="label">02 / Electrical integration</p>
+    <div class="spread">
+      <h2>Inside the<br><em>electronics bay.</em></h2>
+      <p>I built the controls into the right side of the base, behind the touchscreen. The reservoir sits on the left. With the tray shelf out, I can trace a wire from the controller to the relay board without moving the tank.</p>
+    </div>
+    <div class="bay-layout">
+      <figure>
+        <a class="photo" href="../assets/media/genesis/electronics.webp"><img loading="lazy" width="1440" height="1920" src="../assets/media/genesis/electronics.webp" alt="Top view during assembly. The Arduino Mega sits below the orange WAGO connectors and blue relay board, with the breadboard rail along the front."></a>
+        <figcaption>Dec 12 · Wiring in progress, looking down through the open shelf.</figcaption>
+      </figure>
+      <div class="circuit-notes">
+        <h3>One cord, three outlets</h3>
+        <p>I used a three-outlet extension cord for the grow light, the Raspberry Pi adapter and a 12 V, 5 A supply. The Pi runs the touchscreen and sends commands to the Arduino Mega over USB.</p>
+        <h3>12 V distribution</h3>
+        <p>Fuse <b>F1</b> sits on the positive lead before it splits. I used two five-port WAGO connectors, one for positive and one for return. Each takes one incoming wire and four branches for the two fans, the pump and the buck converter.</p>
+        <h3>5 V instrumentation</h3>
+        <p>The converter feeds the breadboard power rails. Those rails supply the Mega, the DHT22, the soil probe and two ultrasonic sensors. One measures reservoir level. The other looks down at the tray to track plant height.</p>
+        <a class="read" href="#schematic">Follow the wiring ↓</a>
+      </div>
+    </div>
+    <figure id="schematic">
+      <a class="photo" href="../assets/media/genesis/genesis-schematic.svg">
+        <img loading="lazy" src="../assets/media/genesis/genesis-schematic.svg" width="1410" height="810" alt="Power schematic. K1 switches the AC light. F1 precedes the positive 12 V connector. K2 switches the pump. The converter supplies the 5 V rail for the Mega and four sensors.">
+      </a>
+      <figcaption><span><b>K1</b> switches the grow light. <b>K2</b> switches the pump. Both contacts are drawn open.</span><a href="../assets/media/genesis/genesis-schematic.svg" target="_blank" rel="noopener">Open full schematic ↗</a></figcaption>
+    </figure>
+    <div class="probe-note wiring-note">
+      <h3>Tracing a USB dropout</h3>
+      <p>During testing, the light and fans briefly cut out while the Pi stayed on. I found USB overcurrent events in the Pi log just before the Mega disconnected. I still need to isolate the cause and verify what the outputs do when communication returns.</p>
+    </div>
+  </section>
+
   <section class="controls chapter" id="controls">
     <div class="wrap">
-      <p class="label">01 / Software</p>
+      <p class="label">03 / Controls &amp; operator interface</p>
       <div class="spread">
-        <h2>Eight days apart.<br><em>Same screen.</em></h2>
-        <p>I repurposed a seven-inch touchscreen to test the wiring. Tapping “Light” sent a command over USB to the Mega. By planting day, I could use that same screen to check six hours of humidity readings and see when to uncover the tray.</p>
+        <h2>From switches<br><em>to trend logs.</em></h2>
+        <p>I started with three switches on a repurposed seven-inch touchscreen. Eight days later I could check a temperature trend, change the light schedule with a timed override and see which readings still needed calibration.</p>
       </div>
       <div class="versions">
         <figure>
@@ -59,61 +147,73 @@
           <a class="demo" href="../assets/media/genesis/sow.mp4" data-film="I set the sowing date and the display switches to Day 1 of germination." data-poster="../assets/media/genesis/sow.webp">▶ &nbsp; Start a grow cycle &nbsp; · &nbsp; 0:11</a>
         </figure>
       </div>
-      <div class="reader">
+      <div class="logic">
         <div>
-          <h3>Inside the new interface</h3>
-          <p>Photos from the first afternoon with the tray in place.</p>
+          <p class="label">Sequence of operation</p>
+          <h3>What the Mega commands</h3>
+          <p>I keep the control logic on the Mega. The Pi handles the display and records the readings. These are the rules in the firmware.</p>
+        </div>
+        <dl>
+          <div><dt>Lighting</dt><dd>During germination the lamp stays off. After I mark the tray uncovered, the normal lighting schedule runs from 7 a.m. to 9 p.m.</dd></div>
+          <div><dt>High temperature</dt><dd>At 85°F the controller cuts the light and calls for both fans. The temperature lockout clears at 80°F. That five-degree gap keeps the relay from cycling near the limit.</dd></div>
+          <div><dt>Watering</dt><dd>I hold the pump control to water. The firmware limits each run to five seconds and requires 15 seconds between starts.</dd></div>
+        </dl>
+      </div>
+      <div class="reader" id="trends">
+        <div>
+          <h3>Reading the trends</h3>
+          <p>Relative humidity varied by 24 percentage points in one session. To see how much the fans contributed, I’ll need to compare runs with the same tray and room conditions.</p>
           <div class="switches" role="group" aria-label="Choose a touchscreen photo">
-            <a href="../assets/media/genesis/cycle.webp" aria-current="true">Grow cycle</a>
+            <a href="../assets/media/genesis/humidity.webp" aria-current="true">Humidity</a>
             <a href="../assets/media/genesis/temp.webp">Temperature</a>
-            <a href="../assets/media/genesis/humidity.webp">Humidity</a>
+            <a href="../assets/media/genesis/cycle.webp">Grow cycle</a>
             <a href="../assets/media/genesis/alerts.webp">Reminders</a>
           </div>
         </div>
         <figure aria-live="polite">
-          <a class="photo" href="../assets/media/genesis/cycle.webp"><img loading="lazy" src="../assets/media/genesis/cycle.webp" alt="Pea-shoot grow cycle showing Day 1, sown December 16" width="1350" height="765"></a>
-          <figcaption>The sowing date starts the clock. On day one, I check the coir, look for leaks and keep the tray covered.</figcaption>
+          <a class="photo" href="../assets/media/genesis/humidity.webp"><img loading="lazy" src="../assets/media/genesis/humidity.webp" alt="Six-hour humidity view with a gap in the early trace, a session minimum of 52.8% and a maximum of 76.8%" width="1350" height="765"></a>
+          <figcaption>The display recorded a session low of 52.8% RH and a high of 76.8%. The early gap in the trace limits what I can infer about the drop.</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
   <section class="wrap chapter" id="cabinet">
-    <p class="label">02 / Design &amp; fabrication</p>
+    <p class="label">04 / Design &amp; fabrication</p>
     <div class="spread">
       <h2>The tray had to<br><em>slide out.</em></h2>
-      <p>I started with two stacked 10 × 20-inch trays for bottom watering. I wanted to be able to pull it straight through the front, reach the reservoir and work on the electronics without dismantling the cabinet. That ruled out running wires across the opening.</p>
+      <p>I started with two stacked 10 × 20-inch trays for bottom watering. I kept the front opening clear so I could slide both trays out together. I routed the tubing up the left wall and kept the sensor leads along the frame.</p>
     </div>
     <div class="sequence">
       <figure><a class="photo" href="../assets/media/grow-built-frame.webp"><img loading="lazy" src="../assets/media/grow-built-frame.webp" alt="Open timber frame with a divided lower bay"></a><figcaption><time datetime="2026-11-01">Nov 01</time> I split the base into two bays before fitting the plywood.</figcaption></figure>
       <figure><a class="photo" href="../assets/media/grow-cabinet.webp"><img loading="lazy" src="../assets/media/grow-cabinet.webp" alt="Cabinet during wiring with the shelf out and both compartments exposed"></a><figcaption><time datetime="2026-12">Early Dec</time> With the shelf out, I could reach both boards and test the light.</figcaption></figure>
       <figure><a class="photo" href="../assets/media/genesis/door.webp"><img loading="lazy" src="../assets/media/genesis/door.webp" alt="Finished wooden cabinet with the transparent door and hinges installed"></a><figcaption><time datetime="2026-12-13">Dec 13</time> I fitted the clear door so I could check the tray without opening it.</figcaption></figure>
     </div>
-    <div class="anatomy" id="components">
+    <div class="anatomy">
       <figure>
         <div class="cutaway">
-          <img loading="lazy" src="../assets/media/genesis/inside.webp" width="1400" height="1050" alt="Open grow chamber with fans at opposite heights, sensors above the tray and a tube rising on the left">
+          <img loading="lazy" src="../assets/media/genesis/front.webp" width="1280" height="960" alt="Closed clear door with the upper fan, overhead light, probe and watering tube visible.">
           <div hidden class="pins" aria-label="Cabinet details" role="group"></div>
         </div>
-        <figcaption>View through the open door. <span hidden id="hint">Select a number for a closer look.</span></figcaption>
+        <figcaption>View through the clear door. <span hidden id="hint">Select a number for a closer look.</span></figcaption>
       </figure>
       <div class="parts">
-        <details open><summary>Airflow</summary><p>The lamp warms the chamber while the wet coir adds moisture. I mounted one fan low on the left and the other high on the right to move air across the tray. My next check is how evenly that air reaches both ends.</p>
+        <details open><summary>Exhaust fan &amp; probe</summary><p>I drilled the vent pattern in the plywood and mounted the upper fan inside. The white component below it is the DHT22.</p>
           <a class="photo" href="../assets/media/genesis/fan.webp"><img loading="lazy" src="../assets/media/genesis/fan.webp" alt="Upper fan and the temperature and humidity sensor below it"></a></details>
-        <details><summary>Height sensing</summary><p>The overhead ultrasonic sensors measure distance down to the tray. I use the soil surface as a reference so I can track how far the shoots rise as they grow.</p>
+        <details><summary>Height sensing</summary><p>I mounted the ultrasonic sensor alongside the light and used the distance to the coir as my zero. As the shoots rise, the measured distance gets shorter.</p>
           <a class="photo" href="../assets/media/genesis/sensors.webp"><img loading="lazy" src="../assets/media/genesis/sensors.webp" alt="Two downward-facing ultrasonic modules alongside the light"></a></details>
         <details><summary>Moisture probe</summary><p>The fork at the back of the tray measures one patch of coir. Its depth and location matter, especially when water enters from one side.</p>
           <a class="photo" href="../assets/media/genesis/probe.webp"><img loading="lazy" src="../assets/media/genesis/probe.webp" alt="Probe inserted at the back of the freshly seeded tray"></a></details>
-        <details><summary>Water &amp; wiring</summary><p>The tube runs up from the reservoir on the left. On the right, an Arduino Mega reads the sensors and switches the outputs. A Raspberry Pi runs the screen and exchanges readings and commands with the Mega over USB serial.</p>
+        <details><summary>Water &amp; wiring</summary><p>I routed the tube through the reservoir lid and left room to lift it out. The divider keeps the tank and the electronics in separate bays.</p>
           <a class="photo" href="../assets/media/genesis/bay.webp"><img loading="lazy" src="../assets/media/genesis/bay.webp" alt="Fitting the reservoir lid beside the separate electronics bay"></a></details>
       </div>
     </div>
   </section>
   <section class="wrap chapter tests" id="tests">
-    <p class="label">03 / Bench tests</p>
+    <p class="label">05 / Bench tests</p>
     <div class="spread">
       <h2>How much water<br><em>in seven seconds?</em></h2>
-      <p>I ran the pump five times with almost no lift and weighed the water each time. Once I put the reservoir under the tray, the same pump had to push water uphill. I still need to measure that delivery rate before I can water by time alone.</p>
+      <p>I weighed the water from five seven-second runs on the bench, with almost no lift. With the reservoir under the tray, the pump has to push water uphill. I still need to measure the flow at that height.</p>
     </div>
     <div class="experiment">
       <figure>
@@ -127,17 +227,17 @@
     </div>
     <div class="probe-note">
       <h3>How wet is “85%” on the screen?</h3>
-      <p>My probe read <strong>1023</strong> in dry coconut coir and <strong>228</strong> when I added too much water. The probe sat shallower in the dry sample. I kept the raw reading on screen and marked the percentage as an estimate. For now, I check the tray myself before running the pump.</p>
+      <p>My probe read <strong>1023</strong> in dry coconut coir and <strong>228</strong> when I added too much water. The probe sat shallower in the dry sample. I kept the raw reading on screen and marked the percentage as an estimate. I’ve kept watering manual until I can repeat the readings at a consistent depth.</p>
     </div>
   </section>
 
   <section id="results" class="grow chapter">
     <div class="wrap first">
       <div>
-        <p class="label">04 / Dec 16, 2026</p>
+        <p class="label">06 / Dec 16, 2026</p>
         <h2>Day one.<br><em>Pea shoots.</em></h2>
-        <p>I soaked the peas, spread them over damp coconut coir and slid the tray into the cabinet. At 4 p.m. the screen read <strong>64.0°F</strong> and <strong>59.2% relative humidity</strong>. The fans were on, the light was off and the pump was in manual mode.</p>
-        <p>Once the shoots emerge, I’ll have a canopy to measure against. I want to see how much the air warms when the light comes on and how quickly the fans bring the humidity back down.</p>
+        <p>I soaked the peas, spread them over damp coconut coir and slid the tray into the cabinet. I entered the sowing date on the Pi so I could compare the trend logs with what I saw in the tray each day.</p>
+        <p>As the shoots fill in, the leaves will sit between the intake and exhaust. I plan to compare the temperature and humidity above that canopy with the readings over bare coir.</p>
         <div class="pair">
           <a class="photo" href="../assets/media/genesis/peas.webp"><img src="../assets/media/genesis/peas.webp" loading="lazy" alt="Soaked peas draining before sowing"></a>
           <a class="photo" href="../assets/media/genesis/coir.webp"><img src="../assets/media/genesis/coir.webp" loading="lazy" alt="Hydrated coconut coir ready to spread"></a>

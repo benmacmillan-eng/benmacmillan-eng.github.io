@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1410" height="810" viewBox="0 0 1410 810" role="img" aria-labelledby="title desc">
+<title id="title">Genesis Grow Box — Power distribution</title>
+<desc id="desc">The three outlets feed the grow lights, Raspberry Pi adapter, and 12 V 5 A supply. F1 is in the positive 12 V line before the five-port WAGO. A second WAGO carries the return. Two fans, a pump and a DC converter are in parallel. The 5 V breadboard rails supply the Mega, DHT22, soil probe and two ultrasonic sensors. Simplified power paths only.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g stroke="black" stroke-width="2.8" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+<text x="316" y="63" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="black" stroke="none">3-outlet extension cord</text>
+<path stroke-width="3.6" d="M192 105 H526"/>
+<circle cx="192" cy="105" r="5.6" fill="black" stroke="none"/>
+<circle cx="349" cy="105" r="5.6" fill="black" stroke="none"/>
+<circle cx="526" cy="105" r="5.6" fill="black" stroke="none"/>
+<path stroke-width="2.8" d="M70 105 H192"/>
+<path stroke-width="3.6" d="M192 394 H526"/>
+<circle cx="192" cy="394" r="5.6" fill="black" stroke="none"/>
+<circle cx="349" cy="394" r="5.6" fill="black" stroke="none"/>
+<circle cx="526" cy="394" r="5.6" fill="black" stroke="none"/>
+<path stroke-width="2.8" d="M70 394 H192"/>
+<path stroke-width="2.8" d="M70 105 V218 M70 282 V394"/>
+<circle cx="70" cy="250" r="32" stroke-width="3.2" fill="white"/>
+<path stroke-width="3" d="M51 250 C57 228 64 232 70 250 S84 272 89 250"/>
+<text x="70" y="435" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="black" stroke="none">Wall plug</text>
+<text x="70" y="63" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="black" stroke="none">AC</text>
+<path stroke-width="2.8" d="M192 105 V160 M192 202 V251 M192 311 V394"/>
+<circle cx="192" cy="160" r="5.6" fill="black" stroke="none"/>
+<circle cx="192" cy="202" r="5.6" fill="black" stroke="none"/>
+<path stroke-width="3.6" d="M192 202 l-20 -39"/>
+<text x="206" y="188" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="black" stroke="none">K1</text>
+<circle cx="192" cy="281" r="30" stroke-width="3.2" fill="white"/>
+<path stroke-width="3" d="M171 260 L213 302 M171 302 L213 260"/>
+<text x="192" y="435" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="black" stroke="none">Grow light</text>
+<path stroke-width="2.8" d="M349 105 V210 M349 290 V394"/>
+<rect x="273" y="210" width="152" height="80" fill="white" stroke-width="3"/>
+<text x="349" y="245" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="black" stroke="none">Raspberry Pi</text>
+<text x="349" y="271" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="black" stroke="none">+ adapter</text>
+<path stroke-width="2.8" d="M526 105 V190 M526 310 V394"/>
+<rect x="457" y="190" width="138" height="120" fill="white" stroke-width="3"/>
+<text x="526" y="229" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="black" stroke="none">AC / DC</text>
+<text x="526" y="257" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="black" stroke="none">12 V</text>
+<text x="526" y="283" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="black" stroke="none">5 A</text>
+<text x="578" y="218" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="black" stroke="none">+</text>
+<text x="578" y="296" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="black" stroke="none">−</text>
+<text x="526" y="435" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="black" stroke="none">Power brick</text>
+<path stroke-width="2.8" d="M595 212 H634 V105 H675 M737 105 H789 M595 290 H634 V394 H789"/>
+<rect x="675" y="96" width="62" height="18" fill="white" stroke-width="3.1"/>
+<text x="706" y="78" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="black" stroke="none">F1</text>
+<text x="706" y="142" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="black" stroke="none">Fuse</text>
+<rect x="769" y="89" width="481" height="32" fill="white" stroke-width="2.2"/>
+<path stroke-width="2.8" d="M768 105 H789"/>
+<path stroke-width="3.6" d="M789 105 H1230"/>
+<circle cx="789" cy="105" r="5.6" fill="black" stroke="none"/>
+<circle cx="863" cy="105" r="5.6" fill="black" stroke="none"/>
+<circle cx="973" cy="105" r="5.6" fill="black" stroke="none"/>
+<circle cx="1083" cy="105" r="5.6" fill="black" stroke="none"/>
+<circle cx="1230" cy="105" r="5.6" fill="black" stroke="none"/>
+<rect x="769" y="378" width="481" height="32" fill="white" stroke-width="2.2"/>
+<path stroke-width="2.8" d="M768 394 H789"/>
+<path stroke-width="3.6" d="M789 394 H1230"/>
+<circle cx="789" cy="394" r="5.6" fill="black" stroke="none"/>
+<circle cx="863" cy="394" r="5.6" fill="black" stroke="none"/>
+<circle cx="973" cy="394" r="5.6" fill="black" stroke="none"/>
+<circle cx="1083" cy="394" r="5.6" fill="black" stroke="none"/>
+<circle cx="1230" cy="394" r="5.6" fill="black" stroke="none"/>
+<text x="1010" y="63" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="black" stroke="none">+12 V   /   5-port WAGO</text>
+<text x="1010" y="440" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="black" stroke="none">0 V   /   5-port WAGO</text>
+<path stroke-width="2.8" d="M863 105 V251 M863 311 V394"/>
+<circle cx="863" cy="281" r="30" stroke-width="3.2" fill="white"/>
+<text x="863" y="290" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="600" text-anchor="middle" fill="black" stroke="none">M</text>
+<text x="875" y="351" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="black" stroke="none">Fan A</text>
+<path stroke-width="2.8" d="M973 105 V251 M973 311 V394"/>
+<circle cx="973" cy="281" r="30" stroke-width="3.2" fill="white"/>
+<text x="973" y="290" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="600" text-anchor="middle" fill="black" stroke="none">M</text>
+<text x="985" y="351" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="black" stroke="none">Fan B</text>
+<path stroke-width="2.8" d="M1083 105 V160 M1083 311 V394"/>
+<circle cx="1083" cy="160" r="5.6" fill="black" stroke="none"/>
+<circle cx="1083" cy="202" r="5.6" fill="black" stroke="none"/>
+<path stroke-width="3.6" d="M1083 202 l-20 -39"/>
+<text x="1097" y="188" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="black" stroke="none">K2</text>
+<path stroke-width="2.8" d="M1083 202 V251"/>
+<circle cx="1083" cy="281" r="30" stroke-width="3.2" fill="white"/>
+<text x="1083" y="290" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="600" text-anchor="middle" fill="black" stroke="none">M</text>
+<text x="1095" y="351" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="black" stroke="none">Pump</text>
+<path stroke-width="2.8" d="M1230 105 V191 M1230 309 V394"/>
+<rect x="1160" y="191" width="140" height="118" fill="white" stroke-width="3"/>
+<text x="1230" y="213" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="black" stroke="none">+</text>
+<text x="1230" y="300" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="black" stroke="none">−</text>
+<text x="1222" y="244" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="black" stroke="none">DC / DC</text>
+<text x="1222" y="269" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="black" stroke="none">12 V to 5 V</text>
+<text x="1285" y="225" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="black" stroke="none">−</text>
+<text x="1285" y="288" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="black" stroke="none">+</text>
+<path stroke-width="2.8" d="M1300 219 H1362 V717 H211 M1300 282 H1324 V523 H211"/>
+<text x="43" y="485" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="black" stroke="none">Breadboard power rails</text>
+<text x="44" y="530" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="black" stroke="none">+5 V</text>
+<text x="44" y="724" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="black" stroke="none">0 V</text>
+<path stroke-width="3.6" d="M116 523 H1294"/>
+<circle cx="1294" cy="523" r="5.6" fill="black" stroke="none"/>
+<path stroke-width="3.6" d="M116 717 H1294"/>
+<circle cx="1294" cy="717" r="5.6" fill="black" stroke="none"/>
+<path stroke-width="2.8" d="M211 523 V583 M211 657 V717"/>
+<circle cx="211" cy="523" r="5.6" fill="black" stroke="none"/>
+<circle cx="211" cy="717" r="5.6" fill="black" stroke="none"/>
+<rect x="120" y="583" width="182" height="74" fill="white" stroke-width="2.65"/>
+<text x="211" y="614" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="black" stroke="none">Arduino</text>
+<text x="211" y="640" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="black" stroke="none">Mega</text>
+<path stroke-width="2.8" d="M450 523 V583 M450 657 V717"/>
+<circle cx="450" cy="523" r="5.6" fill="black" stroke="none"/>
+<circle cx="450" cy="717" r="5.6" fill="black" stroke="none"/>
+<rect x="359" y="583" width="182" height="74" fill="white" stroke-width="2.65"/>
+<text x="450" y="614" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="black" stroke="none">DHT22</text>
+<text x="450" y="640" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="black" stroke="none">Air temp. / RH</text>
+<path stroke-width="2.8" d="M690 523 V583 M690 657 V717"/>
+<circle cx="690" cy="523" r="5.6" fill="black" stroke="none"/>
+<circle cx="690" cy="717" r="5.6" fill="black" stroke="none"/>
+<rect x="599" y="583" width="182" height="74" fill="white" stroke-width="2.65"/>
+<text x="690" y="614" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="black" stroke="none">Soil moisture</text>
+<text x="690" y="640" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="black" stroke="none">Analog probe</text>
+<path stroke-width="2.8" d="M930 523 V583 M930 657 V717"/>
+<circle cx="930" cy="523" r="5.6" fill="black" stroke="none"/>
+<circle cx="930" cy="717" r="5.6" fill="black" stroke="none"/>
+<rect x="839" y="583" width="182" height="74" fill="white" stroke-width="2.65"/>
+<text x="930" y="614" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="black" stroke="none">Tank level</text>
+<text x="930" y="640" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="black" stroke="none">Ultrasonic</text>
+<path stroke-width="2.8" d="M1170 523 V583 M1170 657 V717"/>
+<circle cx="1170" cy="523" r="5.6" fill="black" stroke="none"/>
+<circle cx="1170" cy="717" r="5.6" fill="black" stroke="none"/>
+<rect x="1079" y="583" width="182" height="74" fill="white" stroke-width="2.65"/>
+<text x="1170" y="614" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="black" stroke="none">Plant height</text>
+<text x="1170" y="640" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="black" stroke="none">Ultrasonic</text>
+<text x="43" y="778" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="black" stroke="none">Genesis Grow Box   /   Power distribution</text>
+<text x="1360" y="778" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" text-anchor="end" fill="black" stroke="none">K1 and K2 shown open. Signal wiring and fan controls omitted.</text>
+</g></svg>

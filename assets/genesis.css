@@ -147,6 +147,7 @@ time { white-space:nowrap; }
 .parts details[open] summary::after { content:"−"; }
 .parts p,.notebook p { font-size:1rem; color:var(--muted); }
 .parts img { height:clamp(130px,14vw,190px); object-fit:cover; object-position:50% 42%; }
+.parts details:first-child img { height:auto; aspect-ratio:1.35; object-position:50% 61%; }
 .parts .photo { margin:1rem 0 1.4rem; }
 .tests { border-top:1px solid var(--line); }
 .experiment { grid-template-columns:1.32fr 1fr; align-items:center; }
@@ -170,6 +171,8 @@ dialog::backdrop { background:#0a100ef2; }
 dialog button { display:block; margin-left:auto; padding:.75rem; font:600 1rem Arial; color:inherit; border:0; background:#192a22; cursor:pointer; }
 dialog :is(img,video) { width:auto; max-width:94vw; max-height:80dvh; margin:auto; object-fit:contain; }
 dialog video { width:min(94vw,1152px); }
+dialog div:has(.diagram) { width:min(94vw,1410px); max-height:80dvh; overflow:auto; background:white; }
+dialog img.diagram { width:100%; min-width:1050px; max-width:none; max-height:none; }
 html:has(dialog[open]) { overflow:hidden; }
 @media(max-width:950px) {
   .opening {grid-template-columns:.88fr 1.12fr}
@@ -220,3 +223,68 @@ html:has(dialog[open]) { overflow:hidden; }
   .switches a {font-size:.84rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Air path and proposed measurement locations, registered to the original photo. */
+.air {background:var(--soft)}
+.air .anatomy {margin-top:0; gap:clamp(1.8rem,4vw,3.8rem); align-items:start}
+.flow-layer {position:absolute; inset:0; width:100%; height:100%; pointer-events:none; filter:drop-shadow(0 1px 2px #10191199)}
+.flow-layer [hidden] {display:none}
+.air-views:not([hidden]) {display:flex; gap:1.55rem; margin-bottom:1.5rem; border-bottom:1px solid #b4b8a9}
+.air-views button {padding:.5rem 0 .8rem; border:0; border-bottom:3px solid transparent; font:700 1rem Arial,sans-serif; color:var(--muted); background:none; cursor:pointer}
+.air-views button:hover,.air-views button[aria-pressed="true"] {color:var(--accent); border-color:currentColor}
+.air-notes h3,.circuit-notes h3 {font-size:clamp(1.48rem,2.2vw,1.95rem)}
+.air-notes p,.circuit-notes p,.logic p:not(.label),.logic dl,.snapshot>p {font-size:clamp(1rem,1.24vw,1.08rem)}
+.air-notes p,.circuit-notes p {margin-top:.65rem}
+.air-notes > div:last-child,.circuit-notes p+h3 {margin-top:1.6rem}
+.snapshot {display:grid; grid-template-columns:.82fr 1.56fr 1.27fr; align-items:center; border-top:1px solid #b4b8a9; gap:1.75rem; margin-top:2.5rem; padding-top:2.25rem}
+.snapshot h3,.logic h3 {margin-top:.5rem}
+.snapshot dl {display:flex; justify-content:space-evenly; gap:1.25rem; margin:0}
+.snapshot dl div {display:flex; flex-direction:column-reverse}
+.snapshot dt {font-size:.92rem; color:var(--muted)}
+.snapshot dd {margin:0; font-weight:bold; font-size:clamp(2.7rem,4.2vw,3.85rem); letter-spacing:-.075em; line-height:1.15; color:var(--green)}
+.photo.inline-photo {display:block; width:fit-content; font-size:.9rem; font-weight:bold; margin-top:.5rem}
+.bay-layout,.logic {display:grid; grid-template-columns:.95fr 1.05fr; gap:var(--gutter); align-items:center}
+.bay-layout img {aspect-ratio: .9; object-fit:cover; object-position:50% 54%}
+.circuit-notes .read {display:inline-block; margin-top:1.45rem}
+#schematic {margin-top:clamp(2rem,4vw,3rem)}
+#schematic img {background:white; border:1px solid var(--line)}
+#schematic figcaption {display:flex; gap:.85rem; justify-content:space-between; flex-wrap:wrap}
+#schematic figcaption a {font-weight:700; color:var(--ink)}
+#schematic figcaption a:hover {color:var(--accent)}
+.logic {margin-top:3.4rem; padding-top:3.4rem; border-top:1px solid #607268; align-items:start; grid-template-columns:.75fr 1.25fr}
+.logic p:not(.label) {margin-top:1rem}
+.logic dl,.logic dd {margin:0}
+.logic dl div {display:grid; grid-template-columns:1fr 2.65fr; gap:1.5rem}
+.logic dl div+div {border-top:1px solid #51665a; padding-top:1.1rem; margin-top:1.1rem}
+.logic dt {color:#cadab0; font-weight:bold}
+.logic dd {color:#d6ddd5}
+@media(max-width:950px) {
+  .snapshot {grid-template-columns:.8fr 1.6fr;gap:1rem}
+  .snapshot>p {grid-column:1/-1}
+  .air .anatomy {grid-template-columns:1fr}
+  .air-notes {display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 2rem}
+  .air-notes > div:last-child {margin-top:0}
+  .air-views:not([hidden]) {grid-column:1/-1;margin:0}
+  .air-views button {font-size:1rem}
+  .bay-layout {grid-template-columns:.86fr 1.14fr; gap:1.8rem}
+  .bay-layout img {aspect-ratio:.75}
+  .logic dl div {display:block}
+  .logic dt {margin-bottom:.25rem}
+}
+@media(max-width:740px){
+  .contents {display:grid;grid-template-columns:repeat(3,1fr);font-size:.91rem;gap:0;padding:.5rem 0}
+  .contents a {padding:.65rem 0}
+  .contents a:nth-child(3n+2) {text-align:center}
+  .contents a:nth-child(3n) {text-align:right}
+  .air .anatomy,.logic,.bay-layout,.snapshot {grid-template-columns:1fr;gap:1.35rem}
+  .snapshot dl {justify-content:start;gap:2rem}
+  .snapshot dd {font-size:clamp(2.65rem,11vw,3.5rem)}
+  .snapshot dt {font-size:.85rem}
+  .air-notes {display:block}
+  .air-notes > div:last-child {margin-top:1.5rem}
+  .air-views:not([hidden]) {margin-bottom:1.45rem}
+  .logic {margin-top:2.35rem;padding-top:2rem}
+  .bay-layout img {aspect-ratio:1.12}
+  .circuit-notes .read {display:none}
+  #schematic figcaption {display:grid}
+}
