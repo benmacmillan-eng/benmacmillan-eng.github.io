@@ -6,16 +6,9 @@ Static GitHub Pages site. No framework, package install, or build step.
 
 Open `index.html` from this folder, or run `python3 -m http.server 8000` here and open `http://localhost:8000/`. The homepage links to each project case study. Site videos are local H.264 MP4s with controls and no autoplay.
 
-## Finish the grow-box case study
+## Genesis Grow Box
 
-Open `projects/grow-box.html`. The enclosure, controls, and early tests are written. Find **Final validation** (the section with `id="results"`) and add:
-
-1. The final cabinet photo and a caption.
-2. The installed watering volume, measured at the tray; keep the bench number labeled separately.
-3. What happened to manual settings after a serial reconnect, and the first full grow result.
-4. Optionally, a short finished demo clip alongside the current development clip.
-
-Then replace **Build log · in progress** in the page heading and home card, and move the grow box into the first project slot if desired. The current case study separates bench observations, design goals, and results still to be verified.
+The home feature links to projects/grow-box.html. Page-specific styles and behavior are in assets/genesis.css and assets/genesis.js. Photos and silent H.264 clips for the first grow are in assets/media/genesis/. The December 16 readings describe a single session. Keep later measurements separate from the bench flow estimate and day-one observations.
 
 ## Media and contact
 
@@ -27,4 +20,4 @@ GyroReach is a simplified kinematic view, not a force or collision simulation. I
 
 ## Future photos and CAD
 
-Add the grow-box CAD render in `projects/grow-box.html` at `id="cad"`. Add verified printer photographs to the corresponding sections of `projects/3d-printing.html`; there are no generic placeholders on the page.
+A future grow-box CAD view can go alongside the physical layout at `id="components"`. Add verified printer photographs to the corresponding sections of `projects/3d-printing.html`; there are no generic placeholders on the page.
