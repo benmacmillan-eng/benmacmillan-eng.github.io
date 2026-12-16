@@ -25,8 +25,8 @@
         <a class="return" href="../index.html#projects">← All projects</a>
         <p class="label">HVAC &amp; controls · Personal project</p>
         <h1>Genesis<br><em>Grow Box</em></h1>
-        <p class="intro">I designed and fabricated a scale model of an industrial grow chamber. My goal is a fully autonomous growing cycle for pea shoots, from seed to harvest.</p>
-        <p class="system">I wired and programmed an Arduino Mega to control a 120&nbsp;V AC grow light, two 140&nbsp;mm fans, and a 12&nbsp;V irrigation pump. I built a Raspberry Pi touchscreen interface that displays live sensor readings for air temperature, relative humidity, soil moisture, reservoir level, and plant height.</p>
+        <p class="intro">I designed, fabricated, and programmed Genesis, a scale model of an industrial grow chamber that can grow pea shoots completely autonomously.</p>
+        <p class="system">I gave an Arduino Mega control over the 120&nbsp;V AC grow lights, multiple 140&nbsp;mm fans, and a 12&nbsp;V water pump. I wired in sensors so the Mega can track air temperature, relative humidity, soil moisture, reservoir level, and plant height. I built a Raspberry Pi touchscreen interface to view trends and override the controls.</p>
         <a class="film" href="../assets/media/genesis/cabinet.mp4" data-film="I open the clear door and show the tray, fans and overhead light." data-poster="../assets/media/genesis/cabinet.webp"><span aria-hidden="true">▶</span> Watch the walkthrough <small>0:13</small></a>
       </div>
       <figure>
@@ -77,7 +77,7 @@
             <button type="button" aria-pressed="false" data-view="sample">Probe locations</button>
           </div>
           <div><h3>Across the tray</h3>
-          <p>I set two 140 mm fans at opposite heights to draw room air across the tray and exhaust warm air near the lamp. The controller switches both fans together.</p></div>
+          <p>I mounted the intake low on the left and the exhaust high on the right to draw room air across the tray and remove warm air near the lamp. The controller switches the fans together.</p></div>
           <div><h3>My next measurement</h3>
           <p>I’ll compare the wall sensor (DHT22) with a second temperature and humidity probe at three points across the canopy. I’ll hold the fan setting and tray load constant, log room conditions and repeat with the light on and off.</p>
           <p>If the wall consistently reads cooler than the canopy, I’ll move the sensor and repeat the test.</p></div>
@@ -109,7 +109,7 @@
         <h3>One cord, three outlets</h3>
         <p>I used a three-outlet extension cord for the grow light, the Raspberry Pi adapter and a 12 V, 5 A supply. The Pi runs the touchscreen and sends commands to the Arduino Mega over USB.</p>
         <h3>12 V distribution</h3>
-        <p>Fuse <b>F1</b> sits on the positive lead before it splits. I used two five-port WAGO connectors, one for positive and one for return. Each takes one incoming wire and four branches for the two fans, the pump and the buck converter.</p>
+        <p>Fuse <b>F1</b> sits on the positive lead before it splits. I used two five-port WAGO connectors, one for positive and one for return. Each takes one incoming wire and four branches for the intake fan, exhaust fan, pump, and buck converter.</p>
         <h3>5 V instrumentation</h3>
         <p>The converter feeds the breadboard power rails. Those rails supply the Mega, the DHT22, the soil probe and two ultrasonic sensors. One measures reservoir level. The other looks down at the tray to track plant height.</p>
         <a class="read" href="#schematic">Follow the wiring ↓</a>
@@ -152,12 +152,12 @@
         <div>
           <p class="label">Sequence of operation</p>
           <h3>What the Mega commands</h3>
-          <p>I keep the control logic on the Mega. The Pi handles the display and records the readings. These are the rules in the firmware.</p>
+          <p>The Mega runs the control logic. The Pi handles the display and logs sensor readings. These are the settings I used for the first tray on December 16.</p>
         </div>
         <dl>
           <div><dt>Lighting</dt><dd>During germination the lamp stays off. After I mark the tray uncovered, the normal lighting schedule runs from 7 a.m. to 9 p.m.</dd></div>
           <div><dt>High temperature</dt><dd>At 85°F the controller cuts the light and calls for both fans. The temperature lockout clears at 80°F. That five-degree gap keeps the relay from cycling near the limit.</dd></div>
-          <div><dt>Watering</dt><dd>I hold the pump control to water. The firmware limits each run to five seconds and requires 15 seconds between starts.</dd></div>
+          <div><dt>Manual watering</dt><dd>In this build, the pump only runs while I hold the touchscreen control. The firmware limits each run to five seconds and requires 15 seconds between starts.</dd></div>
         </dl>
       </div>
       <div class="reader" id="trends">
@@ -219,7 +219,7 @@
     <div class="experiment">
       <figure>
         <video poster="../assets/media/genesis/pump.webp" controls playsinline preload="none" width="960" height="540" aria-label="Silent pump test. I trigger a manual run on the touchscreen and water flows through the clear tube into a bowl." src="../assets/media/genesis/pump.mp4"></video>
-        <figcaption>Dec 15 · Testing the pump from the touchscreen with the line routed into a bowl.</figcaption>
+        <figcaption>Dec 15 · Manual pump test from the touchscreen with the line routed into a bowl.</figcaption>
       </figure>
       <div class="notebook">
         <a class="photo" href="../assets/media/grow-pump-notebook.webp"><img loading="lazy" src="../assets/media/grow-pump-notebook.webp" alt="My five handwritten water mass measurements for seven-second runs"></a>
@@ -228,7 +228,7 @@
     </div>
     <div class="probe-note">
       <h3>How wet is “85%” on the screen?</h3>
-      <p>My probe read <strong>1023</strong> in dry coconut coir and <strong>228</strong> when I added too much water. The probe sat shallower in the dry sample. I kept the raw reading on screen and marked the percentage as an estimate. I’ve kept watering manual until I can repeat the readings at a consistent depth.</p>
+      <p>My probe read <strong>1023</strong> in dry coconut coir and <strong>228</strong> when I added too much water. The probe sat shallower in the dry sample. I kept the raw reading on screen, marked the percentage as an estimate, and selected manual watering for the first tray.</p>
     </div>
   </section>
 
