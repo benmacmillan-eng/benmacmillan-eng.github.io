@@ -104,3 +104,23 @@
 .teaching-gallery .figure img{aspect-ratio:auto;object-fit:contain}
 .nav a[aria-current="page"]{color:var(--accent)}
 @media(max-width:740px){.teaching-home,.teaching-hero,.teaching-steps{grid-template-columns:1fr}.teaching-hero h1{font-size:clamp(2.75rem,10vw,4.6rem)}.nav .secondary-nav{display:none}}
+
+.credentials strong a {text-decoration:none}
+.credentials strong a i {font:normal .72em Arial,sans-serif;color:var(--accent)}
+.credentials strong a:hover {color:var(--accent)}
+.printing-home .button.primary {background:var(--accent);border-color:var(--accent);color:white;padding:.9rem 1.15rem;gap:1.2rem;font-size:1rem;justify-content:space-between}
+.printing-home .button span {font-size:1.45rem;line-height:1}
+.printing-home .button:is(:hover,:focus-visible) {background:var(--ink);border-color:var(--ink)}
+@media(max-width:740px) {
+  .printing-home .actions {margin-top:1.25rem}
+  .printing-home .button.primary {width:100%}
+}
+@media(max-width:400px) {
+  .person-hero .actions .button {padding-inline:.75rem;gap:.35rem}
+  .printing-home .button.primary {gap:.5rem;padding-inline:.9rem}
+}
+@media(min-width:346px) and (max-width:580px) {
+  .credentials strong a {position:relative;display:block}
+  .credentials strong a i {position:absolute;top:.15em;right:0}
+  .credentials strong a {max-width:4.6em}
+}
