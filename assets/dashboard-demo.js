@@ -41,8 +41,8 @@
     if(s.speed>=FINISH){
       s.runTime+=(FINISH-prev)/(s.speed-prev)*DT;
       const at=s.runs.findIndex(row=>row[0]>s.runTime);
-      s.runs.splice(at<0?s.runs.length:at,0,[s.runTime,s.shifts]);
-      s.timingRun=false;completed=true;
+      if(!s.modified)s.runs.splice(at<0?s.runs.length:at,0,[s.runTime,s.shifts]);
+      s.timingRun=false;completed=true;s.launch.sixty=s.runTime;
     }else if(s.speed===0&&s.throttle===0){
       s.timingRun=false;s.runTime=0;s.shifts=0;s.shownTime=null;s.shownShifts=0;
       return false;
@@ -55,9 +55,6 @@
   function step(s, road){
     if(!s.engineOn) return false;
     const old=s.speed;
-    if(old===0&&s.throttle>0&&!s.timingRun){
-      s.timingRun=true;s.runTime=0;s.shifts=0;s.lastGear=s.gear;
-    }
     s.rpm=getRPM(s,s.gear);
     const drive=s.gear>0&&s.rpm<CAR.redline?s.throttle*CAR.torque*CAR.ratio[s.gear]*CAR.final/CAR.radius:0;
     const drag=0.5*1.2*CAR.cd*CAR.area*old**2;
@@ -66,6 +63,21 @@
     s.speed=Math.max(0,old+(drive-drag-rolling-brake)/CAR.mass*DT);
     s.acceleration=(s.speed-old)/DT;
     s.trip+=s.speed*DT;
+    // A throttle input in neutral or against the brakes is not a launch.
+    if(old===0 && s.speed>0){
+      s.timingRun=true;s.runTime=0;s.shifts=0;s.lastGear=s.gear;
+      s.launch={elapsed:0, distance:0, samples:[0], quarter:null, sixty:null};
+    }
+    s.forces=[drive,drag,rolling,brake];
+    const lap=s.launch;
+    if(lap && lap.quarter===null){
+      const dx=(old+s.speed)*DT/2;
+      if(lap.distance+dx>=402.336)lap.quarter=lap.elapsed+DT*(402.336-lap.distance)/dx;
+      lap.distance+=dx;
+      lap.elapsed+=DT;
+      if(lap.samples.length<1201)lap.samples.push(s.speed*MPH);
+      if(s.speed===0){s.launch=null;s.timingRun=false;s.shownTime=null;s.shownShifts=0}
+    }
     s.rpm=getRPM(s,s.gear);
     updateDashboard(s);
     const complete=updateRun(s,old);
@@ -357,6 +369,48 @@
       ).join(' '));
       acc.textContent=value.toFixed(2)+' m/s²';
     }
+    const lab=panel.querySelector('.dynamics'), inputs=Array.from(lab.querySelectorAll('input'));
+    const original={...CAR,ratio:CAR.ratio.slice()};
+    let saved=null;
+    const format=t=>t==null?'—':t.toFixed(2)+' s';
+    function curve(samples){
+      if(!samples)return '';
+      return samples.map((mph,i)=>(i*DT*10).toFixed(1)+','+(140-Math.min(140,mph)).toFixed(1)).join(' ');
+    }
+    function instruments(){
+      const lap=s.launch;
+      lab.querySelector('.run-now').setAttribute('points',curve(lap?.samples));
+      lab.querySelector('.quarter').textContent=format(lap?.quarter);
+      lab.querySelector('.sixty').textContent=format(lap?.sixty);
+      lab.querySelector('.remember').disabled=!lap || lap.samples.length<2;
+      lab.querySelectorAll('.force').forEach((el,i)=>el.textContent=Math.round(s.forces?.[i]||0)+' N');
+      lab.querySelector('.msp').textContent=lap?.sixty!=null?
+        (Math.abs(lap.sixty-9.01).toFixed(2)+' s '+(lap.sixty<9.01?'quicker':'slower')+' than the reference run average.'):'Complete a 0–60 run to compare times.';
+    }
+    function settings(){
+      inputs.forEach(el=>{
+        el.previousElementSibling.value=el.value;
+        if(el.dataset.key==='ratio')CAR.ratio[+el.dataset.gear]=+el.value;
+        else CAR[el.dataset.key]=+el.value;
+      });
+    }
+    inputs.forEach(el=>el.addEventListener('input',settings));
+    const defaults=lab.querySelector('.factory');
+    defaults.addEventListener('click',()=>{
+      for(const el of inputs)el.value=el.dataset.key==='ratio'?original.ratio[el.dataset.gear]:original[el.dataset.key];
+      settings();
+    });
+    lab.querySelector('.remember').onclick=()=>{
+      if(!s.launch)return;
+      saved=s.launch.samples.slice();
+      lab.querySelector('.run-saved').setAttribute('points',curve(saved));
+      lab.querySelector('.previous').textContent='Saved · '+s.tune+' · 0–60 '+format(s.launch.sixty)+' · ¼ mile '+format(s.launch.quarter);
+    };
+    lab.querySelector('.forget').onclick=()=>{
+      saved=null;lab.querySelector('.run-saved').setAttribute('points','');
+      lab.querySelector('.previous').textContent='No saved run.';
+    };
+    settings();instruments();
     function tick(){
       if(!root.isConnected){clearLoop();audio.dispose();views.delete(root);return}
       if(step(s,roadOn)){
@@ -364,12 +418,21 @@
         try{localStorage.setItem(HISTORY_KEY,JSON.stringify(s.runs))}catch(_){}
         setStatus('0–60: '+s.shownTime.toFixed(2)+' s, '+s.shownShifts+(s.shownShifts===1?' shift.':' shifts.'));
       }
-      trace(s.acceleration);sync();renderRoad();audio.update(s.rpm);
+      instruments();trace(s.acceleration);sync();renderRoad();audio.update(s.rpm);
     }
     const dispose=()=>{clearLoop();audio.dispose()};
     views.set(root,dispose);
     controls.ignition.addEventListener('click',()=>{
-      ignite(s);setStatus('');points.length=0;trace(0);
+      ignite(s);setStatus('');
+      inputs.forEach(el=>el.disabled=s.engineOn);defaults.disabled=s.engineOn;
+      if(s.engineOn){
+        s.launch=null;s.shownTime=null;s.shownShifts=0;s.forces=null;
+        s.throttle=0;controls.throttle.value=0;s.gear=0;s.brake=false;
+        controls.brake.textContent='BRAKE';controls.brake.setAttribute('aria-pressed','false');
+        s.modified=inputs.some(el=>+el.value!==+el.defaultValue);
+        s.tune=CAR.mass+' kg, '+CAR.torque+' N·m, Cd '+CAR.cd+', final '+CAR.final+', gears '+CAR.ratio.slice(1).join(' / ');
+      }else{s.forces=null}
+      instruments();points.length=0;trace(0);
       if(s.engineOn){
         if(controls.sound.checked){controls.sound.checked=audio.on(s.rpm)}
         timer=setInterval(tick,DT*1000);

@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="As software lead for a five-student USF lab team, I programmed a wireless two-motor robot. Try the joystick mixing logic and watch our hand-following demonstration."><meta name="theme-color" content="#f4f1e9"><title>WALL-E robot | Benjamin MacMillan</title><link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/revision.css"><link rel="stylesheet" href="../assets/portfolio.css"><link rel="stylesheet" href="../assets/robot.css"><script defer src="../assets/robot.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="As software lead for a five-student USF lab team, I programmed a wireless two-motor robot. Try the joystick mixing logic and watch our hand-following demonstration."><meta name="theme-color" content="#f4f1e9"><title>WALL-E robot | Benjamin MacMillan</title><link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/revision.css"><link rel="stylesheet" href="../assets/portfolio.css"><link rel="stylesheet" href="../assets/robot.css"><script defer src="../assets/robot.js"></script><link rel="stylesheet" href="../assets/engineering.css"><script defer src="../assets/lab.js"></script><link rel="canonical" href="https://benmacmillan.net/projects/robot.html">
+<meta property="og:title" content="WALL-E robot | Benjamin MacMillan"><meta property="og:description" content="As software lead for a five-student USF lab team, I programmed a wireless two-motor robot. Try the joystick mixing logic and watch our hand-following demonstration.">
+<meta property="og:image" content="https://benmacmillan.net/assets/media/wall-e-hero.webp"><meta property="og:url" content="https://benmacmillan.net/projects/robot.html">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="nav wrap"><a class="brand" href="../index.html"><span class="monogram" aria-hidden="true">BM.</span><span>Benjamin MacMillan</span></a><nav aria-label="Main"><a href="../index.html#projects">Work</a><a href="../projects/teaching.html">Teaching</a><a href="../projects/3d-printing.html">3D printing</a><a href="../index.html#downloads">Downloads</a><a href="../index.html#contact">Contact</a></nav></header>
 <main class="wrap robot" id="main">
   <section class="case-head robot-intro">
@@ -7,7 +10,7 @@
     <div class="robot-lead">
       <div>
         <p class="label">Software lead · Five-person team</p>
-        <h1>WALL-E robot</h1>
+        <h1>WALL-E robot</h1><div class="award"><strong>1st place</strong><div><p class="label">Team award</p><p>USF Foundations of Engineering Project Showcase · Fall 2025</p></div></div>
         <p class="lede">Drive across the table with a joystick. Double-click the stick, put down the remote and the robot follows your hand.</p>
         <p>I wrote the Arduino drive logic and helped integrate the radio, sensors and two geared motors. Our team designed and built the robot in the Foundations of Engineering Lab at USF.</p>
         <div class="actions"><a class="button primary" href="#demo">Watch the lab run ↓</a><a class="button" href="#joystick">Try the joystick ↓</a></div>
@@ -15,9 +18,9 @@
       <figure class="figure"><img src="../assets/media/wall-e-hero.webp" width="1250" height="954" alt="Finished yellow robot with four front ultrasonic transducers, beside the joystick controller" fetchpriority="high"><figcaption>The two ultrasonic modules sit in the front panel below the eyes.</figcaption></figure>
     </div>
   </section>
-  <div class="award"><strong>1st place</strong><div><p class="label">Team award</p><p>USF Foundations of Engineering Project Showcase · Fall 2025</p></div></div>
 
-  <section class="section" id="demo">
+
+  <dl class="keydata"><div><dt>October 2025</dt><dd>Concept selection</dd></div><div><dt>November</dt><dd>Prototype &amp; testing</dd></div><div><dt>December</dt><dd>Project showcase</dd></div><div><dt>Fall 2026</dt><dd>Teaching assistant</dd></div></dl><section class="section" id="demo">
     <div class="section-head"><div><p class="label">01 / Lab demonstration</p><h2>From joystick to hand.</h2></div><p>Watch the operator set the controller down. The yellow prototype turns toward the hand, then follows it across the table.</p></div>
     <div class="robot-demo">
       <figure class="figure"><video controls playsinline preload="metadata" poster="../assets/media/wall-e-tracking-poster.webp" aria-label="Silent lab demonstration of radio control and hand following" aria-describedby="clip-description" width="800" height="400"><source src="../assets/media/wall-e-tracking.mp4" type="video/mp4"><a href="../assets/media/wall-e-tracking.mp4">Download the video</a></video>
@@ -51,15 +54,27 @@
         <div class="wheel"><div>Left · y + x <strong></strong></div><div class="rail"><i></i></div></div>
         <div class="wheel"><div>Right · y − x <strong></strong></div><div class="rail"><i></i></div></div>
         <div class="mix-scale"><span>Reverse</span><span>0</span><span>Forward</span></div>
-        <p class="mix-note">The bars show direction and PWM commands on a 0–255 scale. Wheel speed also depends on the motors, supply and load.</p>
+        <p class="mix-note">The bars show direction and PWM commands on a 0–255 scale. Wheel speed also depends on the motors, supply and load.</p><div class="steer-viz"><svg viewBox="0 0 300 184" aria-label="Example path of a two-wheel drive axle" role="img">
+  <path d="M150 0V184M0 92H300" stroke="#c7c8bd" stroke-dasharray="3 5"/><path id="pathline" stroke="#b84320" stroke-width="4" fill="none"/><g id="axle" fill="#234534"><path d="M-15 -2h30v4h-30z M-4 -4l4 -9 4 9Z"/><rect x="-17" y="-7" width="6" height="14"/><rect x="11" y="-7" width="6" height="14"/></g></svg><p><strong id="maneuver"></strong>Predicted direction from relative wheel commands. The illustrated path uses a fixed time and arbitrary distance scale.</p></div>
       </div>
     </div>
-    <div class="robot-logic">
+    <div class="signal"><p class="label">Control architecture</p>
+  <ol><li>Joystick <small>X, Y and push button</small></li><li>Remote Arduino <small>nRF24L01 transmitter</small></li><li>Robot Arduino <small>Radio or ultrasonic input</small></li><li>L298N bridge <small>Left and right motors</small></li></ol></div><div class="robot-logic">
       <div><h3>Send three values</h3><p>The controller Arduino reads both axes and the push button on a KY-023 joystick. A pair of nRF24L01 radios carries those values to the robot over a 2.4 GHz link.</p></div>
       <div><h3>Filter out drift</h3><p>I subtract 512 from each reading and zero any offset smaller than 50 counts in magnitude. A stick resting just off center can then command a complete stop.</p></div>
       <div><h3>Mix the wheel speeds</h3><p>I add steering to throttle on the left and subtract it on the right. I clamp each command to ±512, set the direction from its sign and map its magnitude to pulse-width modulation (PWM) for the L298N motor driver.</p></div>
     </div>
-    <details class="robot-code"><summary>Work through the “Arc” example</summary>
+    <details class="robot-code"><summary>See the Arduino calculation</summary><p>Equivalent calculation based on the manual drive function in the lab submission.</p><pre>const int deadzone = 50;
+int x = xValue - 512;
+int y = yValue - 512;
+if (abs(x) &lt; deadzone) x = 0;
+if (abs(y) &lt; deadzone) y = 0;
+int leftSpeed = y + x;
+int rightSpeed = y - x;
+leftSpeed = constrain(leftSpeed, -512, 512);
+rightSpeed = constrain(rightSpeed, -512, 512);
+int leftPWM = map(abs(leftSpeed), 0, 512, 0, 255);
+int rightPWM = map(abs(rightSpeed), 0, 512, 0, 255);</pre></details><details class="robot-code"><summary>Work through the “Arc” example</summary>
       <p>With X = 768 and Y = 896, the centered inputs are x = 256 and y = 384. The left command reaches 640, so the software caps it at 512. The right command is 128. Integer scaling gives 255 on the left and 63 on the right, both forward.</p>
       <p>The browser model reproduces the manual-control function in our lab report. The original sketch for switching between manual and line-following modes detected two button presses within 500 ms and paused the motors for 200 ms during the change.</p>
     </details>
@@ -68,11 +83,11 @@
   <section class="section split">
     <div><p class="label">03 / Design decisions</p><h2>What should it follow?</h2></div>
     <div class="story">
-      <div><p>Our original plan paired a wireless remote with two infrared sensors that followed a black line. In our design survey, 18 of 26 respondents preferred a robot that could follow a person. Eight chose a line and none chose a light.</p>
+      <div><p>Our original plan paired a wireless remote with two infrared sensors that followed a black line. In our design survey, 18 of 26 respondents preferred a robot that could follow a person. Eight chose a line and none chose a light.</p><div class="poll-data" role="img" aria-label="18 chose a person, 8 a line and 0 a light"><span>Person · 18</span><span>Line · 8</span></div>
       <p>We demonstrated a smaller version of that idea on the lab table. Two ultrasonic sensors faced forward, and I used their readings to steer the robot toward a nearby hand. The person could change the route just by moving their hand.</p></div>
       <div class="grid robot-parts">
-        <figure class="figure"><img src="../assets/media/wall-e-shell.webp" loading="lazy" alt="Painted shell with four empty circular cutouts on the front"><figcaption>Two openings per ultrasonic module.</figcaption></figure>
-        <figure class="figure"><img src="../assets/media/wall-e-electronics.webp" loading="lazy" alt="Arduino, wiring and electronics packed in the open chassis"><figcaption>Electronics inside the printed chassis.</figcaption></figure>
+        <figure class="figure"><img src="../assets/media/wall-e-shell.webp" loading="lazy" alt="Painted shell with four empty circular cutouts on the front" width="943" height="1000"><figcaption>Two openings per ultrasonic module.</figcaption></figure>
+        <figure class="figure"><img src="../assets/media/wall-e-electronics.webp" loading="lazy" alt="Arduino, wiring and electronics packed in the open chassis" width="712" height="950"><figcaption>Electronics inside the printed chassis.</figcaption></figure>
       </div>
       <div><h3>Power for the drive motors</h3><p>During early testing the robot ran for only a few minutes on one 9 V battery. In the showcase build, one 9 V battery powered the onboard Arduino and another fed the H-bridge that drove both motors.</p></div>
     </div>
@@ -81,15 +96,15 @@
   <section class="section split" id="results">
     <div><p class="label">04 / Team results</p><h2>Inside a six-inch cube.</h2></div>
     <div class="story">
-      <div><p>We compared the robot with a line-following race car. The car scored higher for tracking. WALL-E gained enough points on size, concealed wiring, cost and assembly to win our weighted comparison, 256 to 228.</p>
+      <div><p>We compared the robot with a line-following race car. The car scored higher for tracking. WALL-E gained enough points on size, concealed wiring, cost and assembly to win our weighted comparison, 256 to 228.</p><details class="math-note"><summary>Weighted decision matrix</summary><table class="matrix"><thead><tr><th>Criterion</th><th>Weight</th><th>WALL-E</th><th>Car</th></tr></thead><tbody><tr><th>Cost</th><td>7</td><td>6</td><td>5</td></tr><tr><th>Fit</th><td>8</td><td>10</td><td>8</td></tr><tr><th>Tracking</th><td>10</td><td>8</td><td>10</td></tr><tr><th>Covered wiring</th><td>3</td><td>8</td><td>3</td></tr><tr><th>Assembly</th><td>5</td><td>6</td><td>4</td></tr><tr><th>Weighted total</th><td></td><td>256</td><td>228</td></tr></tbody></table><p>October 31 selection memo. Each total sums the scores multiplied by the weights.</p></details>
       <p>With the concept selected, we modeled the chassis and remote in Onshape and printed them in PLA. The six-inch limit left little room for the wheels, controller and wiring.</p></div>
       <table class="robot-table"><caption>Final figures from our team’s lab report</caption>
       <tbody><tr><th scope="row">Size (L × W × H)</th><td>4.6 × 6 × 4.6 in</td></tr><tr><th scope="row">Mass</th><td>947.8 g</td></tr><tr><th scope="row">Reported cost</th><td>$39.51 of $40</td></tr><tr><th scope="row">Assembly time</th><td>3 minutes</td></tr></tbody></table>
     </div>
   </section>
   <div class="grid showcase-pair">
-    <figure class="figure"><img src="../assets/media/wall-e-award.webp" loading="lazy" alt="Finished robot next to the first-place trophy"><figcaption>Our finished robot and first-place trophy.</figcaption></figure>
-    <figure class="figure"><img src="../assets/media/wall-e-team.webp" loading="lazy" alt="Five students with the robot after the showcase"><figcaption>Team 14 · Foundations of Engineering Lab, Fall 2025</figcaption></figure>
+    <figure class="figure"><img src="../assets/media/wall-e-award.webp" loading="lazy" alt="Finished robot next to the first-place trophy" width="1200" height="916"><figcaption>Our finished robot and first-place trophy.</figcaption></figure>
+    <figure class="figure"><img src="../assets/media/wall-e-team.webp" loading="lazy" alt="Five students with the robot after the showcase" width="1212" height="1100"><figcaption>Team 14 · Foundations of Engineering Lab, Fall 2025</figcaption></figure>
   </div>
   <p class="robot-teaching">I now help students in the same course as a <a class="text-link" href="teaching.html">project support teaching assistant →</a></p>
   <nav class="case-links" aria-label="More projects"><a class="text-link" href="gyroreach.html">← GyroReach</a><a class="text-link" href="go-karts.html">Go-kart restoration →</a></nav>

@@ -6,15 +6,18 @@
   <title>Genesis Grow Box · HVAC &amp; Controls | Benjamin MacMillan</title>
   <meta name="description" content="Benjamin MacMillan’s ventilated grow cabinet. Explore fan placement, temperature and humidity readings, power distribution and the Arduino control sequence.">
   <meta name="theme-color" content="#f4f1e9">
-  <meta property="og:image" content="https://benmacmillan.net/assets/media/genesis/genesis.webp">
+
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/genesis.css?v=6">
   <script defer src="../assets/genesis.js?v=2"></script>
   <link rel="stylesheet" href="../assets/genesis-cad.css">
   <script defer src="../assets/genesis-mesh.js"></script>
-  <script defer src="../assets/genesis-cad.js"></script>
-<link rel="stylesheet" href="../assets/portfolio.css"></head>
+  <script defer src="../assets/cad-viewer.js"></script>
+<link rel="stylesheet" href="../assets/portfolio.css"><link rel="stylesheet" href="../assets/engineering.css"><script defer src="../assets/lab.js"></script><link rel="canonical" href="https://benmacmillan.net/projects/grow-box.html">
+<meta property="og:title" content="Genesis Grow Box · HVAC &amp; Controls | Benjamin MacMillan"><meta property="og:description" content="Benjamin MacMillan’s ventilated grow cabinet. Explore fan placement, temperature and humidity readings, power distribution and the Arduino control sequence.">
+<meta property="og:image" content="https://benmacmillan.net/assets/media/genesis/genesis.webp"><meta property="og:url" content="https://benmacmillan.net/projects/grow-box.html">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav wrap">
@@ -46,8 +49,8 @@
       </figure>
     </section>
   </div>
-    <nav class="contents wrap" aria-label="Project sections">
-      <a href="#airflow">Airflow</a><a href="#wiring">Wiring</a><a href="#controls">Controls</a><a href="#model">3D model</a><a href="#cabinet">Fabrication</a><a href="#tests">Testing</a><a href="#results">First grow</a>
+    <div class="wrap"><dl class="keydata"><div><dt>Cabinet</dt><dd>25 × 16 × 23½ in</dd></div><div><dt>Grow height</dt><dd>15 in</dd></div><div><dt>Fans</dt><dd>2 × 140 mm</dd></div><div><dt>Controller</dt><dd>Arduino Mega 2560</dd></div><div><dt>Interface</dt><dd>Raspberry Pi 3B</dd></div><div><dt>Readings</dt><dd>5 channels</dd></div><div><dt>Bench flow</dt><dd>55.4 mL/s</dd></div><div><dt>Estimated total</dt><dd>$437.52</dd></div></dl></div><nav class="contents wrap" aria-label="Project sections">
+      <a href="#airflow">Airflow</a><a href="#climate">Calculator</a><a href="#wiring">Wiring</a><a href="#controls">Controls</a><a href="#model">3D model</a><a href="#cabinet">Fabrication</a><a href="#tests">Testing</a><a href="#results">First grow</a>
     </nav>
 
   <section class="air chapter" id="airflow">
@@ -102,7 +105,12 @@
         </dl>
         <p>Both fans were on and the light was off. This reading describes the exhaust wall during germination. A second probe would show how closely it tracks the crop. <a href="../assets/media/genesis/panel.webp" class="photo inline-photo" data-alt="Touchscreen showing 64.0 degrees Fahrenheit and 59.2 percent relative humidity at 4 p.m.">View the readout ↗</a></p>
       </div>
-    </div>
+<section class="lab" id="climate"><p class="label">Engineering calculation / Air &amp; moisture</p><h3>How much ventilation would remove the heat?</h3><p>Try a sensible heat load and an allowable supply-to-exhaust temperature rise. The first two inputs are examples. The air readings start at the December 16 wall measurement with the lamp off. Adjust them to see how moisture conditions change.</p>
+ <div class="settings"><label>Heat to air (W) <output>20</output><input aria-label="Heat to air (W)" type="range" min="1" max="120" step="1" value="20"></label><label>Temperature rise (°F) <output>5</output><input aria-label="Temperature rise (°F)" type="range" min="1" max="20" step="0.5" value="5"></label><label>Air temperature (°F) <output>64</output><input aria-label="Air temperature (°F)" type="range" min="45" max="100" step="0.5" value="64"></label><label>Relative humidity (%) <output>59.2</output><input aria-label="Relative humidity (%)" type="range" min="10" max="100" step="0.1" value="59.2"></label></div><div class="measurements" aria-live="polite"><span>Required airflow<b data-result></b></span><span>Air vapor pressure deficit<b data-result></b></span><span>Dew point<b data-result></b></span></div><button>Reset example</button></section>
+<details class="math-note"><summary>Calculation basis and limits</summary>
+<p>At standard air density, cfm = 3.412 × sensible watts ÷ (1.08 × temperature rise in °F). This steady-state example assigns all entered heat to ventilation. It excludes wall conduction and evaporation. Actual airflow depends on the installed fan operating point.</p>
+<p>I calculate saturation pressure from air temperature in °C and multiply it by the unsaturated fraction of the air to find air VPD. Dew point comes from the actual vapor pressure. Calculations refer to the air at the sensor. Leaf temperature can differ.</p>
+<a href="https://bbi.energy.gov/sites/default/files/tools/4519539_RTX%20Energy%20BMP%20Guidebook_Interactive_10-2022.pdf#page=73">Standard-air equation ↗</a> · <a href="https://www.fao.org/media/docs/aquacroplibraries/default-document-library/annexesaquacropversion7-2.pdf#page=82">FAO vapor pressure equation ↗</a></details>    </div>
   </section>
 
   <section id="wiring" class="wrap chapter">
@@ -135,12 +143,10 @@
       <tr><th>Pump</th><td>D23</td><td>K2 relay</td><td>4.80 W</td></tr></tbody></table>
       <p>Using the 0.14 A intake rating for both fans, the three 12 V motors total <strong>0.68 A at rated load (8.16 W)</strong>. The converter also draws from this supply. Its input depends on the load on the 5 V rail.</p>
     </div>
-    <figure id="schematic">
-      <a class="photo" href="../assets/media/genesis/genesis-schematic.svg">
-        <img loading="lazy" src="../assets/media/genesis/genesis-schematic.svg" width="1410" height="810" alt="Power schematic. K1 switches the AC light. F1 precedes the positive 12 V connector. K2 switches the pump. The converter supplies the 5 V rail for the Mega and four sensors.">
-      </a>
-      <figcaption><span><b>K1</b> switches the grow light. <b>K2</b> switches the pump. Both contacts are drawn open.</span><a href="../assets/media/genesis/genesis-schematic.svg" target="_blank" rel="noopener">Open full schematic ↗</a></figcaption>
-    </figure>
+    <div id="schematic"><div id="branches" class="lab"><p class="label">Interactive power distribution</p><h3>Trace a circuit</h3><p>Choose a branch or select a load in the drawing. The orange overlay traces the supply and return. Relay symbols remain open. The drawing omits signal wires and fan switch modules.</p>
+ <div class="branch-menu"><button>Light</button><button>Pi</button><button>Intake</button><button>Exhaust</button><button>Pump</button><button>5 V rail</button></div><div class="circuit-map"><img loading="lazy" src="../assets/media/genesis/genesis-schematic.svg" width="1410" height="810" alt="AC branches feed the lamp, Pi adapter and fused DC supply. The 12 V branches feed two fans, the pump and the 5 V converter.">
+ <svg viewBox="0 0 1410 810" aria-hidden="true"><g fill="none" stroke="#f47428" stroke-width="15" stroke-opacity=".46" stroke-linejoin="round"><path data-line="0" d="M70 218V105H192 M70 282V394H192 M192 105V394 M192 105V394 "/><path data-line="1" d="M70 218V105H349 M70 282V394H349 M349 105V394 M349 105V394 "/><path data-line="2" d="M70 218V105H526 M70 282V394H526 M526 105V394 M863 105V394  M595 212H634V105H863 M595 290H634V394H863"/><path data-line="3" d="M70 218V105H526 M70 282V394H526 M526 105V394 M973 105V394  M595 212H634V105H973 M595 290H634V394H973"/><path data-line="4" d="M70 218V105H526 M70 282V394H526 M526 105V394 M1083 105V394  M595 212H634V105H1083 M595 290H634V394H1083"/><path data-line="5" d="M70 218V105H526 M70 282V394H526 M526 105V394 M1230 105V394 M1300 282H1324V523H116 M1300 219H1362V717H116 M211 523V717 M450 523V717 M690 523V717 M930 523V717 M1170 523V717  M595 212H634V105H1230 M595 290H634V394H1230"/></g><g fill="transparent" cursor="pointer"><rect x="145" y="146" width="94" height="225" data-pick="0"/><rect x="302" y="146" width="94" height="225" data-pick="1"/><rect x="816" y="146" width="94" height="225" data-pick="2"/><rect x="926" y="146" width="94" height="225" data-pick="3"/><rect x="1036" y="146" width="94" height="225" data-pick="4"/><rect x="1183" y="146" width="94" height="225" data-pick="5"/></g></svg></div><p data-branch="0"><strong>120 V AC · K1 · D40</strong> A relay contact switches the lamp on a separate AC branch. The Mega controls the relay input. The temperature interlock can override the schedule.</p><p data-branch="1"><strong>Dedicated adapter</strong> The Raspberry Pi runs the seven-inch interface. A USB connection carries control messages between the Pi and Mega.</p><p data-branch="2"><strong>12 V · D7 · MOSFET</strong> The low intake draws room air across the tray. The Arduino commands a switching module. The motor current comes from the fused supply.</p><p data-branch="3"><strong>12 V · D6 · MOSFET</strong> The high outlet removes air near the lamp. The fans have separate switches and receive the same run command.</p><p data-branch="4"><strong>12 V · K2 · D23</strong> The pump uses the second relay. Its 4.8 W rating corresponds to 0.40 A at 12 V. The controller limits the command duration.</p><p data-branch="5"><strong>12 V to 5 V · 3 A converter</strong> The buck converter supplies the Mega, relay logic and four sensor modules through the breadboard rails. The DHT22 supplies both air temperature and humidity.</p>
+ <a href="../assets/media/genesis/genesis-schematic.svg" target="_blank" rel="noopener">Open original schematic ↗</a></div></div>
     <div class="probe-note wiring-note">
       <h3>What if the stop message never arrives?</h3>
       <div><p>In a replay of the original controller (V3), the screen still said “online” after a lost stop message left the pump command active for another 12 seconds. I moved the timeout to the Arduino. The Pi now has to keep confirming the hold.</p>
@@ -251,10 +257,10 @@
       <p class="cad-source">I sketched the layout in Onshape and sized the frame, tray, light and reservoir in SOLIDWORKS. This reconstruction follows the CAD layout, with simplified fans at their 140 × 140 × 25 mm size. The finished cabinet measures 25 × 16 × 23½ in and provides 15 in of growing height.</p>
     </section>
 
-    <div class="sequence">
-      <figure><a class="photo" href="../assets/media/grow-built-frame.webp"><img loading="lazy" src="../assets/media/grow-built-frame.webp" alt="Open timber frame with a divided lower bay"></a><figcaption><time datetime="2026-11-01">Nov 01</time> I split the base into two bays before fitting the plywood.</figcaption></figure>
-      <figure><a class="photo" href="../assets/media/grow-cabinet.webp"><img loading="lazy" src="../assets/media/grow-cabinet.webp" alt="Cabinet during wiring with the shelf out and both compartments exposed"></a><figcaption><time datetime="2026-12">Early Dec</time> With the shelf out, I could reach both boards and test the light.</figcaption></figure>
-      <figure><a class="photo" href="../assets/media/genesis/door.webp"><img loading="lazy" src="../assets/media/genesis/door.webp" alt="Finished wooden cabinet with the transparent door and hinges installed"></a><figcaption><time datetime="2026-12-13">Dec 13</time> I fitted the clear door so I could check the tray without opening it.</figcaption></figure>
+    <p class="lab-progress">Summer 2026 · Research &amp; layout &nbsp; → &nbsp; Fall · Electronics and fabrication &nbsp; → &nbsp; Dec 16 · First tray</p><div class="sequence">
+      <figure><a class="photo" href="../assets/media/grow-built-frame.webp"><img loading="lazy" src="../assets/media/grow-built-frame.webp" alt="Open timber frame with a divided lower bay" width="1200" height="900"></a><figcaption><time datetime="2026-11-01">Nov 01</time> I split the base into two bays before fitting the plywood.</figcaption></figure>
+      <figure><a class="photo" href="../assets/media/grow-cabinet.webp"><img loading="lazy" src="../assets/media/grow-cabinet.webp" alt="Cabinet during wiring with the shelf out and both compartments exposed" width="1500" height="1125"></a><figcaption><time datetime="2026-12">Early Dec</time> With the shelf out, I could reach both boards and test the light.</figcaption></figure>
+      <figure><a class="photo" href="../assets/media/genesis/door.webp"><img loading="lazy" src="../assets/media/genesis/door.webp" alt="Finished wooden cabinet with the transparent door and hinges installed" width="900" height="675"></a><figcaption><time datetime="2026-12-13">Dec 13</time> I fitted the clear door so I could check the tray without opening it.</figcaption></figure>
     </div>
     <div class="probe-note">
       <h3>Fitting the acrylic door</h3>
@@ -270,13 +276,13 @@
       </figure>
       <div class="parts">
         <details open><summary>Exhaust fan &amp; probe</summary><p>I drilled the vent pattern in the plywood and mounted the upper fan inside. The white component below it is the DHT22.</p>
-          <a class="photo" href="../assets/media/genesis/fan.webp"><img loading="lazy" src="../assets/media/genesis/fan.webp" alt="Upper fan and the temperature and humidity sensor below it"></a></details>
+          <a class="photo" href="../assets/media/genesis/fan.webp"><img loading="lazy" src="../assets/media/genesis/fan.webp" alt="Upper fan and the temperature and humidity sensor below it" width="720" height="960"></a></details>
         <details><summary>Height sensing</summary><p>I mounted the ultrasonic sensor alongside the light and used the distance to the coir as my zero. As the shoots rise, the measured distance gets shorter.</p>
-          <a class="photo" href="../assets/media/genesis/sensors.webp"><img loading="lazy" src="../assets/media/genesis/sensors.webp" alt="Mounting location of the active height sensor beside the lamp"></a></details>
+          <a class="photo" href="../assets/media/genesis/sensors.webp"><img loading="lazy" src="../assets/media/genesis/sensors.webp" alt="Mounting location of the active height sensor beside the lamp" width="840" height="630"></a></details>
         <details><summary>Moisture probe</summary><p>The fork at the back of the tray measures one patch of coir. Its depth and location matter, especially when water enters from one side.</p>
-          <a class="photo" href="../assets/media/genesis/probe.webp"><img loading="lazy" src="../assets/media/genesis/probe.webp" alt="Probe inserted at the back of the freshly seeded tray"></a></details>
+          <a class="photo" href="../assets/media/genesis/probe.webp"><img loading="lazy" src="../assets/media/genesis/probe.webp" alt="Probe inserted at the back of the freshly seeded tray" width="900" height="675"></a></details>
         <details><summary>Water &amp; wiring</summary><p>I routed the tube through the reservoir lid and left room to lift it out. The divider keeps the tank and the electronics in separate bays.</p>
-          <a class="photo" href="../assets/media/genesis/bay.webp"><img loading="lazy" src="../assets/media/genesis/bay.webp" alt="Fitting the reservoir lid beside the separate electronics bay"></a></details>
+          <a class="photo" href="../assets/media/genesis/bay.webp"><img loading="lazy" src="../assets/media/genesis/bay.webp" alt="Fitting the reservoir lid beside the separate electronics bay" width="980" height="735"></a></details>
       </div>
     </div>
   </section>
@@ -292,7 +298,7 @@
         <figcaption>Dec 15 · Manual pump test from the touchscreen with the line routed into a bowl.</figcaption>
       </figure>
       <div class="notebook">
-        <a class="photo" href="../assets/media/grow-pump-notebook.webp"><img loading="lazy" src="../assets/media/grow-pump-notebook.webp" alt="My five handwritten water mass measurements for seven-second runs"></a>
+        <a class="photo" href="../assets/media/grow-pump-notebook.webp"><img loading="lazy" src="../assets/media/grow-pump-notebook.webp" alt="My five handwritten water mass measurements for seven-second runs" width="825" height="1100"></a>
         <div><span>Bench flow</span><strong>55.4 mL/s</strong><p>Five collections totaled 1,939 g in 35 s. Using 1 g/mL gives 55.4 mL/s with minimal lift. The installed line rises 11 in.</p><a class="read" href="../assets/media/grow-pump-notebook.webp">Open my notes ↗</a></div>
       </div>
     </div>
@@ -310,8 +316,8 @@
         <p>I soaked 250 g of speckled peas for 12 hours, spread them over damp coconut coir and slid the tray into the cabinet. I entered the sowing date on the Pi so I could compare the trend logs with what I saw in the tray each day.</p>
         <p>As the shoots fill in, the leaves will sit between the intake and exhaust. I plan to compare the temperature and humidity above that canopy with the readings over bare coir.</p>
         <div class="pair">
-          <a class="photo" href="../assets/media/genesis/peas.webp"><img src="../assets/media/genesis/peas.webp" loading="lazy" alt="Soaked peas draining before sowing"></a>
-          <a class="photo" href="../assets/media/genesis/coir.webp"><img src="../assets/media/genesis/coir.webp" loading="lazy" alt="Hydrated coconut coir ready to spread"></a>
+          <a class="photo" href="../assets/media/genesis/peas.webp"><img src="../assets/media/genesis/peas.webp" loading="lazy" alt="Soaked peas draining before sowing" width="580" height="773"></a>
+          <a class="photo" href="../assets/media/genesis/coir.webp"><img src="../assets/media/genesis/coir.webp" loading="lazy" alt="Hydrated coconut coir ready to spread" width="580" height="773"></a>
         </div>
       </div>
       <figure><a class="photo" href="../assets/media/genesis/sowing.webp"><img src="../assets/media/genesis/sowing.webp" loading="lazy" alt="Spreading soaked peas by hand across the tray of coir" width="930" height="1240"></a></figure>
@@ -323,7 +329,7 @@
     <a class="read" href="../project-files/genesis/Genesis-Grow-Box-Technical-Report.pdf#page=32">See all 65 cost entries ↗</a></div>
   </div>
   <div class="wrap end">
-    <img src="../assets/media/genesis/knob.webp" alt="Green gear-shaped door knob with my BM initials" loading="lazy">
+    <img src="../assets/media/genesis/knob.webp" alt="Green gear-shaped door knob with my BM initials" loading="lazy" width="660" height="880">
     <p>The gear on the touchscreen started as the knob on the door.</p>
     <a href="../index.html#projects">← All projects</a>
   </div>
