@@ -9,14 +9,17 @@
   <meta property="og:image" content="https://benmacmillan.net/assets/media/genesis/genesis.webp">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="../assets/genesis.css?v=5">
+  <link rel="stylesheet" href="../assets/genesis.css?v=6">
   <script defer src="../assets/genesis.js?v=2"></script>
-</head>
+  <link rel="stylesheet" href="../assets/genesis-cad.css">
+  <script defer src="../assets/genesis-mesh.js"></script>
+  <script defer src="../assets/genesis-cad.js"></script>
+<link rel="stylesheet" href="../assets/portfolio.css"></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav wrap">
   <a class="brand" href="../index.html"><span class="monogram" aria-hidden="true">BM.</span><span>Benjamin MacMillan</span></a>
-  <nav aria-label="Main"><a href="../index.html#projects">Work</a><a href="../index.html#experience">Teaching</a><a href="../index.html#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="../index.html#projects">Work</a><a href="../projects/teaching.html">Teaching</a><a href="../projects/3d-printing.html">3D printing</a><a href="../index.html#downloads">Downloads</a><a href="../index.html#contact">Contact</a></nav>
 </header>
 <main id="main">
   <div class="wrap">
@@ -25,14 +28,15 @@
         <a class="return" href="../index.html#projects">← All projects</a>
         <p class="label">HVAC &amp; controls · Personal project</p>
         <h1>Genesis<br><em>Grow Box</em></h1>
-        <p class="intro">I designed, fabricated, and programmed Genesis, a scale model of an industrial grow chamber that can grow pea shoots completely autonomously.</p>
-        <p class="system">I gave an Arduino Mega control over the 120&nbsp;V AC grow lights, multiple 140&nbsp;mm fans, and a 12&nbsp;V water pump. I wired in sensors so the Mega can track air temperature, relative humidity, soil moisture, reservoir level, and plant height. I built a Raspberry Pi touchscreen interface to view trends and override the controls.</p>
+        <p class="intro">I built a ventilated growing cabinet for one tray of pea shoots. An Arduino schedules the light and manages airflow. The grower controls watering from a seven-inch touchscreen.</p>
+        <p class="system">My brother wanted to see and adjust growing conditions without buying a separate controller for each device. I connected a 120 V grow light, two PC fans and a 12 V pump to one Arduino Mega. A Raspberry Pi shows five readings and records how conditions change over a grow cycle.</p>
         <div class="genesis-actions">
           <a class="try-panel" href="genesis-demo.html">Try the touchscreen <span aria-hidden="true">→</span></a>
           <a class="report-download" href="../project-files/genesis/Genesis-Grow-Box-Technical-Report.pdf" download="Genesis Grow Box Technical Report.pdf" title="Download the full technical report (33 pages, 6.9 MB)">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
             Download report <small>PDF</small>
           </a>
+          <a class="read cad-link" href="#model">Explore the 3D model ↓</a>
           <a class="film" href="../assets/media/genesis/cabinet.mp4" data-film="I open the clear door and show the tray, fans and overhead light." data-poster="../assets/media/genesis/cabinet.webp"><span aria-hidden="true">▶</span> Watch the walkthrough <small>0:13</small></a>
         </div>
       </div>
@@ -41,10 +45,10 @@
         <figcaption><span>Cabinet assembled and first tray sown</span><time datetime="2026-12-16">Dec 16, 2026</time></figcaption>
       </figure>
     </section>
-    <nav class="contents" aria-label="Project sections">
-      <a href="#airflow">Airflow</a><a href="#wiring">Wiring</a><a href="#controls">Controls</a><a href="#cabinet">Fabrication</a><a href="#tests">Testing</a><a href="#results">First grow</a>
-    </nav>
   </div>
+    <nav class="contents wrap" aria-label="Project sections">
+      <a href="#airflow">Airflow</a><a href="#wiring">Wiring</a><a href="#controls">Controls</a><a href="#model">3D model</a><a href="#cabinet">Fabrication</a><a href="#tests">Testing</a><a href="#results">First grow</a>
+    </nav>
 
   <section class="air chapter" id="airflow">
     <div class="wrap">
@@ -96,7 +100,7 @@
           <div><dt>Air temperature</dt><dd>64.0°F</dd></div>
           <div><dt>Relative humidity</dt><dd>59.2%</dd></div>
         </dl>
-        <p>The display showed both fans on and the light off. This is one reading during germination. <a href="../assets/media/genesis/panel.webp" class="photo inline-photo" data-alt="Touchscreen showing 64.0 degrees Fahrenheit and 59.2 percent relative humidity at 4 p.m.">View the readout ↗</a></p>
+        <p>Both fans were on and the light was off. This reading describes the exhaust wall during germination. A second probe would show how closely it tracks the crop. <a href="../assets/media/genesis/panel.webp" class="photo inline-photo" data-alt="Touchscreen showing 64.0 degrees Fahrenheit and 59.2 percent relative humidity at 4 p.m.">View the readout ↗</a></p>
       </div>
     </div>
   </section>
@@ -116,11 +120,20 @@
         <h3>One cord, three outlets</h3>
         <p>I used a three-outlet extension cord for the grow light, the Raspberry Pi adapter and a 12 V, 5 A supply. The Pi runs the touchscreen and sends commands to the Arduino Mega over USB.</p>
         <h3>12 V distribution</h3>
-        <p>Fuse <b>F1</b> sits on the positive lead before it splits. I used two five-port WAGO connectors, one for positive and one for return. Each takes one incoming wire and four branches for the intake fan, exhaust fan, pump, and buck converter.</p>
+        <p>The 5 A fuse F1 sits on the positive lead before it splits. I used two five-port WAGO connectors, one for positive and one for return. Each takes one incoming wire and four branches for the intake fan, exhaust fan, pump, and buck converter.</p>
         <h3>5 V instrumentation</h3>
-        <p>The converter feeds the breadboard power rails. Those rails supply the Mega, the DHT22, the soil probe and two ultrasonic sensors. One measures reservoir level. The other looks down at the tray to track plant height.</p>
+        <p>A buck converter steps 12 V down to 5 V. The breadboard rails supply the Mega, four-channel relay board, DHT22, resistive moisture probe and two ultrasonic sensors. One measures reservoir level. The other looks down at the tray to track plant height.</p>
         <a class="read" href="#schematic">Follow the wiring ↓</a>
       </div>
+    </div>
+    <div class="power-table">
+      <h3>Switching four loads</h3>
+      <table><thead><tr><th>Load</th><th>Mega pin</th><th>Switch</th><th>Nominal power</th></tr></thead>
+      <tbody><tr><th>AC light</th><td>D40</td><td>K1 relay</td><td>Separate AC feed</td></tr>
+      <tr><th>Intake</th><td>D7</td><td>MOSFET</td><td>1.68 W</td></tr>
+      <tr><th>Exhaust</th><td>D6</td><td>MOSFET</td><td>1.68 W</td></tr>
+      <tr><th>Pump</th><td>D23</td><td>K2 relay</td><td>4.80 W</td></tr></tbody></table>
+      <p>Using the 0.14 A intake rating for both fans, the three 12 V motors total <strong>0.68 A at rated load (8.16 W)</strong>. The converter also draws from this supply. Its input depends on the load on the 5 V rail.</p>
     </div>
     <figure id="schematic">
       <a class="photo" href="../assets/media/genesis/genesis-schematic.svg">
@@ -129,8 +142,10 @@
       <figcaption><span><b>K1</b> switches the grow light. <b>K2</b> switches the pump. Both contacts are drawn open.</span><a href="../assets/media/genesis/genesis-schematic.svg" target="_blank" rel="noopener">Open full schematic ↗</a></figcaption>
     </figure>
     <div class="probe-note wiring-note">
-      <h3>Tracing a USB dropout</h3>
-      <p>During testing, the light and fans briefly cut out while the Pi stayed on. I found USB overcurrent events in the Pi log just before the Mega disconnected. I still need to isolate the cause and verify what the outputs do when communication returns.</p>
+      <h3>What if the stop message never arrives?</h3>
+      <div><p>In a replay of the original controller (V3), the screen still said “online” after a lost stop message left the pump command active for another 12 seconds. I moved the timeout to the Arduino. The Pi now has to keep confirming the hold.</p>
+      <p>In the V4 simulation, the controller stopped the command 350 ms after the last valid confirmation. Even with continuous replies, it stopped at five seconds. The timing trace records the electrical command. I check water delivery separately at the outlet.</p>
+      <a class="read inline-photo" href="../project-files/genesis/Genesis-Grow-Box-Technical-Report.pdf#page=12">See the timing trace and test cases ↗</a></div>
     </div>
   </section>
 
@@ -163,12 +178,12 @@
         <div>
           <p class="label">Sequence of operation</p>
           <h3>What the Mega commands</h3>
-          <p>The Mega runs the control logic. The Pi handles the display and logs sensor readings. These are the settings I used for the first tray on December 16.</p>
+          <p>The Mega runs the control logic. The Pi logs sensor readings and displays them. I used the lighting and temperature settings below for the first tray on December 16.</p>
         </div>
         <dl>
           <div><dt>Lighting</dt><dd>During germination the lamp stays off. After I mark the tray uncovered, the normal lighting schedule runs from 7 a.m. to 9 p.m.</dd></div>
           <div><dt>High temperature</dt><dd>At 85°F the controller cuts the light and calls for both fans. The temperature lockout clears at 80°F. That five-degree gap keeps the relay from cycling near the limit.</dd></div>
-          <div><dt>Manual watering</dt><dd>In this build, the pump only runs while I hold the touchscreen control. The firmware limits each run to five seconds and requires 15 seconds between starts.</dd></div>
+          <div><dt>Manual watering</dt><dd>I water by holding a button on the touchscreen. In the updated V4 logic, a five-second timer limits each request and a 15-second lockout separates starts.</dd></div>
         </dl>
       </div>
       <div class="reader" id="trends">
@@ -194,12 +209,56 @@
     <p class="label">04 / Design &amp; fabrication</p>
     <div class="spread">
       <h2>The tray had to<br><em>slide out.</em></h2>
-      <p>I started with two stacked 10 × 20-inch trays for bottom watering. I kept the front opening clear so I could slide both trays out together. I routed the tubing up the left wall and kept the sensor leads along the frame.</p>
+      <p>I nested a mesh 1020 tray inside a solid one for bottom watering. I kept the front opening clear so I could slide both trays out together. I routed the tubing up the left wall and kept the sensor leads along the frame.</p>
     </div>
+        <section id="model" aria-label="Interactive Genesis assembly">
+      <div class="cad-shell">
+        <div class="cad-bar">
+          <strong>Genesis <span>/</span> CAD</strong>
+          <button class="cad-reset">Reset</button><button class="cad-expand">Fullscreen</button>
+        </div>
+        <div class="cad-grid">
+          <div class="cad-scene">
+            <div class="cad-viewport">
+              <canvas tabindex="0" aria-label="Rotate the Genesis assembly with the arrow keys. Plus and minus zoom. Home resets the view. Select components from the list."></canvas>
+              <span class="cad-angle"></span>
+              <div class="cad-zoom"><button data-zoom="1.16" aria-label="Zoom in">+</button><button data-zoom="0.86207" aria-label="Zoom out">−</button></div>
+              <div class="cad-views" role="group" aria-label="Camera position">
+                <button data-camera="-31,21">3D</button><button data-camera="0,0">Front</button><button data-camera="-90,0">Left</button><button data-camera="0,90">Top</button>
+              </div>
+            </div>
+            <div class="cad-controls">
+              <button data-spread="0" aria-pressed="true">Assembled</button>
+              <input type="range" class="cad-spread" aria-label="Assembly separation in percent" value="0" min="0" max="100">
+              <button data-spread="1" aria-pressed="false">Exploded</button>
+            </div>
+          </div>
+          <div class="cad-info">
+            <div class="cad-list" role="group" aria-label="Select a component">
+              <button data-part="1">Frame</button><button data-part="2">Tray</button>
+              <button data-part="3">Reservoir</button><button data-part="4">Light</button>
+              <button data-part="5">Intake</button><button data-part="6">Exhaust</button>
+            </div>
+            <div aria-live="polite">
+              <h3 class="cad-name">Cabinet assembly</h3>
+              <strong class="cad-spec"></strong><p class="cad-note"></p>
+            </div>
+            <button class="cad-solo" disabled>Isolate part</button>
+          </div>
+        </div>
+      </div>
+      <p class="cad-help">Drag to rotate. Select a part to see its dimensions or isolate it. Use the slider to separate the assembly.</p>
+      <p class="cad-source">I sketched the layout in Onshape and sized the frame, tray, light and reservoir in SOLIDWORKS. This reconstruction follows the CAD layout, with simplified fans at their 140 × 140 × 25 mm size. The finished cabinet measures 25 × 16 × 23½ in and provides 15 in of growing height.</p>
+    </section>
+
     <div class="sequence">
       <figure><a class="photo" href="../assets/media/grow-built-frame.webp"><img loading="lazy" src="../assets/media/grow-built-frame.webp" alt="Open timber frame with a divided lower bay"></a><figcaption><time datetime="2026-11-01">Nov 01</time> I split the base into two bays before fitting the plywood.</figcaption></figure>
       <figure><a class="photo" href="../assets/media/grow-cabinet.webp"><img loading="lazy" src="../assets/media/grow-cabinet.webp" alt="Cabinet during wiring with the shelf out and both compartments exposed"></a><figcaption><time datetime="2026-12">Early Dec</time> With the shelf out, I could reach both boards and test the light.</figcaption></figure>
       <figure><a class="photo" href="../assets/media/genesis/door.webp"><img loading="lazy" src="../assets/media/genesis/door.webp" alt="Finished wooden cabinet with the transparent door and hinges installed"></a><figcaption><time datetime="2026-12-13">Dec 13</time> I fitted the clear door so I could check the tray without opening it.</figcaption></figure>
+    </div>
+    <div class="probe-note">
+      <h3>Fitting the acrylic door</h3>
+      <p>I fastened ¼ in plywood to the frame, stained the exterior with oil-based Special Walnut and left the chamber walls bare. Through the 22¾ × 15½ in acrylic panel, I could line up the door magnet with its mate recessed into the wood. I printed the gear handle in silk PLA on my Bambu A1.</p>
     </div>
     <div class="anatomy">
       <figure>
@@ -213,7 +272,7 @@
         <details open><summary>Exhaust fan &amp; probe</summary><p>I drilled the vent pattern in the plywood and mounted the upper fan inside. The white component below it is the DHT22.</p>
           <a class="photo" href="../assets/media/genesis/fan.webp"><img loading="lazy" src="../assets/media/genesis/fan.webp" alt="Upper fan and the temperature and humidity sensor below it"></a></details>
         <details><summary>Height sensing</summary><p>I mounted the ultrasonic sensor alongside the light and used the distance to the coir as my zero. As the shoots rise, the measured distance gets shorter.</p>
-          <a class="photo" href="../assets/media/genesis/sensors.webp"><img loading="lazy" src="../assets/media/genesis/sensors.webp" alt="Two downward-facing ultrasonic modules alongside the light"></a></details>
+          <a class="photo" href="../assets/media/genesis/sensors.webp"><img loading="lazy" src="../assets/media/genesis/sensors.webp" alt="Mounting location of the active height sensor beside the lamp"></a></details>
         <details><summary>Moisture probe</summary><p>The fork at the back of the tray measures one patch of coir. Its depth and location matter, especially when water enters from one side.</p>
           <a class="photo" href="../assets/media/genesis/probe.webp"><img loading="lazy" src="../assets/media/genesis/probe.webp" alt="Probe inserted at the back of the freshly seeded tray"></a></details>
         <details><summary>Water &amp; wiring</summary><p>I routed the tube through the reservoir lid and left room to lift it out. The divider keeps the tank and the electronics in separate bays.</p>
@@ -225,7 +284,7 @@
     <p class="label">05 / Bench tests</p>
     <div class="spread">
       <h2>How much water<br><em>in seven seconds?</em></h2>
-      <p>I weighed the water from five seven-second runs on the bench, with almost no lift. With the reservoir under the tray, the pump has to push water uphill. I still need to measure the flow at that height.</p>
+      <p>I weighed the water from five seven-second runs on the bench, with almost no lift. With the reservoir under the tray, the pump has to push water uphill. I report the low-lift rate separately from the amount reaching the tray.</p>
     </div>
     <div class="experiment">
       <figure>
@@ -234,7 +293,7 @@
       </figure>
       <div class="notebook">
         <a class="photo" href="../assets/media/grow-pump-notebook.webp"><img loading="lazy" src="../assets/media/grow-pump-notebook.webp" alt="My five handwritten water mass measurements for seven-second runs"></a>
-        <div><span>Bench flow</span><strong>≈ 55 mL/s</strong><p>I divided the total mass by 35 seconds, using about 1 gram per milliliter.</p><a class="read" href="../assets/media/grow-pump-notebook.webp">Open my notes ↗</a></div>
+        <div><span>Bench flow</span><strong>55.4 mL/s</strong><p>Five collections totaled 1,939 g in 35 s. Using 1 g/mL gives 55.4 mL/s with minimal lift. The installed line rises 11 in.</p><a class="read" href="../assets/media/grow-pump-notebook.webp">Open my notes ↗</a></div>
       </div>
     </div>
     <div class="probe-note">
@@ -248,7 +307,7 @@
       <div>
         <p class="label">06 / Dec 16, 2026</p>
         <h2>Day one.<br><em>Pea shoots.</em></h2>
-        <p>I soaked the peas, spread them over damp coconut coir and slid the tray into the cabinet. I entered the sowing date on the Pi so I could compare the trend logs with what I saw in the tray each day.</p>
+        <p>I soaked 250 g of speckled peas for 12 hours, spread them over damp coconut coir and slid the tray into the cabinet. I entered the sowing date on the Pi so I could compare the trend logs with what I saw in the tray each day.</p>
         <p>As the shoots fill in, the leaves will sit between the intake and exhaust. I plan to compare the temperature and humidity above that canopy with the readings over bare coir.</p>
         <div class="pair">
           <a class="photo" href="../assets/media/genesis/peas.webp"><img src="../assets/media/genesis/peas.webp" loading="lazy" alt="Soaked peas draining before sowing"></a>
@@ -258,12 +317,17 @@
       <figure><a class="photo" href="../assets/media/genesis/sowing.webp"><img src="../assets/media/genesis/sowing.webp" loading="lazy" alt="Spreading soaked peas by hand across the tray of coir" width="930" height="1240"></a></figure>
     </div>
   </section>
+  <div class="wrap probe-note">
+    <h3>What it cost to build</h3>
+    <div><p>I estimated $427.18 for the cabinet and $10.34 for the first tray, bringing the total to <strong>$437.52</strong>. I included replacement costs for both fans I already owned and counted the filament used in the printed parts.</p>
+    <a class="read" href="../project-files/genesis/Genesis-Grow-Box-Technical-Report.pdf#page=32">See all 65 cost entries ↗</a></div>
+  </div>
   <div class="wrap end">
     <img src="../assets/media/genesis/knob.webp" alt="Green gear-shaped door knob with my BM initials" loading="lazy">
     <p>The gear on the touchscreen started as the knob on the door.</p>
     <a href="../index.html#projects">← All projects</a>
   </div>
-</main>
+<nav class="case-links wrap" aria-label="More projects"><a class="text-link" href="dashboard.html">← Crown Vic dashboard</a><a class="text-link" href="gyroreach.html">GyroReach →</a></nav></main>
 <dialog aria-label="Project media">
   <button type="button" aria-label="Close viewer">Close ×</button>
   <div></div>

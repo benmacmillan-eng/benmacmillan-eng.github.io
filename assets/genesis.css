@@ -309,3 +309,35 @@ html:has(dialog[open]) { overflow:hidden; }
 .try-row p { flex:1 1 18rem; font-size:1rem; max-width:52ch; }
 .try-row .try-panel { background:#cadab0; color:#192a22; }
 .try-row .try-panel:hover { background:var(--paper); }
+
+/* Keep chapter access available while browsing the build. */
+#main>.contents { position:sticky; top:0; z-index:6; background:var(--paper); box-shadow:0 0 0 100vmax var(--paper); clip-path:inset(0 -100vmax); border-bottom:1px solid var(--line); }
+#main>.contents a { padding:.85rem 0; white-space:nowrap; }
+#main>.contents a:focus-visible { outline-offset:-3px; }
+#main :is(.chapter,#schematic,#components,#trends) {scroll-margin-top:3.5rem}
+.power-table { margin-top:3rem; }
+.power-table table { margin:.85rem 0; border-collapse:collapse; font-size:1rem; width:100%; text-align:left; }
+.power-table :is(th,td){ padding:.7rem; border-bottom:1px solid var(--line); }
+.power-table thead { background:var(--green); color:var(--paper); }
+.power-table p { font-size:1rem; }
+.wiring-note p+p {margin-top:.75rem}
+.genesis-actions .cad-link { margin-right:auto; }
+@media(max-width:800px){
+ #main>.contents {display:flex; flex-wrap:wrap; padding:.4rem 0; gap:0 .8rem; justify-content:space-between; font-size:.83rem}
+ #main>.contents a {padding:.45rem 0}
+ #main :is(.chapter,#model,#schematic,#components,#trends) {scroll-margin-top:5.5rem}
+ .power-table :is(th,td) {padding:.6rem .24rem; font-size:clamp(.72rem,3.2vw,.94rem); overflow-wrap:anywhere}
+}
+@media(max-height:500px){#main>.contents{position:static}}
+
+
+@media(max-width:800px) {
+ #main>.contents{display:grid;grid-template-columns:repeat(4,auto);gap:0 .4rem;justify-content:space-between;font-size:clamp(.73rem,3.2vw,.89rem)}
+ #main>.contents a{text-align:left;padding:.32rem 0}
+ #main>.contents a:nth-child(4){text-align:right}
+}
+@media(max-width:450px){
+ #main>.contents{position:static}
+ #main :is(.chapter,#model,#schematic,#components,#trends){scroll-margin-top:1rem}
+}
+

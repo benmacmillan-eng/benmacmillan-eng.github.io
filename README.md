@@ -12,12 +12,16 @@ The home feature links to projects/grow-box.html. Page-specific styles and behav
 
 ## Media and contact
 
-Only the curated photos, drawing exports, and short clips are in `assets/media/`. Keep raw archives, private links, and camera metadata out of the public repository. The original résumé PDF has not been included. If adding a résumé link later, use a current, web-safe version.
+Only the curated photos, drawing exports, and short clips are in `assets/media/`. Keep raw archives, private links, and camera metadata out of the public repository.
 
-## Interactive demos
+## Interactive projects
 
-GyroReach is a simplified kinematic view, not a force or collision simulation. Its joint controls are in `assets/arm-demo.js`. The Crown Vic demo is a JavaScript browser adaptation of the MATLAB App Designer project, not the original MATLAB runtime. Both work on static hosting and without external dependencies.
+The Genesis page links to the touchscreen simulation and the report. Open projects/grow-box.html#model to inspect the assembly. The renderer in assets/genesis-cad.js uses canvas and a depth buffer. The four meshes in assets/genesis-mesh.js come from SOLIDWORKS STEP exports. Fan models use simplified geometry. The assembly follows the reference image, and the frame represents the CAD design. Use the separate finished dimensions for the physical cabinet.
 
-## Future photos and CAD
+GyroReach uses a kinematic schematic and a point-load moment calculation. Base rotation preserves horizontal reach. The model excludes self-weight, mechanical stops, interference and joint load limits. The Crown Vic demo ports the MATLAB simulation to JavaScript. Its acceleration graph uses successive speed samples 50 ms apart. The browser draws the road procedurally.
 
-A future grow-box CAD view can go alongside the physical layout at `id="components"`. Add verified printer photographs to the corresponding sections of `projects/3d-printing.html`; there are no generic placeholders on the page.
+## Keeping the downloads current
+
+The homepage links to the public résumé, reports and ZIP archives. If a project file changes, refresh the matching archive under project-files and compare its extracted contents against the published originals. GyroReach-CAD contains the assemblies, CADParts, 3mf and README. GyroReach-Drawings contains the drawing folder, project PDF and motion study. Crown-Vic-MATLAB contains the eight files from crown-vic. Preserve relative paths and check the archive contents before publishing.
+
+Test the home navigation, mobile layouts, spin, zoom, exploded views, selection, keyboard controls, fullscreen and report links after changing the project pages.

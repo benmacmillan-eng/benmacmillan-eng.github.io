@@ -79,8 +79,20 @@ function init(root){
  root.innerHTML='<div class="arm-demo-layout"><div class="arm-demo-stage"><div class="arm-demo-caption"><span>GYROREACH / MOTION STUDY</span><span><i aria-hidden="true"></i> LIVE MODEL</span></div><svg viewBox="0 0 820 520" class="arm-demo-svg" role="img" aria-label="GyroReach schematic with three hinged arm links, a swiveling desk clamp, and an upright can inside gimbal rings"></svg><div class="arm-demo-caption arm-demo-caption-bottom"><span>SWIVEL + THREE HIRTH JOINTS</span><span>CAN AXIS: WORLD VERTICAL</span></div></div><div class="arm-demo-controls"><h3>Move the arm.</h3><p>Swivel the base and turn each joint. The outer ring tilts; the can stays upright.</p><div class="arm-demo-fields">'+fields+'</div><div class="arm-demo-poses" aria-label="Example poses"><button type="button" data-pose="reach">Reach out</button><button type="button" data-pose="fold">Fold in</button><button type="button" data-pose="bench">Reset</button></div></div></div><p class="arm-demo-note">Schematic based on the SolidWorks assembly. The real Hirth joints lock in indexed positions; these sliders are continuous. This model does not check interference, physical stops, or load limits.</p>';
  const inputs=[...root.querySelectorAll('input')], outputs=[...root.querySelectorAll('output')], art=root.querySelector('svg');
  let angles=[...presets.bench], frame=0;
+ document.getElementById('arm-mass').addEventListener('input',()=>render());
  function render(sync=false){
   art.innerHTML=draw(angles);
+  const p=pose(angles).end;
+  const reach=Math.hypot(p[0],p[1]), mass=Number(document.getElementById('arm-mass').value);
+  document.getElementById('arm-reach').textContent=reach.toFixed(0)+' mm';
+  document.getElementById('arm-weight').textContent=mass+' g';
+  document.getElementById('arm-moment').textContent=(mass*9.81*reach/1e6).toFixed(2)+' N·m';
+  document.getElementById('arm-force').textContent=(mass*9.81/1000).toFixed(2)+' N';
+  // Elevation of the equivalent mass on the holder axis, independent of yaw.
+  const xp=44+reach*.62;
+  const force=document.getElementById('load-vector');
+  force.setAttribute('transform','translate('+xp+' 0)');
+  document.getElementById('load-offset').setAttribute('x2',xp);
   inputs.forEach((input,i)=>{
    if(sync)input.value=String(Math.round(angles[i]));
    const n=Number(input.value),value=(n<0?'−':'')+Math.abs(n)+'°';
@@ -90,7 +102,7 @@ function init(root){
  inputs.forEach((input,i)=>input.addEventListener('input',()=>{
   cancelAnimationFrame(frame); angles[i]=Number(input.value); render();
  }));
- root.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
+ root.querySelectorAll('[data-pose]').forEach(button=>button.addEventListener('click',()=>{
   cancelAnimationFrame(frame);
   const end=presets[button.dataset.pose];
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){angles=[...end];render(true);return;}
