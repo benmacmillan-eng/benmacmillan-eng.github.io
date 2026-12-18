@@ -1,5 +1,97 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A two-motor robot with two ways to drive. In manual mode, a custom wireless controller sends commands over an nRF radio link. Switch to autonomous mode and two ultrasonic sensors track a hand so the robot can turn toward it and follow. Our team won first place at the USF Foundations of Engineering Project Showcase."><meta name="theme-color" content="#f4f1e9"><title>WALL-E robot | Benjamin MacMillan</title><link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/revision.css"></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="nav wrap"><a class="brand" href="../index.html"><span class="monogram" aria-hidden="true">BM.</span><span>Benjamin MacMillan</span></a><nav aria-label="Main"><a href="../index.html#projects">Work</a><a href="../index.html#experience">Teaching</a><a href="../index.html#contact">Contact</a></nav></header>
-<main class="wrap" id="main"><section class="case-head"><div class="case-top"><a class="back" href="../index.html#projects">← All work</a><span class="badge">03 / Robotics / USF / Fall 2025</span></div><h1>WALL-E robot</h1><p class="lede">A two-motor robot with two ways to drive. In manual mode, a custom wireless controller sends commands over an nRF radio link. Switch to autonomous mode and two ultrasonic sensors track a hand so the robot can turn toward it and follow. Our team won first place at the USF Foundations of Engineering Project Showcase.</p></section><div class="award"><strong>1st place</strong><div><p class="label">Team award</p><p>USF Foundations of Engineering Project Showcase · Fall 2025</p></div></div><div class="grid showcase-pair"><div class="case-media wall-case-hero"><figure class="figure"><img src="../assets/media/wall-e-hero.webp" alt="Finished WALL-E robot beside its custom wireless controller" width="1250" height="954" decoding="async"><figcaption>WALL-E with the wireless controller we built.</figcaption></figure></div><figure class="figure "><img src="../assets/media/wall-e-team.webp" alt="Five WALL-E teammates with their robot after the showcase win" loading="lazy" decoding="async"><figcaption>The team with WALL-E after the first-place finish.</figcaption></figure></div><section class="section"><div class="section-head"><div><p class="label">Autonomous run</p><h2>Watch it follow a hand.</h2></div></div><div class="feature-video"><figure class="figure"><video controls playsinline preload="none" poster="../assets/media/wall-e-tracking-poster.webp"><source src="../assets/media/wall-e-tracking.mp4" type="video/mp4"><a href="../assets/media/wall-e-tracking.mp4">Download the video</a></video><figcaption>Original demo: watch the robot use both ultrasonic sensors to turn toward and follow a hand.</figcaption></figure></div></section><section class="section split"><div><p class="label">My contribution</p><h2>Make it follow a person.</h2></div><div class="story"><div><p>I led much of the mechanical CAD, electronics integration, and Arduino control logic. I worked on getting the two ultrasonic readings to drive the left and right motors together. The aim was to keep the robot centered on a hand, while still giving the driver a separate wireless manual mode.</p><p>This was a team build, and the sensor mounting, wiring, and control logic had to work as one machine. It’s also the kind of project I now help students build as a Foundations TA.</p></div><div class="grid"><figure class="figure"><img src="../assets/media/wall-e-shell.webp" alt="Painted WALL-E robot shell before final mechanical assembly" loading="lazy" decoding="async"><figcaption>Painted shell before the sensors and wheels went in.</figcaption></figure><figure class="figure"><img src="../assets/media/wall-e-electronics.webp" alt="Exposed wiring and microcontroller in the WALL-E robot chassis" loading="lazy" decoding="async"><figcaption>Electronics and wiring before the body was closed.</figcaption></figure></div></div></section></main>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="As software lead for a five-student USF lab team, I programmed a wireless two-motor robot. Try the joystick mixing logic and watch our hand-following demonstration."><meta name="theme-color" content="#f4f1e9"><title>WALL-E robot | Benjamin MacMillan</title><link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/revision.css"><link rel="stylesheet" href="../assets/portfolio.css"><link rel="stylesheet" href="../assets/robot.css"><script defer src="../assets/robot.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="nav wrap"><a class="brand" href="../index.html"><span class="monogram" aria-hidden="true">BM.</span><span>Benjamin MacMillan</span></a><nav aria-label="Main"><a href="../index.html#projects">Work</a><a href="../projects/teaching.html">Teaching</a><a href="../projects/3d-printing.html">3D printing</a><a href="../index.html#downloads">Downloads</a><a href="../index.html#contact">Contact</a></nav></header>
+<main class="wrap robot" id="main">
+  <section class="case-head robot-intro">
+    <div class="case-top"><a class="back" href="../index.html#projects">← All work</a><span class="badge">03 / Robotics / USF / Fall 2025</span></div>
+    <div class="robot-lead">
+      <div>
+        <p class="label">Software lead · Five-person team</p>
+        <h1>WALL-E robot</h1>
+        <p class="lede">Drive across the table with a joystick. Double-click the stick, put down the remote and the robot follows your hand.</p>
+        <p>I wrote the Arduino drive logic and helped integrate the radio, sensors and two geared motors. Our team designed and built the robot in the Foundations of Engineering Lab at USF.</p>
+        <div class="actions"><a class="button primary" href="#demo">Watch the lab run ↓</a><a class="button" href="#joystick">Try the joystick ↓</a></div>
+      </div>
+      <figure class="figure"><img src="../assets/media/wall-e-hero.webp" width="1250" height="954" alt="Finished yellow robot with four front ultrasonic transducers, beside the joystick controller" fetchpriority="high"><figcaption>The two ultrasonic modules sit in the front panel below the eyes.</figcaption></figure>
+    </div>
+  </section>
+  <div class="award"><strong>1st place</strong><div><p class="label">Team award</p><p>USF Foundations of Engineering Project Showcase · Fall 2025</p></div></div>
+
+  <section class="section" id="demo">
+    <div class="section-head"><div><p class="label">01 / Lab demonstration</p><h2>From joystick to hand.</h2></div><p>Watch the operator set the controller down. The yellow prototype turns toward the hand, then follows it across the table.</p></div>
+    <div class="robot-demo">
+      <figure class="figure"><video controls playsinline preload="metadata" poster="../assets/media/wall-e-tracking-poster.webp" aria-label="Silent lab demonstration of radio control and hand following" aria-describedby="clip-description" width="800" height="400"><source src="../assets/media/wall-e-tracking.mp4" type="video/mp4"><a href="../assets/media/wall-e-tracking.mp4">Download the video</a></video>
+        <figcaption id="clip-description">42 seconds · The test chassis carries the sensors and drive hardware before the painted shell goes on.</figcaption>
+      </figure>
+      <div class="robot-chapters">
+        <p class="label">Jump to a moment</p>
+        <a href="../assets/media/wall-e-tracking.mp4#t=0" data-cue="0"><span>0:00</span> Wireless drive</a>
+        <a href="../assets/media/wall-e-tracking.mp4#t=14" data-cue="14"><span>0:14</span> Hand following</a>
+        <a href="../assets/media/wall-e-tracking.mp4#t=30" data-cue="30"><span>0:30</span> Change of direction</a>
+        <p class="clip-message" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="joystick">
+    <div class="section-head"><div><p class="label">02 / Arduino software</p><h2>One stick, two motors.</h2></div><p>Both wheels drive forward for a straight run. A turn slows one wheel. Push the stick sideways and the wheels spin in opposite directions.</p></div>
+    <div class="mixer" hidden>
+      <div class="stick-panel">
+        <div class="pad" aria-hidden="true"><span class="pad-label">Forward</span><span class="pad-label">Reverse</span><i></i></div>
+        <div class="stick-presets"><button data-xy="512,896">Straight</button><button data-xy="768,896">Arc</button><button data-xy="896,512">Pivot</button><button data-xy="512,512">Center</button></div>
+      </div>
+      <div class="mix-body">
+        <p class="label">Manual drive · Interactive model</p>
+        <h3>Wheel commands</h3>
+        <p>Drag the joystick or move the sliders. The stick holds its position so you can inspect the outputs.</p>
+        <div class="channels">
+          <label>X · Steering <output for="steer"></output><input id="steer" type="range" min="0" max="1023" value="768"></label>
+          <label>Y · Throttle <output for="throttle"></output><input id="throttle" type="range" min="0" max="1023" value="896"></label>
+        </div>
+        <div class="wheel"><div>Left · y + x <strong></strong></div><div class="rail"><i></i></div></div>
+        <div class="wheel"><div>Right · y − x <strong></strong></div><div class="rail"><i></i></div></div>
+        <div class="mix-scale"><span>Reverse</span><span>0</span><span>Forward</span></div>
+        <p class="mix-note">The bars show direction and PWM commands on a 0–255 scale. Wheel speed also depends on the motors, supply and load.</p>
+      </div>
+    </div>
+    <div class="robot-logic">
+      <div><h3>Send three values</h3><p>The controller Arduino reads both axes and the push button on a KY-023 joystick. A pair of nRF24L01 radios carries those values to the robot over a 2.4 GHz link.</p></div>
+      <div><h3>Filter out drift</h3><p>I subtract 512 from each reading and zero any offset smaller than 50 counts in magnitude. A stick resting just off center can then command a complete stop.</p></div>
+      <div><h3>Mix the wheel speeds</h3><p>I add steering to throttle on the left and subtract it on the right. I clamp each command to ±512, set the direction from its sign and map its magnitude to pulse-width modulation (PWM) for the L298N motor driver.</p></div>
+    </div>
+    <details class="robot-code"><summary>Work through the “Arc” example</summary>
+      <p>With X = 768 and Y = 896, the centered inputs are x = 256 and y = 384. The left command reaches 640, so the software caps it at 512. The right command is 128. Integer scaling gives 255 on the left and 63 on the right, both forward.</p>
+      <p>The browser model reproduces the manual-control function in our lab report. The original sketch for switching between manual and line-following modes detected two button presses within 500 ms and paused the motors for 200 ms during the change.</p>
+    </details>
+  </section>
+
+  <section class="section split">
+    <div><p class="label">03 / Design decisions</p><h2>What should it follow?</h2></div>
+    <div class="story">
+      <div><p>Our original plan paired a wireless remote with two infrared sensors that followed a black line. In our design survey, 18 of 26 respondents preferred a robot that could follow a person. Eight chose a line and none chose a light.</p>
+      <p>We demonstrated a smaller version of that idea on the lab table. Two ultrasonic sensors faced forward, and I used their readings to steer the robot toward a nearby hand. The person could change the route just by moving their hand.</p></div>
+      <div class="grid robot-parts">
+        <figure class="figure"><img src="../assets/media/wall-e-shell.webp" loading="lazy" alt="Painted shell with four empty circular cutouts on the front"><figcaption>Two openings per ultrasonic module.</figcaption></figure>
+        <figure class="figure"><img src="../assets/media/wall-e-electronics.webp" loading="lazy" alt="Arduino, wiring and electronics packed in the open chassis"><figcaption>Electronics inside the printed chassis.</figcaption></figure>
+      </div>
+      <div><h3>Power for the drive motors</h3><p>During early testing the robot ran for only a few minutes on one 9 V battery. In the showcase build, one 9 V battery powered the onboard Arduino and another fed the H-bridge that drove both motors.</p></div>
+    </div>
+  </section>
+
+  <section class="section split" id="results">
+    <div><p class="label">04 / Team results</p><h2>Inside a six-inch cube.</h2></div>
+    <div class="story">
+      <div><p>We compared the robot with a line-following race car. The car scored higher for tracking. WALL-E gained enough points on size, concealed wiring, cost and assembly to win our weighted comparison, 256 to 228.</p>
+      <p>With the concept selected, we modeled the chassis and remote in Onshape and printed them in PLA. The six-inch limit left little room for the wheels, controller and wiring.</p></div>
+      <table class="robot-table"><caption>Final figures from our team’s lab report</caption>
+      <tbody><tr><th scope="row">Size (L × W × H)</th><td>4.6 × 6 × 4.6 in</td></tr><tr><th scope="row">Mass</th><td>947.8 g</td></tr><tr><th scope="row">Reported cost</th><td>$39.51 of $40</td></tr><tr><th scope="row">Assembly time</th><td>3 minutes</td></tr></tbody></table>
+    </div>
+  </section>
+  <div class="grid showcase-pair">
+    <figure class="figure"><img src="../assets/media/wall-e-award.webp" loading="lazy" alt="Finished robot next to the first-place trophy"><figcaption>Our finished robot and first-place trophy.</figcaption></figure>
+    <figure class="figure"><img src="../assets/media/wall-e-team.webp" loading="lazy" alt="Five students with the robot after the showcase"><figcaption>Team 14 · Foundations of Engineering Lab, Fall 2025</figcaption></figure>
+  </div>
+  <p class="robot-teaching">I now help students in the same course as a <a class="text-link" href="teaching.html">project support teaching assistant →</a></p>
+  <nav class="case-links" aria-label="More projects"><a class="text-link" href="gyroreach.html">← GyroReach</a><a class="text-link" href="go-karts.html">Go-kart restoration →</a></nav>
+</main>
 <footer class="footer wrap" id="contact"><div><strong>Benjamin MacMillan</strong><p>Mechanical engineering · Tampa, FL</p></div><div class="footer-links"><a href="mailto:bmacmill06@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/ben--macmillan">LinkedIn ↗</a><a href="https://github.com/benmacmillan-eng">GitHub ↗</a></div></footer></body></html>
