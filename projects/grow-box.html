@@ -9,7 +9,7 @@
   <meta property="og:image" content="https://benmacmillan.net/assets/media/genesis/genesis.webp">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="../assets/genesis.css?v=3">
+  <link rel="stylesheet" href="../assets/genesis.css?v=4">
   <script defer src="../assets/genesis.js?v=2"></script>
 </head>
 <body>
@@ -27,7 +27,10 @@
         <h1>Genesis<br><em>Grow Box</em></h1>
         <p class="intro">I designed, fabricated, and programmed Genesis, a scale model of an industrial grow chamber that can grow pea shoots completely autonomously.</p>
         <p class="system">I gave an Arduino Mega control over the 120&nbsp;V AC grow lights, multiple 140&nbsp;mm fans, and a 12&nbsp;V water pump. I wired in sensors so the Mega can track air temperature, relative humidity, soil moisture, reservoir level, and plant height. I built a Raspberry Pi touchscreen interface to view trends and override the controls.</p>
-        <a class="film" href="../assets/media/genesis/cabinet.mp4" data-film="I open the clear door and show the tray, fans and overhead light." data-poster="../assets/media/genesis/cabinet.webp"><span aria-hidden="true">▶</span> Watch the walkthrough <small>0:13</small></a>
+        <div class="genesis-actions">
+          <a class="try-panel" href="genesis-demo.html">Try the touchscreen <span aria-hidden="true">→</span></a>
+          <a class="film" href="../assets/media/genesis/cabinet.mp4" data-film="I open the clear door and show the tray, fans and overhead light." data-poster="../assets/media/genesis/cabinet.webp"><span aria-hidden="true">▶</span> Watch the walkthrough <small>0:13</small></a>
+        </div>
       </div>
       <figure>
         <img src="../assets/media/genesis/genesis.webp" alt="The finished plywood cabinet with a clear hinged door, a tray of peas and a touchscreen built into the base" width="1500" height="1125" fetchpriority="high">
@@ -133,6 +136,10 @@
       <div class="spread">
         <h2>From switches<br><em>to trend logs.</em></h2>
         <p>I started with three switches on a repurposed seven-inch touchscreen. Eight days later I could check a temperature trend, change the light schedule with a timed override and see which readings still needed calibration.</p>
+      </div>
+      <div class="try-row">
+        <a class="try-panel" href="genesis-demo.html">Try the touchscreen <span aria-hidden="true">→</span></a>
+        <p>Explore a sample tray, set a light timer or hold the pump button. The demo runs entirely in your browser.</p>
       </div>
       <div class="versions">
         <figure>

@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Genesis Grow Box · Interactive touchscreen | Benjamin MacMillan</title>
+<meta name="description" content="Try the Genesis Grow Box touchscreen in your browser. Explore sensor trends, timed overrides and a manual pump simulation for a sample tray of pea shoots.">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="../assets/media/genesis/tour/Cabinet.webp">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1e9;color:#192a22;font-family:system-ui,-apple-system,sans-serif}
+main{width:min(832px,100%,calc(166.66svh - 410px));min-width:min(100%,640px);margin:auto;padding:12px 16px 18px}
+header,nav,footer,.line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{margin-bottom:12px}header img{width:36px;height:36px}h1{font-size:19px;letter-spacing:-.04em;margin:0}h1 span{font-weight:400}small{font-size:12px;color:#356052;margin-left:auto}
+#panel{position:relative;aspect-ratio:5/3;isolation:isolate;user-select:none;-webkit-user-select:none;box-shadow:0 0 0 5px #152f39,0 8px 18px #1c393916;border-radius:6px;overflow:hidden;container-type:inline-size}
+#screen{display:block;width:100%;height:auto}
+button,label,input{cursor:pointer;font:inherit;touch-action:manipulation}
+button{background:white;color:#14354a;border:1px solid #afc2c7;border-radius:7px;font-size:14px;padding:8px 16px;font-weight:600}
+button:hover{background:#e7f0ec}button:disabled{cursor:default;opacity:.55}
+.hot{position:absolute;border:0;padding:0;background:transparent;color:transparent;outline-offset:-3px;border-radius:1.4cqw}
+.mark .hot{outline:2px dashed #006459b5}.hot:hover,.hot:focus-visible,.mark .hot:hover,.mark .hot:focus-visible{background:#fff4;outline:3px solid #b85404}
+.hot[data-id=hold]{touch-action:none;-webkit-touch-callout:none}
+.hot.busy,.hot.busy:hover{background:#045647;color:#fff;font-size:2.5cqw}
+#play{background:#284a39;border-color:#284a39;color:white;min-width:110px}
+#play:hover{background:#064d42}
+nav{margin-top:18px;gap:7px}label{font-size:14px;margin-left:auto}input{accent-color:#284a39;vertical-align:middle}
+progress{appearance:none;display:block;width:100%;border:0;background:#d4e0de;height:4px;accent-color:#284a39;margin:14px 0}
+progress::-webkit-progress-bar{background:#d4e0de}progress::-webkit-progress-value{background:#284a39}
+h2{font-size:18px;margin:0;letter-spacing:-.02em}#count{font-variant-numeric:tabular-nums;color:#284a39;font-weight:600;font-size:13px}
+p{margin:5px 0 0;line-height:1.45;font-size:15px}article{min-height:88px}
+footer{border-top:1px solid #cedbd6;padding-top:10px;font-size:12px;color:#425d67}
+a{color:#284a39;margin-left:auto}button:focus-visible{outline:3px solid #bc5808}
+@media(max-width:600px){main{padding:12px 10px}h1{font-size:16px}header{gap:6px}footer a{font-size:12px}header img{width:30px;height:30px}small{font-size:11px}button{padding:8px 10px}label{font-size:12px}article{min-height:118px}footer a{margin:0}footer{gap:6px}footer span{order:3}#play{min-width:90px}p{font-size:14px}}
+</style>
+<main>
+<noscript>Enable JavaScript to try the touchscreen or <a href="grow-box.html#controls">watch the cabinet videos</a>.</noscript>
+<header><img src="../assets/mark.svg" alt=""><h1>Genesis <span>Touchscreen tour</span></h1><small>Simulated readings</small></header>
+<div id="panel" class="mark" role="group" aria-label="Explore the touchscreen"><img id="screen" width="800" height="480" draggable="false" alt=""><div id="targets"></div></div>
+<nav aria-label="Slideshow">
+<button id="play">Play tour</button><button id="prev">Back</button><button id="next">Next</button>
+<label><input type="checkbox" id="show" checked> Show tap areas</label></nav>
+<progress id="progress" aria-label="Tour progress"></progress>
+<article aria-live="polite"><div class="line"><span id="count"></span><h2 id="title"></h2></div><p id="caption"></p></article>
+<footer><a style="margin-left:0" href="grow-box.html#controls">← Genesis Grow Box</a> <span>Demo only. No hardware connection or saved changes.</span>
+<a href="https://benmacmillan.net/assets/media/genesis/sow.mp4" target="_blank" rel="noopener noreferrer">Watch the real cabinet ↗</a></footer>
+</main>
+<script>
+'use strict';
+const frames={
+ "Cabinet": [
+  "../assets/media/genesis/tour/Cabinet.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "progress-hint": [
+    22,
+    66,
+    756,
+    49
+   ],
+   "inspect-temp": [
+    22,
+    117,
+    180,
+    132
+   ],
+   "inspect-rh": [
+    214,
+    117,
+    180,
+    132
+   ],
+   "inspect-soil": [
+    406,
+    117,
+    180,
+    132
+   ],
+   "inspect-tank": [
+    598,
+    117,
+    180,
+    132
+   ],
+   "inspect-height": [
+    22,
+    256,
+    756,
+    74
+   ],
+   "L": [
+    22,
+    378,
+    244,
+    82
+   ],
+   "F": [
+    278,
+    378,
+    244,
+    82
+   ],
+   "test": [
+    534,
+    378,
+    244,
+    82
+   ]
+  }
+ ],
+ "Trend-temp": [
+  "../assets/media/genesis/tour/Trend-temp.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "span-6": [
+    378,
+    83,
+    58,
+    46
+   ],
+   "span-12": [
+    450,
+    83,
+    58,
+    46
+   ],
+   "span-24": [
+    522,
+    83,
+    58,
+    46
+   ],
+   "inspect-close": [
+    614,
+    81,
+    145,
+    54
+   ],
+   "L": [
+    22,
+    378,
+    244,
+    82
+   ],
+   "F": [
+    278,
+    378,
+    244,
+    82
+   ],
+   "test": [
+    534,
+    378,
+    244,
+    82
+   ]
+  }
+ ],
+ "Trend-rh": [
+  "../assets/media/genesis/tour/Trend-rh.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "span-6": [
+    378,
+    83,
+    58,
+    46
+   ],
+   "span-12": [
+    450,
+    83,
+    58,
+    46
+   ],
+   "span-24": [
+    522,
+    83,
+    58,
+    46
+   ],
+   "inspect-close": [
+    614,
+    81,
+    145,
+    54
+   ],
+   "L": [
+    22,
+    378,
+    244,
+    82
+   ],
+   "F": [
+    278,
+    378,
+    244,
+    82
+   ],
+   "test": [
+    534,
+    378,
+    244,
+    82
+   ]
+  }
+ ],
+ "Trend-soil": [
+  "../assets/media/genesis/tour/Trend-soil.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "span-6": [
+    378,
+    83,
+    58,
+    46
+   ],
+   "span-12": [
+    450,
+    83,
+    58,
+    46
+   ],
+   "span-24": [
+    522,
+    83,
+    58,
+    46
+   ],
+   "inspect-close": [
+    614,
+    81,
+    145,
+    54
+   ],
+   "L": [
+    22,
+    378,
+    244,
+    82
+   ],
+   "F": [
+    278,
+    378,
+    244,
+    82
+   ],
+   "test": [
+    534,
+    378,
+    244,
+    82
+   ]
+  }
+ ],
+ "Trend-tank": [
+  "../assets/media/genesis/tour/Trend-tank.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "span-6": [
+    378,
+    83,
+    58,
+    46
+   ],
+   "span-12": [
+    450,
+    83,
+    58,
+    46
+   ],
+   "span-24": [
+    522,
+    83,
+    58,
+    46
+   ],
+   "inspect-close": [
+    614,
+    81,
+    145,
+    54
+   ],
+   "L": [
+    22,
+    378,
+    244,
+    82
+   ],
+   "F": [
+    278,
+    378,
+    244,
+    82
+   ],
+   "test": [
+    534,
+    378,
+    244,
+    82
+   ]
+  }
+ ],
+ "Trend-height": [
+  "../assets/media/genesis/tour/Trend-height.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "span-6": [
+    378,
+    83,
+    58,
+    46
+   ],
+   "span-12": [
+    450,
+    83,
+    58,
+    46
+   ],
+   "span-24": [
+    522,
+    83,
+    58,
+    46
+   ],
+   "inspect-close": [
+    614,
+    81,
+    145,
+    54
+   ],
+   "L": [
+    22,
+    378,
+    244,
+    82
+   ],
+   "F": [
+    278,
+    378,
+    244,
+    82
+   ],
+   "test": [
+    534,
+    378,
+    244,
+    82
+   ]
+  }
+ ],
+ "History": [
+  "../assets/media/genesis/tour/History.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "log-next": [
+    720,
+    79,
+    58,
+    46
+   ],
+   "log-grow-6": [
+    20,
+    171,
+    760,
+    51
+   ],
+   "log-grow-5": [
+    20,
+    223,
+    760,
+    51
+   ],
+   "log-grow-4": [
+    20,
+    275,
+    760,
+    51
+   ],
+   "log-grow-3": [
+    20,
+    327,
+    760,
+    51
+   ],
+   "log-grow-2": [
+    20,
+    379,
+    760,
+    51
+   ]
+  }
+ ],
+ "Report": [
+  "../assets/media/genesis/tour/Report.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "log-list": [
+    22,
+    77,
+    145,
+    54
+   ],
+   "log-plot-temp": [
+    32,
+    201,
+    136,
+    48
+   ],
+   "log-plot-rh": [
+    182,
+    201,
+    136,
+    48
+   ],
+   "log-plot-soil": [
+    332,
+    201,
+    136,
+    48
+   ],
+   "log-plot-tank": [
+    482,
+    201,
+    136,
+    48
+   ],
+   "log-plot-height": [
+    632,
+    201,
+    136,
+    48
+   ],
+   "log-method": [
+    22,
+    408,
+    145,
+    54
+   ],
+   "log-days": [
+    633,
+    408,
+    145,
+    54
+   ]
+  }
+ ],
+ "Temperature": [
+  "../assets/media/genesis/tour/Temperature.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "log-list": [
+    22,
+    77,
+    145,
+    54
+   ],
+   "log-plot-temp": [
+    32,
+    201,
+    136,
+    48
+   ],
+   "log-plot-rh": [
+    182,
+    201,
+    136,
+    48
+   ],
+   "log-plot-soil": [
+    332,
+    201,
+    136,
+    48
+   ],
+   "log-plot-tank": [
+    482,
+    201,
+    136,
+    48
+   ],
+   "log-plot-height": [
+    632,
+    201,
+    136,
+    48
+   ],
+   "log-method": [
+    22,
+    408,
+    145,
+    54
+   ],
+   "log-days": [
+    633,
+    408,
+    145,
+    54
+   ]
+  }
+ ],
+ "Daily": [
+  "../assets/media/genesis/tour/Daily.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "log-report": [
+    22,
+    75,
+    145,
+    54
+   ],
+   "log-next": [
+    720,
+    79,
+    58,
+    46
+   ],
+   "log-day-13": [
+    20,
+    171,
+    760,
+    51
+   ],
+   "log-day-12": [
+    20,
+    223,
+    760,
+    51
+   ],
+   "log-day-11": [
+    20,
+    275,
+    760,
+    51
+   ],
+   "log-day-10": [
+    20,
+    327,
+    760,
+    51
+   ],
+   "log-day-9": [
+    20,
+    379,
+    760,
+    51
+   ]
+  }
+ ],
+ "Hourly": [
+  "../assets/media/genesis/tour/Hourly.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "log-days": [
+    22,
+    77,
+    145,
+    54
+   ],
+   "log-plot-temp": [
+    32,
+    201,
+    136,
+    48
+   ],
+   "log-plot-rh": [
+    182,
+    201,
+    136,
+    48
+   ],
+   "log-plot-soil": [
+    332,
+    201,
+    136,
+    48
+   ],
+   "log-plot-tank": [
+    482,
+    201,
+    136,
+    48
+   ],
+   "log-plot-height": [
+    632,
+    201,
+    136,
+    48
+   ],
+   "log-day-11": [
+    22,
+    408,
+    145,
+    54
+   ],
+   "log-day-13": [
+    633,
+    408,
+    145,
+    54
+   ]
+  }
+ ],
+ "Method": [
+  "../assets/media/genesis/tour/Method.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "log-report": [
+    22,
+    77,
+    145,
+    54
+   ]
+  }
+ ],
+ "Current": [
+  "../assets/media/genesis/tour/Current.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "log-list": [
+    22,
+    77,
+    145,
+    54
+   ],
+   "log-plot-temp": [
+    32,
+    201,
+    136,
+    48
+   ],
+   "log-plot-rh": [
+    182,
+    201,
+    136,
+    48
+   ],
+   "log-plot-soil": [
+    332,
+    201,
+    136,
+    48
+   ],
+   "log-plot-tank": [
+    482,
+    201,
+    136,
+    48
+   ],
+   "log-plot-height": [
+    632,
+    201,
+    136,
+    48
+   ],
+   "log-method": [
+    22,
+    408,
+    145,
+    54
+   ],
+   "log-days": [
+    633,
+    408,
+    145,
+    54
+   ]
+  }
+ ],
+ "Grow": [
+  "../assets/media/genesis/tour/Grow.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "check": [
+    22,
+    408,
+    244,
+    54
+   ],
+   "edit": [
+    278,
+    408,
+    244,
+    54
+   ],
+   "advance": [
+    534,
+    408,
+    244,
+    54
+   ]
+  }
+ ],
+ "Timer": [
+  "../assets/media/genesis/tour/Timer.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "slider": [
+    28,
+    177,
+    744,
+    49
+   ],
+   "minutes-5": [
+    42,
+    233,
+    136,
+    48
+   ],
+   "minutes-30": [
+    187,
+    233,
+    136,
+    48
+   ],
+   "minutes-60": [
+    332,
+    233,
+    136,
+    48
+   ],
+   "minutes-120": [
+    477,
+    233,
+    136,
+    48
+   ],
+   "minutes-240": [
+    622,
+    233,
+    136,
+    48
+   ],
+   "home-back": [
+    22,
+    395,
+    756,
+    64
+   ],
+   "auto": [
+    22,
+    315,
+    371,
+    54
+   ],
+   "apply": [
+    407,
+    315,
+    371,
+    54
+   ]
+  }
+ ],
+ "LightOff": [
+  "../assets/media/genesis/tour/LightOff.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "progress-hint": [
+    22,
+    66,
+    756,
+    49
+   ],
+   "inspect-temp": [
+    22,
+    117,
+    180,
+    132
+   ],
+   "inspect-rh": [
+    214,
+    117,
+    180,
+    132
+   ],
+   "inspect-soil": [
+    406,
+    117,
+    180,
+    132
+   ],
+   "inspect-tank": [
+    598,
+    117,
+    180,
+    132
+   ],
+   "inspect-height": [
+    22,
+    256,
+    756,
+    74
+   ],
+   "L": [
+    22,
+    378,
+    244,
+    82
+   ],
+   "F": [
+    278,
+    378,
+    244,
+    82
+   ],
+   "test": [
+    534,
+    378,
+    244,
+    82
+   ]
+  }
+ ],
+ "FanTimer": [
+  "../assets/media/genesis/tour/FanTimer.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "slider": [
+    28,
+    177,
+    744,
+    49
+   ],
+   "minutes-5": [
+    42,
+    233,
+    136,
+    48
+   ],
+   "minutes-30": [
+    187,
+    233,
+    136,
+    48
+   ],
+   "minutes-60": [
+    332,
+    233,
+    136,
+    48
+   ],
+   "minutes-120": [
+    477,
+    233,
+    136,
+    48
+   ],
+   "minutes-240": [
+    622,
+    233,
+    136,
+    48
+   ],
+   "home-back": [
+    22,
+    395,
+    756,
+    64
+   ],
+   "auto": [
+    22,
+    315,
+    371,
+    54
+   ],
+   "apply": [
+    407,
+    315,
+    371,
+    54
+   ]
+  }
+ ],
+ "Pump": [
+  "../assets/media/genesis/tour/Pump.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "hold": [
+    22,
+    291,
+    756,
+    76
+   ],
+   "home-back": [
+    22,
+    392,
+    756,
+    68
+   ]
+  }
+ ],
+ "Updates": [
+  "../assets/media/genesis/tour/Updates.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ]
+  }
+ ],
+ "Dates": [
+  "../assets/media/genesis/tour/Dates.webp",
+  {
+   "home": [
+    250,
+    2,
+    98,
+    60
+   ],
+   "progress": [
+    348,
+    2,
+    126,
+    60
+   ],
+   "updates": [
+    474,
+    2,
+    110,
+    60
+   ],
+   "history": [
+    584,
+    2,
+    98,
+    60
+   ],
+   "earlier": [
+    40,
+    164,
+    145,
+    54
+   ],
+   "later": [
+    615,
+    164,
+    145,
+    54
+   ],
+   "covered": [
+    22,
+    331,
+    371,
+    54
+   ],
+   "uncovered": [
+    407,
+    331,
+    371,
+    54
+   ],
+   "progress-back": [
+    22,
+    405,
+    756,
+    54
+   ]
+  }
+ ]
+};
+const steps=[
+['Cabinet','Day 7 in the cabinet','Tap a highlighted reading to see its history, try a control or press Play tour. Four sensors provide five readings because one measures both temperature and humidity.'],
+['Trend-temp','Air temperature','The history line shows how the air at the exhaust wall changed over the last day. The current reading sits next to the plot title.'],
+['Trend-rh','Relative humidity','Compare this curve with temperature over the same day. Warming the air can lower relative humidity even when the amount of water vapor stays constant.'],
+['Trend-soil','Moisture in the coir','The probe samples one spot in the tray. Its percentage depends on the dry and wet readings used to set the scale.'],
+['Trend-tank','Reservoir level','An ultrasonic sensor measures the gap to the water surface. The tank widens toward the rim, so a change in level does not translate directly to a volume.'],
+['Trend-height','Shoot height','The display subtracts the distance to the shoots from the distance to the coir. Height records begin after the grower uncovers the tray.'],
+['Timer','Set a light override','This example selects one hour. Tap Apply duration to see the cabinet confirm the override. Return to auto takes you back to the scheduled example.'],
+['LightOff','Check the remaining time','The light tile now shows Off and 60 minutes remaining. The fans still run. Choose Cabinet to return to the original example.'],
+['FanTimer','Wait for confirmation','The fan request is pending. The sending indicator lets the grower distinguish a command in transit from one the Arduino has accepted.'],
+['Pump','Try the manual hold','Press and hold the water button, then release. This local timer stops at five seconds and allows another start 15 seconds after the last start. It measures time only.'],
+['Grow','Follow the crop','The sample tray is seven days old. The grower checks the tray and decides when to harvest. Select Edit dates to see how the sowing date sets the schedule.'],
+['Dates','Record the crop stage','The cover setting determines whether the daily light schedule can run. This example shows a December 10 sowing with the tray uncovered.'],
+['Updates','Check reminders','The grower sees a daily check, an estimated harvest window, the light schedule and a reminder that the soil and reservoir percentages are estimates.'],
+['History','Compare trays','Choose the active tray (#06) or a harvested tray (#05) to see how the same measurements look over a full grow. All six records are simulated.'],
+['Current','Review the active tray','The screen shows the first four days of height data for the current tray. Select All grows to compare it with a completed cycle.'],
+['Report','Inspect a completed cycle','Grow #05 lasted 13 days. Its height curve starts after uncovering. Select temperature, Averages or Daily log for another view of this tray.'],
+['Temperature','Compare daily temperatures','The temperature plot covers all 13 days. The summary above the chart gives equal weight to each valid hour.'],
+['Method','How the averages work','The display builds hourly values from five-minute samples. It leaves missed intervals blank and filters outliers when enough hours are available.'],
+['Daily','Find a particular day','The daily log shows the hours of data available. Select Day 12 to examine the temperature on the day before harvest.'],
+['Hourly','Read the hourly record','This example shows all 24 hourly temperature values for December 5. Choose Daily log to go back, Cabinet to explore other controls, or Replay to restart.']
+];
+const routes={home:'Cabinet',progress:'Grow','progress-hint':'Grow',updates:'Updates',history:'History','inspect-close':'Cabinet',L:'Timer',F:'FanTimer',test:'Pump','home-back':'Cabinet',auto:'Cabinet',edit:'Dates','progress-back':'Grow','log-list':'History','log-grow-5':'Report','log-grow-6':'Current','log-plot-temp':'Temperature','log-plot-height':'Report','log-method':'Method','log-days':'Daily','log-day-12':'Hourly','log-report':'Report'};
+for(const k of ['temp','rh','height','soil','tank'])routes['inspect-'+k]='Trend-'+k;
+const labels={L:'Light override',F:'Fan override',test:'Manual watering',auto:'Return to auto',apply:'Apply one hour',edit:'Edit dates','log-list':'All grows','log-days':'Daily log','log-method':'Averages','progress-back':'Cancel','inspect-close':'Back to cabinet','home-back':'Return to cabinet'};
+const el=id=>document.getElementById(id);
+let index=0,playTimer=0,holdTimer=0,held=false,start=-20000,elapsed=0,water=null;
+function pause(){clearInterval(playTimer);playTimer=0;el('play').textContent=index===steps.length-1?'Replay':'Play tour'}
+function tick(){
+ if(!water)return;
+ const age=performance.now()-start;
+ if(held)elapsed=Math.min(5000,age);
+ if(age>=5000)held=false;
+ const busy=age<15000;
+ water.classList.toggle('busy',busy);
+ water.textContent=held?'Demo running · '+(elapsed/1000).toFixed(2)+' s · Release to stop':busy?'Stopped at '+(elapsed/1000).toFixed(2)+' s · Ready in '+Math.ceil((15000-age)/1000)+' s':'';
+ if(!busy)clearInterval(holdTimer);
+}
+function release(){if(held){tick();held=false;tick()}}
+function press(){pause();if(held||performance.now()-start<15000)return;start=performance.now();held=true;tick();clearInterval(holdTimer);holdTimer=setInterval(tick,40)}
+function bindWater(b){
+ water=b;b.setAttribute('aria-label','Hold to water in the simulation');
+ b.onpointerdown=e=>{if(e.button!==0||!e.isPrimary)return;b.setPointerCapture(e.pointerId);press()};
+ b.onpointermove=e=>{const r=b.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)release()};
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=b.onblur=release;
+ b.oncontextmenu=e=>e.preventDefault();
+ b.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)press()}};
+ b.onkeyup=e=>{if(['Enter',' '].includes(e.key))release()};
+ tick();if(performance.now()-start<15000)holdTimer=setInterval(tick,40)
+}
+function render(n){
+ release();clearInterval(holdTimer);water=null;
+ index=(n+steps.length)%steps.length;
+ const [key,title,caption]=steps[index],[src,areas]=frames[key];
+ el('title').textContent=title;el('caption').textContent=caption;
+ el('count').textContent=String(index+1).padStart(2,'0')+' / '+steps.length;el('progress').max=steps.length;el('progress').value=index+1;
+ el('screen').onload=()=>{
+  const next=new Image();next.src=frames[steps[(index+1)%steps.length][0]][0];
+ };
+ el('screen').src=src;el('screen').alt='Genesis display · '+title;
+ el('targets').replaceChildren();
+ el('prev').disabled=index===0;el('next').textContent=index===steps.length-1?'Restart':'Next';
+ if(index===steps.length-1||!playTimer)pause();
+ for(const [a,[x,y,w,h]] of Object.entries(areas)){
+  let dest=a==='apply'&&key==='Timer'?'LightOff':routes[a];
+  if((key==='Current'&&a.startsWith('log-')&&a!=='log-list')||(key==='Hourly'&&a!=='log-days'&&a.startsWith('log-')))continue;
+  const j=steps.findIndex(s=>s[0]===dest);
+  if((j===-1||j===index)&&a!=='hold')continue;
+  const b=document.createElement('button');b.className='hot';b.dataset.id=a;
+  Object.assign(b.style,{left:x/8+'%',top:y/4.8+'%',width:w/8+'%',height:h/4.8+'%'});
+  if(a==='hold')bindWater(b);
+  else{b.title=labels[a]||steps[j][1];b.setAttribute('aria-label',b.title);b.onclick=e=>{pause();render(j);if(e.detail===0)el('targets').querySelector('button')?.focus()}}
+  el('targets').append(b)
+ }
+}
+function advance(delta){pause();render(index+delta)}
+el('next').onclick=()=>advance(1);el('prev').onclick=()=>advance(-1);
+el('show').onchange=e=>el('panel').classList.toggle('mark',e.target.checked);
+el('play').onclick=()=>{if(playTimer)return pause();if(index===steps.length-1)render(0);el('play').textContent='Pause';playTimer=setInterval(()=>render(index+1),6500)};
+window.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight')advance(1);if(e.key==='ArrowLeft'&&index>0)advance(-1);if(e.key===' '&&e.target===document.body){e.preventDefault();el('play').click()}});
+window.addEventListener('blur',release);document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();release()}});
+render(0)
+</script></html>

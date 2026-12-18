@@ -289,3 +289,14 @@ html:has(dialog[open]) { overflow:hidden; }
   .circuit-notes .read {display:none}
   #schematic figcaption {display:grid}
 }
+
+/* Interactive Genesis walkthrough */
+.genesis-actions,.try-row { display:flex; align-items:center; gap:1rem 1.45rem; flex-wrap:wrap; }
+.genesis-actions { margin-top:1.65rem; }
+.genesis-actions .film { margin:0; }
+.try-panel { display:inline-flex; align-items:center; gap:.85rem; padding:.8rem 1rem; font:bold .96rem/1.35 Arial,sans-serif; text-decoration:none; background:var(--green); color:var(--paper); }
+.try-panel:hover { background:var(--accent); color:white; }
+.try-row { margin-bottom:2rem; }
+.try-row p { flex:1 1 18rem; font-size:1rem; max-width:52ch; }
+.try-row .try-panel { background:#cadab0; color:#192a22; }
+.try-row .try-panel:hover { background:var(--paper); }
