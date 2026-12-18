@@ -292,10 +292,19 @@ html:has(dialog[open]) { overflow:hidden; }
 
 /* Interactive Genesis walkthrough */
 .genesis-actions,.try-row { display:flex; align-items:center; gap:1rem 1.45rem; flex-wrap:wrap; }
-.genesis-actions { margin-top:1.65rem; }
+.genesis-actions { margin-top:1.65rem; gap:1rem .75rem; }
 .genesis-actions .film { margin:0; }
+.genesis-actions .try-panel,.report-download { flex:1 0 auto; justify-content:center; }
+.report-download { display:inline-flex; align-items:center; gap:.55rem; padding:calc(.8rem - 1px) .85rem; border:1px solid var(--green); text-decoration:none; font:bold .96rem/1.35 Arial,sans-serif; color:var(--green); }
+.report-download small { font:600 .73rem var(--mono); }
+.report-download:hover { color:var(--paper); background:var(--green); }
+@media(max-width:540px) {
+  .genesis-actions { display:grid; justify-items:start; gap:.75rem; }
+  .genesis-actions .try-panel,.report-download { justify-content:center; width:100%; }
+}
 .try-panel { display:inline-flex; align-items:center; gap:.85rem; padding:.8rem 1rem; font:bold .96rem/1.35 Arial,sans-serif; text-decoration:none; background:var(--green); color:var(--paper); }
 .try-panel:hover { background:var(--accent); color:white; }
+.genesis-actions .try-panel { gap:.5rem; padding-inline:.75rem; }
 .try-row { margin-bottom:2rem; }
 .try-row p { flex:1 1 18rem; font-size:1rem; max-width:52ch; }
 .try-row .try-panel { background:#cadab0; color:#192a22; }

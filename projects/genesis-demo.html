@@ -31,14 +31,92 @@ p{margin:5px 0 0;line-height:1.45;font-size:15px}article{min-height:88px}
 footer{border-top:1px solid #cedbd6;padding-top:10px;font-size:12px;color:#425d67}
 a{color:#284a39;margin-left:auto}button:focus-visible{outline:3px solid #bc5808}
 @media(max-width:600px){main{padding:12px 10px}h1{font-size:16px}header{gap:6px}footer a{font-size:12px}header img{width:30px;height:30px}small{font-size:11px}button{padding:8px 10px}label{font-size:12px}article{min-height:118px}footer a{margin:0}footer{gap:6px}footer span{order:3}#play{min-width:90px}p{font-size:14px}}
+header { flex-wrap:nowrap; gap:10px; margin-bottom:16px; }
+header small { display:block; margin:1px 0 0; }
+.portfolio {
+  display:inline-flex; align-items:center; gap:.6rem; flex-shrink:0;
+  border:1px solid #77907e; padding:10px 14px; font-size:14px; font-weight:600;
+  text-decoration:none; border-radius:6px;
+}
+.portfolio:hover { color:white; background:#284a39; }
+.portfolio:focus-visible { outline:3px solid #bc5808; outline-offset:2px; }
+#expand { display:inline-flex; align-items:center; justify-content:center; gap:7px; color:#284a39; }
+#expand svg { flex-shrink:0; }
+.wide-icon,.expanded .normal-icon { display:none; }
+.expanded .wide-icon { display:block; }
+html:has(main.expanded) { overflow:hidden; }
+main.expanded {
+  position:fixed; inset:0; z-index:10; margin:0; min-width:0; width:100%;
+  height:100vh; height:100dvh; background:#101b17; color:#f4f1e9;
+  padding:max(7px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+.expanded :is(header,footer,progress,article) { display:none; }
+.expanded #stage { display:grid; place-items:center; width:100%; min-height:0; flex:1; container-type:size; }
+.expanded #panel { width:min(100%,calc(166.6666vh - 150px)); width:min(100%,166.6666cqh); box-shadow:none; }
+.expanded nav { width:min(100%,980px); margin-top:8px; flex:none; }
+.expanded #expand { background:#f4f1e9; color:#192a22; margin-left:auto; }
+.expanded #play { color:#192a22; background:#cadab0; }
+.expanded button:focus-visible { outline-color:#f1b08a; }
+.expanded #count { color:#cadab0; }
+@media (orientation:portrait) and (min-height:570px) {
+  .expanded #stage { flex:0 0 auto; aspect-ratio:5/3; }
+  .expanded nav { margin-top:16px; }
+  .expanded article { display:block; width:min(100%,800px); margin-top:18px; }
+}
+@media(max-width:600px) {
+  header { gap:7px; }
+  h1 { line-height:1.15; }
+  .portfolio { padding:10px; font-size:13px; gap:6px; }
+  nav { gap:6px; }
+  nav label { order:1; width:100%; margin:4px 0 0; }
+  #expand { padding:8px; font-size:13px; gap:4px; margin-left:auto; }
+  #play { min-width:0; }
+  button { padding:8px; }
+}
+@media(max-width:450px) {
+  header h1 span { display:block; font-size:14px; }
+  header img { width:34px; height:34px; }
+  #expand svg { display:none; }
+}
+@media(max-width:360px) {
+  header img { display:none; }
+  #expand,nav button { font-size:12px; padding:9px 5px; }
+}
+@media (orientation:landscape) and (max-height:500px) {
+  .expanded nav { margin-top:4px; }
+  .expanded nav label { width:auto; order:0; margin:0 auto; }
+  .expanded nav button { font-size:13px; padding:7px; min-width:0; }
+}
+@media (min-aspect-ratio:19/10) and (min-width:620px) and (min-height:270px) {
+  main.expanded { flex-direction:row; gap:12px; }
+  .expanded #stage { height:100%; max-width:166.6666dvh; }
+  .expanded nav { width:138px; flex-direction:column; align-items:stretch; gap:8px; margin:0; }
+  .expanded nav button { padding:9px 5px; font-size:13px; }
+  .expanded nav label { margin:0 auto; font-size:13px; }
+  .expanded #expand { order:-1; margin:0 0 12px; }
+}
 </style>
 <main>
 <noscript>Enable JavaScript to try the touchscreen or <a href="grow-box.html#controls">watch the cabinet videos</a>.</noscript>
-<header><img src="../assets/mark.svg" alt=""><h1>Genesis <span>Touchscreen tour</span></h1><small>Simulated readings</small></header>
-<div id="panel" class="mark" role="group" aria-label="Explore the touchscreen"><img id="screen" width="800" height="480" draggable="false" alt=""><div id="targets"></div></div>
+<header>
+  <img src="../assets/mark.svg" alt="">
+  <div><h1>Genesis <span>Touchscreen tour</span></h1><small>Simulated readings</small></div>
+  <a class="portfolio" href="../index.html">View my portfolio <span aria-hidden="true">→</span></a>
+</header>
+<div id="stage">
+  <div id="panel" class="mark" role="group" aria-label="Explore the touchscreen"><img id="screen" width="800" height="480" draggable="false" alt=""><div id="targets"></div></div>
+</div>
 <nav aria-label="Slideshow">
 <button id="play">Play tour</button><button id="prev">Back</button><button id="next">Next</button>
-<label><input type="checkbox" id="show" checked> Show tap areas</label></nav>
+<label><input type="checkbox" id="show" checked> Show tap areas</label>
+<button id="expand" type="button" aria-controls="stage">
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="normal-icon" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+    <path class="wide-icon" d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/>
+  </svg><span>Fullscreen</span>
+</button>
+</nav>
 <progress id="progress" aria-label="Tour progress"></progress>
 <article aria-live="polite"><div class="line"><span id="count"></span><h2 id="title"></h2></div><p id="caption"></p></article>
 <footer><a style="margin-left:0" href="grow-box.html#controls">← Genesis Grow Box</a> <span>Demo only. No hardware connection or saved changes.</span>
@@ -1466,6 +1544,31 @@ function render(n){
  }
 }
 function advance(delta){pause();render(index+delta)}
+const viewer=document.querySelector('main');
+const expand=el('expand');
+function setExpanded(on){
+ viewer.classList.toggle('expanded',on);
+ expand.querySelector('span').textContent=on?'Exit fullscreen':'Fullscreen';
+}
+async function leaveFullscreen(){
+ if(document.fullscreenElement===viewer){
+  try{await document.exitFullscreen()}catch{if(document.fullscreenElement===viewer)return}
+ }
+ setExpanded(false);
+ expand.focus({preventScroll:true});
+}
+expand.addEventListener('click',async()=>{
+ if(viewer.classList.contains('expanded'))return leaveFullscreen();
+ // The same layout fills the tab on browsers without element fullscreen.
+ setExpanded(true);
+ if(document.fullscreenEnabled && viewer.requestFullscreen){
+  try{await viewer.requestFullscreen()}catch{ /* Keep the in-page view. */ }
+ }
+});
+document.addEventListener('fullscreenchange',()=>setExpanded(document.fullscreenElement===viewer));
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape' && viewer.classList.contains('expanded'))leaveFullscreen();
+});
 el('next').onclick=()=>advance(1);el('prev').onclick=()=>advance(-1);
 el('show').onchange=e=>el('panel').classList.toggle('mark',e.target.checked);
 el('play').onclick=()=>{if(playTimer)return pause();if(index===steps.length-1)render(0);el('play').textContent='Pause';playTimer=setInterval(()=>render(index+1),6500)};
