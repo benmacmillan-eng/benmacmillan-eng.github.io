@@ -33,13 +33,15 @@ a{color:#284a39;margin-left:auto}button:focus-visible{outline:3px solid #bc5808}
 @media(max-width:600px){main{padding:12px 10px}h1{font-size:16px}header{gap:6px}footer a{font-size:12px}header img{width:30px;height:30px}small{font-size:11px}button{padding:8px 10px}label{font-size:12px}article{min-height:118px}footer a{margin:0}footer{gap:6px}footer span{order:3}#play{min-width:90px}p{font-size:14px}}
 header { flex-wrap:nowrap; gap:10px; margin-bottom:16px; }
 header small { display:block; margin:1px 0 0; }
+.home-mark { display:grid; place-items:center; flex:none; width:44px; height:44px; margin:-4px; }
+.home-mark:hover img { outline:2px solid #77907e; outline-offset:2px; }
 .portfolio {
   display:inline-flex; align-items:center; gap:.6rem; flex-shrink:0;
   border:1px solid #77907e; padding:10px 14px; font-size:14px; font-weight:600;
   text-decoration:none; border-radius:6px;
 }
 .portfolio:hover { color:white; background:#284a39; }
-.portfolio:focus-visible { outline:3px solid #bc5808; outline-offset:2px; }
+.home-mark:focus-visible,.portfolio:focus-visible { outline:3px solid #bc5808; outline-offset:2px; }
 #expand { display:inline-flex; align-items:center; justify-content:center; gap:7px; color:#284a39; }
 #expand svg { flex-shrink:0; }
 .wide-icon,.expanded .normal-icon { display:none; }
@@ -80,7 +82,8 @@ main.expanded {
   #expand svg { display:none; }
 }
 @media(max-width:360px) {
-  header img { display:none; }
+  .portfolio { padding-inline:7px; }
+  .portfolio span { display:none; }
   #expand,nav button { font-size:12px; padding:9px 5px; }
 }
 @media (orientation:landscape) and (max-height:500px) {
@@ -100,7 +103,7 @@ main.expanded {
 <main>
 <noscript>Enable JavaScript to try the touchscreen or <a href="grow-box.html#controls">watch the cabinet videos</a>.</noscript>
 <header>
-  <img src="../assets/mark.svg" alt="">
+  <a class="home-mark" href="../index.html"><img src="../assets/mark.svg" alt="Benjamin MacMillan portfolio home"></a>
   <div><h1>Genesis <span>Touchscreen tour</span></h1><small>Simulated readings</small></div>
   <a class="portfolio" href="../index.html">View my portfolio <span aria-hidden="true">→</span></a>
 </header>
