@@ -363,3 +363,10 @@ html:has(dialog[open]) { overflow:hidden; }
   .team-list { grid-template-columns:1fr; }
   .team-list li { grid-template-columns:min(30%,9rem) 1fr; }
 }
+.team-list .team-major { font-size:.9rem; color:var(--muted); margin-bottom:.12rem; }
+.team-email { display:inline-block; margin-top:.55rem; color:var(--green); font-size:.92rem; font-weight:600; }
+@media(min-width:1101px) {
+  .team-list li, .team-list li > div { display:flex; flex-direction:column; }
+  .team-list li > div { flex:1; }
+  .team-email { align-self:flex-start; margin-top:auto; padding-top:.55rem; }
+}
