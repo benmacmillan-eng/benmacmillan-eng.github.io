@@ -40,7 +40,7 @@
         <p class="system">My brother wanted to see and adjust growing conditions without buying a separate controller for each device. I connected a 120 V grow light, two PC fans and a 12 V pump to one Arduino Mega. A Raspberry Pi shows five readings and records how conditions change over a grow cycle.</p>
         <div class="genesis-actions">
           <a class="try-panel" href="genesis-demo.html">Try the touchscreen <span aria-hidden="true">→</span></a>
-          <a class="report-download" href="../project-files/genesis/Genesis-Grow-Box-Technical-Report.pdf" download="Genesis Grow Box Technical Report.pdf" title="Download the full technical report (33 pages, 6.9 MB)">
+          <a class="report-download" href="../project-files/genesis/Genesis-Grow-Box-Technical-Report.pdf" download="Genesis Grow Box Technical Report.pdf" title="Download the full technical report (37 pages, 7.6 MB)">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
             Download report <small>PDF</small>
           </a>
@@ -156,7 +156,7 @@
       <h3>What if the stop message never arrives?</h3>
       <div><p>In a replay of the original controller (V3), the screen still said “online” after a lost stop message left the pump command active for another 12 seconds. I moved the timeout to the Arduino. The Pi now has to keep confirming the hold.</p>
       <p>In the V4 simulation, the controller stopped the command 350 ms after the last valid confirmation. Even with continuous replies, it stopped at five seconds. The timing trace records the electrical command. I check water delivery separately at the outlet.</p>
-      <a class="read inline-photo" href="../project-files/genesis/Genesis-Grow-Box-Technical-Report.pdf#page=12">See the timing trace and test cases ↗</a></div>
+      <a class="read inline-photo" href="../project-files/genesis/Genesis-Grow-Box-Technical-Report.pdf#page=13">See the timing trace and test cases ↗</a></div>
     </div>
   </section>
 
@@ -331,7 +331,7 @@
   <div class="wrap probe-note">
     <h3>What it cost to build</h3>
     <div><p>I estimated $427.18 for the cabinet and $10.34 for the first tray, bringing the total to <strong>$437.52</strong>. I included replacement costs for both fans I already owned and counted the filament used in the printed parts.</p>
-    <a class="read" href="../project-files/genesis/Genesis-Grow-Box-Technical-Report.pdf#page=32">See all 65 cost entries ↗</a></div>
+    <a class="read" href="../project-files/genesis/Genesis-Grow-Box-Technical-Report.pdf#page=36">See all 65 cost entries ↗</a></div>
   </div>
   <div class="wrap end">
     <img src="../assets/media/genesis/knob.webp" alt="Green gear-shaped door knob with my BM initials" loading="lazy" width="660" height="880">
