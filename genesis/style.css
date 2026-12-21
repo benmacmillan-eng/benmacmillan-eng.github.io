@@ -66,3 +66,26 @@ nav button{font-size:13px;white-space:nowrap;padding:0 4px}
 article img{width:62%}
 #cards img{width:29px}
 }
+
+/* Portfolio navigation stays above every instrument view. */
+.portfolio{justify-content:space-between;border-bottom:1px solid #75afc8;padding:10px 0}
+.portfolio a{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.brand{color:#171b1a;font:800 17px system-ui,sans-serif;letter-spacing:-.03em}
+.brand span{display:grid;place-items:center;width:38px;height:36px;background:#171b1a;color:#f4f1e9;font:700 13px monospace;letter-spacing:-.1em}
+.brand:hover{text-decoration:underline}
+.project{padding:11px 19px;color:white;font-size:18px;border-radius:24px;border:1px solid #00435a;background:linear-gradient(#147da1,#00547d 51%,#004873 52%,#00628d);box-shadow:inset 0 1px 2px #fff9,0 2px 4px #00518944}
+.project:hover{filter:brightness(1.16)}
+.project span{font-size:22px}
+.live-title{text-transform:uppercase;letter-spacing:.06em;font-size:16px;color:white;background:#004875;padding:8px 12px;border-radius:9px}
+#status{display:inline-flex;align-items:center;gap:8px;font-size:17px}
+#status:before{content:"";width:12px;height:12px;background:#ea9200;border-radius:50%;box-shadow:inset 0 1px 3px #733b00}
+#status.good:before{background:#80df17;box-shadow:0 0 0 4px #86e33844,inset 0 1px 3px #276500}
+@media(max-width:840px){header div:not(.portfolio){flex-wrap:wrap;justify-content:center}nav{margin:0 auto}}
+@media(max-width:530px){
+.portfolio{padding:6px 0}
+.brand{font-size:14px}
+.brand span{height:30px;width:32px}
+.project{width:100%;justify-content:center;padding:7px;font-size:17px}
+.live-title{font-size:13px;padding:7px}
+header .word{width:99px}
+}

@@ -51,6 +51,7 @@ function render(data){
   $('message').textContent = state+' · '+(!s?'Current values are hidden until a fresh sample arrives.':
     s.fault?'Check the local touchscreen for details.':Object.keys(metrics).filter(k=>s[k]==null).map(k=>metrics[k][0]+' unavailable.').join(' ')||'All five measurements are available.');
   $('status').className = s&&!s.fault?'good':'';
+  if(s && !preview && !s.fault) $('status').textContent='Live · Connected';
   $('stamp').textContent = data?'Sampled '+date(data.t):'No current readings';
   const stage = s?.stage != null ? stages[s.stage]+(s.stage?' · '+s.days+' days elapsed':'') : 'Unavailable';
   $('stage').textContent = stage;

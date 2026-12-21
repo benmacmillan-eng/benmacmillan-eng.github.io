@@ -17,7 +17,11 @@
 <link rel="stylesheet" href="../assets/portfolio.css"><link rel="stylesheet" href="../assets/engineering.css"><script defer src="../assets/lab.js"></script><link rel="canonical" href="https://benmacmillan.net/projects/grow-box.html">
 <meta property="og:title" content="Genesis Grow Box · HVAC &amp; Controls | Benjamin MacMillan"><meta property="og:description" content="Benjamin MacMillan’s ventilated grow cabinet. Explore fan placement, temperature and humidity readings, power distribution and the Arduino control sequence.">
 <meta property="og:image" content="https://benmacmillan.net/assets/media/genesis/genesis.webp"><meta property="og:url" content="https://benmacmillan.net/projects/grow-box.html">
-<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"></head>
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><style>
+.opening .live-link{display:flex;align-items:center;gap:12px;justify-content:center;width:fit-content;max-width:100%;margin:18px 0;padding:15px 22px;border-radius:8px;background:#074e42;color:white;font:750 clamp(17px,2vw,21px)/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 0 #032e28}
+.opening .live-link:hover,.opening .live-link:focus-visible{background:#036a56}
+.live-link svg{flex:none;color:#c5ff77}
+</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav wrap">
@@ -31,6 +35,7 @@
         <a class="return" href="../index.html#projects">← All projects</a>
         <p class="label">HVAC &amp; controls · Personal project</p>
         <h1>Genesis<br><em>Grow Box</em></h1>
+        <a class="live-link" href="/genesis/"><svg width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M0 14h7l5-11 5 20 5-13 3 4h5"/></svg>View live readings <span aria-hidden="true">→</span></a>
         <p class="intro">I built a ventilated growing cabinet for one tray of pea shoots. An Arduino schedules the light and manages airflow. The grower controls watering from a seven-inch touchscreen.</p>
         <p class="system">My brother wanted to see and adjust growing conditions without buying a separate controller for each device. I connected a 120 V grow light, two PC fans and a 12 V pump to one Arduino Mega. A Raspberry Pi shows five readings and records how conditions change over a grow cycle.</p>
         <div class="genesis-actions">
