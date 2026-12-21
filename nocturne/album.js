@@ -14,7 +14,7 @@ $('form').onsubmit = async event => {
   button.disabled = true
   status.textContent = 'Opening…'
   try {
-    const bytes = await read('album?v=2')
+    const bytes = await read('album?v=3')
     const input = new TextEncoder().encode($('input').value)
     const source = await crypto.subtle.importKey('raw',input,'PBKDF2',false,['deriveKey'])
     const key = await crypto.subtle.deriveKey({
@@ -28,7 +28,7 @@ $('form').onsubmit = async event => {
     button.disabled = false
   }
 }
-function showAlbum(key,{html,entries}) {
+function showAlbum(key,{html,entries,sky}) {
   $('main').innerHTML = html
   $('#lock').onclick = () => location.reload()
   window.addEventListener('pageshow',event=>{if(event.persisted) location.reload()})
@@ -111,4 +111,5 @@ function showAlbum(key,{html,entries}) {
     if(entry.video)tile.textContent='▷ Video'
     else lazy.observe(tile)
   })
+  if(sky) mountSky(sky,entries,media,view)
 }
