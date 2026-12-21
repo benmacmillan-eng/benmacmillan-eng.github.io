@@ -14,7 +14,7 @@ $('form').onsubmit = async event => {
   button.disabled = true
   status.textContent = 'Opening…'
   try {
-    const bytes = await read('album')
+    const bytes = await read('album?v=2')
     const input = new TextEncoder().encode($('input').value)
     const source = await crypto.subtle.importKey('raw',input,'PBKDF2',false,['deriveKey'])
     const key = await crypto.subtle.deriveKey({
