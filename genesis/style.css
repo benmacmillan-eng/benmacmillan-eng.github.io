@@ -1,0 +1,68 @@
+*{box-sizing:border-box}
+body{margin:0;background:#83ceed url(art/sky-150.png) center top/100% 100% fixed no-repeat;color:#063759;font:16px Arial,sans-serif;min-height:100vh}
+header{background:linear-gradient(#faffffed,#bceaffed);box-shadow:0 2px 8px #00518944}
+header div,main{width:min(940px,96%);margin:auto}
+header div,nav,.bar,h2,#ranges,#height,#devices button,article{display:flex;align-items:center;gap:8px}
+header div{font-size:26px;font-weight:bold;padding:7px 0}
+header img{width:50px}
+nav{margin-left:auto}
+button,select{font:bold 16px Arial;color:inherit;cursor:pointer}
+button{background:transparent url(art/gel-120x46-150.png) center/100% 100%;border:0;min-height:46px;padding:0 18px}
+button.active{background-image:url(art/lime-120x46-150.png);color:#153f02}
+button:hover{filter:brightness(1.06)}
+button:active{transform:translateY(1px)}
+.bar,h2{justify-content:space-between;flex-wrap:wrap}
+.bar,footer,.glass{background:linear-gradient(#fafffff5,#b9ebfff0 55%,#f4ffffef);border:2px solid white;border-radius:21px;box-shadow:0 3px 9px #07466f60,inset 0 0 5px #2089b9;margin:14px 0;padding:14px}
+.bar,footer{font-size:14px;padding:10px 17px}
+#status{color:#854200}
+#status.good{color:#246306}
+h2{font-size:21px;margin:0 4px 10px}
+small{font-size:15px;color:#104569}
+#cards,#devices{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#cards button{background-size:100% 100%;height:155px;padding:9px;font-size:16px}
+#cards img,article img{width:50px;vertical-align:middle}
+#cards b,#height b{display:block;font-size:34px;margin:4px}
+#cards small{font-weight:normal}
+#height{width:100%;background-image:url(art/frieze-150.png);justify-content:space-around;margin-top:8px;min-height:80px}
+#devices{grid-template-columns:repeat(3,1fr)}
+article{background:url(art/pearl-244x82-150.png) center/100% 100%;padding:16px 8%;font-weight:bold}
+article b{display:block;font-size:21px}
+#demo{margin-top:10px}
+select{background:#effcff;border:1px solid #589aba;padding:6px;border-radius:10px}
+#plot,#cursor{width:100%;accent-color:#007caa}
+#plot{height:260px;display:block}
+#detail{display:block;text-align:center;margin:10px}
+#progress{line-height:2;font-size:19px}
+#progress img{width:64px;float:left;margin-right:14px}
+@media(max-width:740px){
+body{background-size:cover}
+header div{flex-wrap:wrap;justify-content:center;font-size:22px}
+header img{width:36px}
+nav{width:100%;margin:0}
+button{padding:0 7px;flex:1;font-size:14px}
+#cards{grid-template-columns:repeat(2,1fr)}
+.glass,.bar,footer{padding:9px;margin:9px 0}
+#cards button{height:137px;font-size:14px;padding:3px}
+#cards img{width:36px}
+#cards b,#height b{font-size:27px}
+#height{flex-wrap:wrap;gap:2px;padding:8px}
+#height small{width:100%}
+article{flex-direction:column;text-align:center;font-size:14px;padding:10px 0;gap:2px}
+article b{font-size:16px}
+article img{width:36px}
+h2{font-size:18px}
+small,footer,.bar{font-size:13px}
+}
+#height small{background:#f5ffffdc;border-radius:14px;padding:5px 10px}
+@media(max-width:370px){#cards img{width:30px}#cards button{font-size:13px}article{font-size:13px}}
+header .word{width:114px}
+#cards svg{width:82%;display:block;height:20%;margin:auto}
+#cards img{width:36px}
+#cards b{margin:0}
+article img{width:32%;max-width:78px}
+@media(max-width:740px){
+nav{gap:2px}
+nav button{font-size:13px;white-space:nowrap;padding:0 4px}
+article img{width:62%}
+#cards img{width:29px}
+}
