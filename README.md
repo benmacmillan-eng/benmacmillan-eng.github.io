@@ -16,7 +16,7 @@ Only the curated photos, drawing exports, and short clips are in `assets/media/`
 
 ## Interactive projects
 
-The Genesis page links to the touchscreen simulation and the report. Open projects/grow-box.html#model to inspect the assembly. The renderer in assets/genesis-cad.js uses canvas and a depth buffer. The four meshes in assets/genesis-mesh.js come from SOLIDWORKS STEP exports. Fan models use simplified geometry. The assembly follows the reference image, and the frame represents the CAD design. Use the separate finished dimensions for the physical cabinet.
+The Genesis page links to the touchscreen simulation and the report. Open projects/grow-box.html#model to inspect the assembly. The renderer in assets/cad-viewer.js uses canvas and a depth buffer. The four meshes in assets/genesis-mesh.js come from SOLIDWORKS STEP exports. Fan models use simplified geometry. The assembly follows the reference image, and the frame represents the CAD design. Use the separate finished dimensions for the physical cabinet.
 
 GyroReach uses a kinematic schematic and a point-load moment calculation. Base rotation preserves horizontal reach. The model excludes self-weight, mechanical stops, interference and joint load limits. The Crown Vic demo ports the MATLAB simulation to JavaScript. Its acceleration graph uses successive speed samples 50 ms apart. The browser draws the road procedurally.
 

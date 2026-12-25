@@ -9,12 +9,12 @@
 
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="../assets/genesis.css?v=8">
+  <link rel="stylesheet" href="../assets/genesis.css?v=9">
   <script defer src="../assets/genesis.js?v=2"></script>
   <link rel="stylesheet" href="../assets/genesis-cad.css">
   <script defer src="../assets/genesis-mesh.js"></script>
-  <script defer src="../assets/cad-viewer.js"></script>
-<link rel="stylesheet" href="../assets/portfolio.css"><link rel="stylesheet" href="../assets/engineering.css"><script defer src="../assets/lab.js"></script><link rel="canonical" href="https://benmacmillan.net/projects/grow-box.html">
+  <script defer src="../assets/cad-viewer.js?v=2"></script>
+<link rel="stylesheet" href="../assets/portfolio.css?v=audit1"><link rel="stylesheet" href="../assets/engineering.css"><script defer src="../assets/lab.js"></script><link rel="canonical" href="https://benmacmillan.net/projects/grow-box.html">
 <meta property="og:title" content="Genesis Grow Box · HVAC &amp; Controls | Benjamin MacMillan"><meta property="og:description" content="Benjamin MacMillan’s ventilated grow cabinet. Explore fan placement, temperature and humidity readings, power distribution and the Arduino control sequence.">
 <meta property="og:image" content="https://benmacmillan.net/assets/media/genesis/genesis.webp"><meta property="og:url" content="https://benmacmillan.net/projects/grow-box.html">
 <meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"></head>
@@ -31,11 +31,11 @@
         <a class="return" href="../index.html#projects">← All projects</a>
         <p class="label">HVAC &amp; controls · Personal project</p>
         <h1>Genesis<br><em>Grow Box</em></h1>
-        <p class="intro">I built a ventilated growing cabinet for one tray of pea shoots. An Arduino schedules the light and manages airflow. The grower controls watering from a seven-inch touchscreen.</p>
+        <p class="intro">I built a ventilated growing cabinet for one tray of pea shoots. An Arduino automates lighting, airflow, and watering, with manual overrides available on the seven-inch touchscreen.</p>
         <p class="system">My brother wanted to see and adjust growing conditions without buying a separate controller for each device. I connected a 120 V grow light, two PC fans and a 12 V pump to one Arduino Mega. A Raspberry Pi shows five readings and records how conditions change over a grow cycle. <a class="team-jump" href="#team">Meet the team ↓</a></p>
         <div class="genesis-actions">
           <a class="try-panel" href="genesis-demo.html">Try the touchscreen <span aria-hidden="true">→</span></a>
-          <div role="group" aria-label="Download Genesis reports in PDF format" style="display:flex;flex-wrap:wrap;gap:.75rem;width:100%">
+          <div class="report-buttons" role="group" aria-label="Download Genesis reports in PDF format">
           <a class="report-download" href="../project-files/genesis/Genesis-Grow-Box-Technical-Summary.pdf" download="Genesis Grow Box Technical Summary.pdf" title="Download the technical summary (7 pages, PDF)">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
             Summary <small>7 pages</small>
@@ -116,7 +116,17 @@
 <details class="math-note"><summary>Calculation basis and limits</summary>
 <p>At standard air density, cfm = 3.412 × sensible watts ÷ (1.08 × temperature rise in °F). This steady-state example assigns all entered heat to ventilation. It excludes wall conduction and evaporation. Actual airflow depends on the installed fan operating point.</p>
 <p>I calculate saturation pressure from air temperature in °C and multiply it by the unsaturated fraction of the air to find air VPD. Dew point comes from the actual vapor pressure. Calculations refer to the air at the sensor. Leaf temperature can differ.</p>
-<a href="https://bbi.energy.gov/sites/default/files/tools/4519539_RTX%20Energy%20BMP%20Guidebook_Interactive_10-2022.pdf#page=73">Standard-air equation ↗</a> · <a href="https://www.fao.org/media/docs/aquacroplibraries/default-document-library/annexesaquacropversion7-2.pdf#page=82">FAO vapor pressure equation ↗</a></details>    </div>
+<a href="https://bbi.energy.gov/sites/default/files/tools/4519539_RTX%20Energy%20BMP%20Guidebook_Interactive_10-2022.pdf#page=73">Standard-air equation ↗</a> · <a href="https://www.fao.org/media/docs/aquacroplibraries/default-document-library/annexesaquacropversion7-2.pdf#page=82">FAO vapor pressure equation ↗</a></details>
+      <div class="power-table model-table">
+        <h3>Simulated single-zone heat &amp; humidity model</h3>
+        <p>From the 7-page technical summary: a 9 W heat input beginning at 21.00 °C and 55.0% RH (fans off for 30 min, then 5 min of ventilation with room air).</p>
+        <table><thead><tr><th>Simulated condition</th><th>Temp</th><th>RH</th><th>Humidity ratio</th></tr></thead>
+        <tbody><tr><th>Initial conditions</th><td>21.00 °C</td><td>55.0%</td><td>8.51 g/kg</td></tr>
+        <tr><th>30 min, heating alone</th><td>25.66 °C</td><td>41.5%</td><td>8.51 g/kg</td></tr>
+        <tr><th>30 min, 0.6 g/h evaporation</th><td>25.45 °C</td><td>54.2%</td><td>11.01 g/kg</td></tr>
+        <tr><th>After 5 min of ventilation</th><td>24.56 °C</td><td>44.8%</td><td>8.61 g/kg</td></tr></tbody></table>
+        <p>Heating alone dropped relative humidity by <strong>13.5 percentage points</strong> while moisture mass per kg of dry air stayed constant — illustrating why temperature and RH need to be read together.</p>
+      </div>    </div>
   </section>
 
   <section id="wiring" class="wrap chapter">
@@ -181,7 +191,7 @@
         </figure>
         <figure>
           <figcaption><strong>Genesis interface</strong><time datetime="2026-12-16">Dec 16</time></figcaption>
-          <a class="photo" href="../assets/media/genesis/panel.webp"><img src="../assets/media/genesis/panel.webp" alt="New dashboard showing germination, air readings, moisture and tank estimates, plant height and manual pump control" width="1350" height="768"></a>
+          <a class="photo" href="../assets/media/genesis/panel.webp"><img src="../assets/media/genesis/panel.webp" alt="New dashboard showing germination, air readings, moisture and tank estimates, plant height and manual watering override" width="1350" height="768"></a>
           <p>Now I can tap a reading to see its history. The screen also tells me which stage the tray is in and what I need to check today.</p>
           <a class="demo" href="../assets/media/genesis/sow.mp4" data-film="I set the sowing date and the display switches to Day 1 of germination." data-poster="../assets/media/genesis/sow.webp">▶ &nbsp; Start a grow cycle &nbsp; · &nbsp; 0:11</a>
         </figure>
@@ -195,7 +205,7 @@
         <dl>
           <div><dt>Lighting</dt><dd>During germination the lamp stays off. After I mark the tray uncovered, the normal lighting schedule runs from 7 a.m. to 9 p.m.</dd></div>
           <div><dt>High temperature</dt><dd>At 85°F the controller cuts the light and calls for both fans. The temperature lockout clears at 80°F. That five-degree gap keeps the relay from cycling near the limit.</dd></div>
-          <div><dt>Manual watering</dt><dd>I water by holding a button on the touchscreen. In the updated V4 logic, a five-second timer limits each request and a 15-second lockout separates starts.</dd></div>
+          <div><dt>Watering &amp; override</dt><dd>Genesis supports autonomous watering based on tray conditions, with a hold-to-water manual override on the touchscreen. In the updated V4 logic, a five-second timer limits each manual request and a 15-second lockout separates starts.</dd></div>
         </dl>
       </div>
       <div class="reader" id="trends">
@@ -305,12 +315,12 @@
       </figure>
       <div class="notebook">
         <a class="photo" href="../assets/media/grow-pump-notebook.webp"><img loading="lazy" src="../assets/media/grow-pump-notebook.webp" alt="My five handwritten water mass measurements for seven-second runs" width="825" height="1100"></a>
-        <div><span>Bench flow</span><strong>55.4 mL/s</strong><p>Five collections totaled 1,939 g in 35 s. Using 1 g/mL gives 55.4 mL/s with minimal lift. The installed line rises 11 in.</p><a class="read" href="../assets/media/grow-pump-notebook.webp">Open my notes ↗</a></div>
+        <div><span>Bench flow</span><strong>55.4 mL/s</strong><p>Five collections totaled 1,939 g in 35 s (CV = 3.9%). Using 1 g/mL gives 55.4 mL/s with minimal lift. The installed line rises 11 in.</p><a class="read" href="../assets/media/grow-pump-notebook.webp">Open my notes ↗</a></div>
       </div>
     </div>
     <div class="probe-note">
       <h3>How wet is “85%” on the screen?</h3>
-      <p>My probe read <strong>1023</strong> in dry coconut coir and <strong>228</strong> when I added too much water. The probe sat shallower in the dry sample. I kept the raw reading on screen, marked the percentage as an estimate, and selected manual watering for the first tray.</p>
+      <p>My probe read <strong>1023</strong> in dry coconut coir and <strong>228</strong> when I added too much water. The probe sat shallower in the dry sample. I kept the raw reading on screen and marked the percentage as an estimate while refining moisture calibration. Genesis supports autonomous watering with a manual hold-to-water override available on the touchscreen.</p>
     </div>
   </section>
 

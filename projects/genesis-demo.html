@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>Genesis Grow Box · Interactive touchscreen | Benjamin MacMillan</title>
@@ -103,6 +104,8 @@ main.expanded {
   .expanded #expand { order:-1; margin:0 0 12px; }
 }
 </style>
+</head>
+<body>
 <main>
 <noscript>Enable JavaScript to try the touchscreen or <a href="grow-box.html#controls">watch the cabinet videos</a>.</noscript>
 <header>
@@ -126,7 +129,7 @@ main.expanded {
 <progress id="progress" aria-label="Tour progress"></progress>
 <article aria-live="polite"><div class="line"><span id="count"></span><h2 id="title"></h2></div><p id="caption"></p></article>
 <footer><a style="margin-left:0" href="grow-box.html#controls">← Genesis Grow Box</a> <span>Demo only. No hardware connection or saved changes.</span>
-<a href="https://benmacmillan.net/assets/media/genesis/sow.mp4" target="_blank" rel="noopener noreferrer">Watch the real cabinet ↗</a></footer>
+<a href="../assets/media/genesis/sow.mp4" target="_blank" rel="noopener noreferrer">Watch the real cabinet ↗</a></footer>
 </main>
 <script>
 'use strict';
@@ -1581,4 +1584,6 @@ el('play').onclick=()=>{if(playTimer)return pause();if(index===steps.length-1)re
 window.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight')advance(1);if(e.key==='ArrowLeft'&&index>0)advance(-1);if(e.key===' '&&e.target===document.body){e.preventDefault();el('play').click()}});
 window.addEventListener('blur',release);document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();release()}});
 render(0)
-</script></html>
+</script>
+</body>
+</html>

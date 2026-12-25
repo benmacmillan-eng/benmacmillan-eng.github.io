@@ -6,6 +6,14 @@ const host=document.querySelector('#model');
 if(!host)return;
 const isArm=host.hasAttribute('data-gyro');
 const find=q=>host.querySelector(q),all=q=>Array.from(host.querySelectorAll(q));
+if(isArm && 'IntersectionObserver' in window && location.hash!=='#model'){
+ find('.cad-name').textContent='Loading when visible…';
+ await new Promise(resolve=>{
+  const done=()=>{io.disconnect();host.removeEventListener('pointerenter',done);host.removeEventListener('focusin',done);resolve()};
+  const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))done()},{rootMargin:'450px'});
+  io.observe(host);host.addEventListener('pointerenter',done,{once:true});host.addEventListener('focusin',done,{once:true});
+ });
+}
 const canvas=find('canvas'),ctx=canvas.getContext('2d');
 if(!ctx)return;
 const tau=2*Math.PI,rad=Math.PI/180, clamp=(n,a,b)=>Math.min(b,Math.max(a,n));

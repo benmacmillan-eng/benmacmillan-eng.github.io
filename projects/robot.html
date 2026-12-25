@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="As software lead for a five-student USF lab team, I programmed a wireless two-motor robot. Try the joystick mixing logic and watch our hand-following demonstration."><meta name="theme-color" content="#f4f1e9"><title>WALL-E robot | Benjamin MacMillan</title><link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/revision.css"><link rel="stylesheet" href="../assets/portfolio.css"><link rel="stylesheet" href="../assets/robot.css"><script defer src="../assets/robot.js"></script><link rel="stylesheet" href="../assets/engineering.css"><script defer src="../assets/lab.js"></script><link rel="canonical" href="https://benmacmillan.net/projects/robot.html">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="As software lead for a five-student USF lab team, I programmed a wireless two-motor robot. Try the joystick mixing logic and watch our hand-following demonstration."><meta name="theme-color" content="#f4f1e9"><title>WALL-E robot | Benjamin MacMillan</title><link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/revision.css?v=audit1"><link rel="stylesheet" href="../assets/portfolio.css?v=audit1"><link rel="stylesheet" href="../assets/robot.css"><script defer src="../assets/robot.js"></script><link rel="stylesheet" href="../assets/engineering.css"><script defer src="../assets/lab.js"></script><link rel="canonical" href="https://benmacmillan.net/projects/robot.html">
 <meta property="og:title" content="WALL-E robot | Benjamin MacMillan"><meta property="og:description" content="As software lead for a five-student USF lab team, I programmed a wireless two-motor robot. Try the joystick mixing logic and watch our hand-following demonstration.">
 <meta property="og:image" content="https://benmacmillan.net/assets/media/wall-e-hero.webp"><meta property="og:url" content="https://benmacmillan.net/projects/robot.html">
 <meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"></head>
@@ -9,10 +9,10 @@
     <div class="case-top"><a class="back" href="../index.html#projects">← All work</a><span class="badge">03 / Robotics / USF / Fall 2025</span></div>
     <div class="robot-lead">
       <div>
-        <p class="label">Software lead · Five-person team</p>
+        <p class="label">Software lead &amp; primary builder · Five-person team</p>
         <h1>WALL-E robot</h1><div class="award"><strong>1st place</strong><div><p class="label">Team award</p><p>USF Foundations of Engineering Project Showcase · Fall 2025</p></div></div>
         <p class="lede">Drive across the table with a joystick. Double-click the stick, put down the remote and the robot follows your hand.</p>
-        <p>I wrote the Arduino drive logic and helped integrate the radio, sensors and two geared motors. Our team designed and built the robot in the Foundations of Engineering Lab at USF.</p>
+        <p>In a five-person Foundations of Engineering team, I was officially software lead and ended up handling almost the entire engineering build—Arduino drive logic, radio link, sensors, wiring, and drivetrain integration—while teammates helped with cosmetics and presentation.</p>
         <div class="actions"><a class="button primary" href="#demo">Watch the lab run ↓</a><a class="button" href="#joystick">Try the joystick ↓</a></div>
       </div>
       <figure class="figure"><img src="../assets/media/wall-e-hero.webp" width="1250" height="954" alt="Finished yellow robot with four front ultrasonic transducers, beside the joystick controller" fetchpriority="high"><figcaption>The two ultrasonic modules sit in the front panel below the eyes.</figcaption></figure>
@@ -76,7 +76,7 @@ rightSpeed = constrain(rightSpeed, -512, 512);
 int leftPWM = map(abs(leftSpeed), 0, 512, 0, 255);
 int rightPWM = map(abs(rightSpeed), 0, 512, 0, 255);</pre></details><details class="robot-code"><summary>Work through the “Arc” example</summary>
       <p>With X = 768 and Y = 896, the centered inputs are x = 256 and y = 384. The left command reaches 640, so the software caps it at 512. The right command is 128. Integer scaling gives 255 on the left and 63 on the right, both forward.</p>
-      <p>The browser model reproduces the manual-control function in our lab report. The original sketch for switching between manual and line-following modes detected two button presses within 500 ms and paused the motors for 200 ms during the change.</p>
+      <p>The browser model reproduces the manual-control function in our lab report. The original sketch for switching between manual and hand-following modes (adapted from our earlier line-following concept) detected two button presses within 500 ms and paused the motors for 200 ms during the change.</p>
     </details>
   </section>
 
