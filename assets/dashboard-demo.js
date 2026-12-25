@@ -76,7 +76,7 @@
       lap.distance+=dx;
       lap.elapsed+=DT;
       if(lap.samples.length<1201)lap.samples.push(s.speed*MPH);
-      if(s.speed===0){s.launch=null;s.timingRun=false;s.shownTime=null;s.shownShifts=0}
+      if(s.speed===0 && lap.sixty===null){s.launch=null;s.timingRun=false;s.shownTime=null;s.shownShifts=0}
     }
     s.rpm=getRPM(s,s.gear);
     updateDashboard(s);
@@ -409,6 +409,13 @@
     lab.querySelector('.forget').onclick=()=>{
       saved=null;lab.querySelector('.run-saved').setAttribute('points','');
       lab.querySelector('.previous').textContent='No saved run.';
+    };
+    const resetHistory=lab.querySelector('.reset-history');
+    if(resetHistory)resetHistory.onclick=()=>{
+      s.runs=ORIGINAL_RUNS.slice();
+      try{localStorage.removeItem(HISTORY_KEY)}catch(_){}
+      populateRuns();
+      setStatus('Run history reset to the original 26 simulated runs.');
     };
     settings();instruments();
     function tick(){

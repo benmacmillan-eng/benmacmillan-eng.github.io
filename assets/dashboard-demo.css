@@ -1,7 +1,7 @@
 /* Match the submitted MATLAB App Designer console, with a touch layout at phone widths. */
 .p71-demo{
-  color:#202020;font-family:Arial,Helvetica,sans-serif;min-width:0;container-type:inline-size;
-  width:100%;max-width:940px;--p71-gray:#7d7d7d;--p71-action:#1f1f1f;--p71-white:#f0f0f0;
+  color:#111111;font-family:Arial,Helvetica,sans-serif;min-width:0;container-type:inline-size;
+  width:100%;max-width:940px;--p71-gray:#8e8e8e;--p71-action:#1f1f1f;--p71-white:#f0f0f0;
 }
 .p71-demo *, .p71-demo *::before, .p71-demo *::after{box-sizing:border-box}
 .p71-demo [hidden]{display:none!important}
@@ -55,7 +55,7 @@
   writing-mode:vertical-lr;direction:rtl;display:block;width:1.45em;height:100%;margin:0;
   touch-action:none;cursor:ns-resize;accent-color:#292929;
 }
-.p71-intervals{display:flex;flex-direction:column;justify-content:space-between;height:100%;font-variant-numeric:tabular-nums;padding:.1em 0;color:#242424}
+.p71-intervals{display:flex;flex-direction:column;justify-content:space-between;height:100%;font-variant-numeric:tabular-nums;padding:.1em 0;color:#111111}
 .p71-intervals span::before{content:"–";margin-right:.19em}
 .p71-knob{position:relative;height:82%;aspect-ratio:1;margin:0 auto}
 .p71-knob-face{
@@ -97,7 +97,7 @@
   .p71-throttle label{align-items:stretch}
   .p71-throttle-body{height:auto;display:block}
   .p71-demo input[type=range]{writing-mode:horizontal-tb;direction:ltr;width:100%;height:42px;cursor:ew-resize}
-  .p71-intervals{flex-direction:row;height:auto;margin-top:-.52em}
+  .p71-intervals{flex-direction:row;height:auto;margin-top:-.52em;padding-inline:6px}
   .p71-intervals span::before{display:none}
   .p71-intervals span{order:5}
   .p71-intervals span:nth-child(2){order:4}.p71-intervals span:nth-child(3){order:3}
